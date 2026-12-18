@@ -1,0 +1,33 @@
+.dark {
+  background: var(--ink);
+  color: var(--bg);
+}
+
+.light {
+  border-top: 1px solid var(--line);
+  background: var(--surface);
+  color: var(--ink);
+}
+
+.inner {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: clamp(22px, 3vw, 32px);
+  padding-block: clamp(48px, 6vw, 80px);
+  text-align: center;
+}
+
+.title {
+  max-width: 24em;
+  font-size: var(--title-size);
+  font-weight: 500;
+  line-height: 1.08;
+  letter-spacing: -0.035em;
+  text-wrap: balance;
+}
+
+.button {
+  padding-inline: 22px;
+  border-radius: 4px;
+}

@@ -1,0 +1,74 @@
+.page {
+  display: flex;
+  flex-direction: column;
+  gap: clamp(28px, 4vw, 44px);
+  padding-block: clamp(28px, 4vw, 48px) clamp(72px, 9vw, 112px);
+}
+
+/* Botón para volver */
+.back {
+  align-self: flex-start;
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 44px;
+  padding: 0 16px 0 12px;
+  border: 1px solid var(--line-2);
+  border-radius: 4px;
+  background: transparent;
+  color: var(--ink);
+  font: inherit;
+  font-size: 15px;
+  font-weight: 500;
+  cursor: pointer;
+  transition:
+    background-color 0.2s ease,
+    border-color 0.2s ease;
+}
+
+@media (hover: hover) {
+  .back:hover {
+    border-color: var(--ink);
+    background: var(--surface);
+  }
+
+  .back:hover :global(.arrow-icon) {
+    transform: translateX(-4px);
+  }
+}
+
+.layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: clamp(28px, 4vw, 40px);
+}
+
+.header {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.title {
+  font-size: clamp(44px, 1rem + 6vw, 96px);
+  font-weight: 500;
+  line-height: 0.95;
+  letter-spacing: -0.05em;
+}
+
+.lead {
+  max-width: 30ch;
+  color: var(--ink-2);
+  font-size: clamp(18px, 1rem + 0.6vw, 22px);
+  line-height: 1.35;
+  text-wrap: balance;
+}
+
+/* Escritorio: título a la izquierda, formulario a la derecha. */
+@media (min-width: 1000px) {
+  .layout {
+    grid-template-columns: minmax(0, 5fr) minmax(0, 6fr);
+    align-items: start;
+    column-gap: clamp(48px, 7vw, 112px);
+  }
+}

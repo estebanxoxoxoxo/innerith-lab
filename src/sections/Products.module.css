@@ -1,0 +1,147 @@
+.section {
+  border-top: 1px solid var(--line);
+}
+
+.inner {
+  display: flex;
+  flex-direction: column;
+  gap: clamp(28px, 4vw, 48px);
+  padding-block: clamp(64px, 8vw, 96px) clamp(72px, 9vw, 112px);
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1px;
+  border: 1px solid var(--line);
+  background: var(--line);
+}
+
+/* Cada tarjeta es una grilla: imagen, etiqueta, nombre, descripción y pie.
+   En escritorio usa subgrid para que las tres tarjetas alineen sus filas. */
+.card {
+  --pad: clamp(20px, 3vw, 28px);
+  display: grid;
+  grid-template-columns: 1fr;
+  grid-template-rows: auto auto auto 1fr auto;
+  background: var(--bg);
+}
+
+.media {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  aspect-ratio: 4 / 3;
+  border-bottom: 1px solid var(--line);
+  background: var(--surface);
+  color: var(--ink);
+}
+
+.media svg {
+  width: 78%;
+  height: auto;
+}
+
+@media (max-width: 599px) {
+  .media {
+    aspect-ratio: 16 / 10;
+  }
+
+  .media svg {
+    width: auto;
+    height: 84%;
+  }
+}
+
+.eyebrow {
+  padding: var(--pad) var(--pad) 0;
+  font-family: var(--font-mono);
+  font-size: 12px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--muted-2);
+  text-align: center;
+}
+
+.name {
+  padding: 14px var(--pad) 0;
+  text-align: center;
+  font-size: var(--card-title-size);
+  font-weight: 500;
+  line-height: 1.1;
+  letter-spacing: -0.03em;
+}
+
+.description {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 14px var(--pad) 0;
+  color: var(--muted);
+}
+
+.meta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 16px var(--pad) calc(var(--pad) - 10px);
+}
+
+.status {
+  padding: 4px 8px;
+  border: 1px solid var(--line-2);
+  font-family: var(--font-mono);
+  font-size: 12px;
+  letter-spacing: 0.06em;
+}
+
+.more {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 44px;
+  font-weight: 500;
+}
+
+/* Tablet: imagen a la izquierda, texto a la derecha. */
+@media (min-width: 600px) and (max-width: 959px) {
+  .card {
+    grid-template-columns: minmax(200px, 40%) 1fr;
+    grid-template-rows: auto auto 1fr auto;
+  }
+
+  .media {
+    grid-row: 1 / -1;
+    aspect-ratio: auto;
+    min-height: 260px;
+    border-bottom: 0;
+    border-right: 1px solid var(--line);
+  }
+
+  .eyebrow,
+  .name,
+  .description,
+  .meta {
+    grid-column: 2;
+  }
+
+  /* Con la imagen al costado, el texto queda alineado a la izquierda. */
+  .eyebrow,
+  .name {
+    text-align: left;
+  }
+}
+
+/* Escritorio: tres columnas con filas alineadas. */
+@media (min-width: 960px) {
+  .grid {
+    grid-template-columns: repeat(3, 1fr);
+  }
+
+  .card {
+    grid-row: span 5;
+    grid-template-rows: subgrid;
+    row-gap: 0;
+  }
+}

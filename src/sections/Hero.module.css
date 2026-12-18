@@ -1,0 +1,27 @@
+.inner {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: clamp(4px, 0.6vw, 8px);
+  padding-block: clamp(28px, 3vw, 40px);
+  text-align: center;
+}
+
+.title {
+  /* Compensa el aire interno de la tipografía para que el espacio visible
+     arriba del título sea igual al de abajo del subtítulo. */
+  margin-top: -0.08em;
+  font-size: clamp(48px, 14.5vw, 152px);
+  font-weight: 500;
+  line-height: 0.92;
+  letter-spacing: -0.055em;
+}
+
+.tagline {
+  max-width: 940px;
+  color: var(--ink-2);
+  font-size: clamp(20px, 1rem + 1.6vw, 34px);
+  line-height: 1.2;
+  letter-spacing: -0.025em;
+  text-wrap: balance;
+}
