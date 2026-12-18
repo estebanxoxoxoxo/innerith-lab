@@ -31,7 +31,9 @@ export default function Contact() {
           </h1>
           <p className={styles.lead}>{contact.question}</p>
         </div>
-        <ContactForm />
+        <div className={styles.form}>
+          <ContactForm />
+        </div>
       </div>
     </section>
   );

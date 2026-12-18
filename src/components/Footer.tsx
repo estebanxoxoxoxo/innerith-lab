@@ -1,5 +1,6 @@
 import { useId, type FormEvent } from 'react';
 import { Link } from 'react-router';
+import Logo from './Logo';
 import { nav, newsletter, site } from '../content';
 import styles from './Footer.module.css';
 
@@ -16,7 +17,7 @@ function NewsletterForm() {
       <label htmlFor={inputId} className={styles.label}>
         {newsletter.label}
       </label>
-      <div className={styles.row}>
+      <div className={styles.field}>
         <input
           id={inputId}
           name="email"
@@ -38,7 +39,7 @@ export default function Footer() {
   const year = new Date().getFullYear();
 
   return (
-    <footer id="contacto" className={styles.footer}>
+    <footer id="contacto" className={`ink-surface ${styles.footer}`}>
       <div className={`container ${styles.inner}`}>
         <div className={styles.top}>
           <div className={styles.intro}>
@@ -49,7 +50,10 @@ export default function Footer() {
         </div>
 
         <div className={styles.bottom}>
-          <span className={styles.brand}>{site.name}</span>
+          <span className={styles.brand}>
+            <Logo size={20} />
+            {site.name}
+          </span>
           <nav aria-label="Pie" className={styles.nav}>
             {nav.map((item) => (
               <Link key={item.to} to={item.to} className={styles.navLink}>

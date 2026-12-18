@@ -1,4 +1,5 @@
 import { Link } from 'react-router';
+import Arrow from '../components/Arrow';
 import { useDocumentTitle } from '../useDocumentTitle';
 import styles from './Page.module.css';
 
@@ -13,8 +14,8 @@ export default function NotFound() {
           Esta página no existe.
         </h1>
       </div>
-      <Link to="/" className={styles.back}>
-        Volver al inicio <span aria-hidden="true">→</span>
+      <Link to="/" className={`text-link ${styles.back}`}>
+        Volver al inicio <Arrow />
       </Link>
     </section>
   );

@@ -1,11 +1,44 @@
 .header {
-  border-bottom: 1px solid var(--line);
+  position: sticky;
+  top: 0;
+  z-index: 30;
+  height: var(--header-h);
+  border-bottom: 1px solid transparent;
+  background: var(--paper);
+  color: var(--ink);
+  transition:
+    background-color 0.35s ease,
+    border-color 0.35s ease,
+    color 0.35s ease;
+}
+
+/* Con scroll: papel translúcido y una línea fina. */
+.scrolled {
+  border-bottom-color: var(--line);
+  background: color-mix(in srgb, var(--paper) 97%, transparent);
+  -webkit-backdrop-filter: blur(16px);
+  backdrop-filter: blur(16px);
+}
+
+/* Sobre el hero: transparente, texto claro. */
+.overHero {
+  border-bottom-color: transparent;
+  background: transparent;
+  color: var(--on-ink);
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
+}
+
+.overHero.scrolled {
+  border-bottom-color: color-mix(in srgb, var(--on-ink) 9%, transparent);
+  background: color-mix(in srgb, var(--ink) 62%, transparent);
+  -webkit-backdrop-filter: blur(16px);
+  backdrop-filter: blur(16px);
 }
 
 .inner {
-  min-height: 72px;
+  height: 100%;
   display: flex;
-  flex-wrap: wrap;
   align-items: center;
   justify-content: space-between;
   gap: 8px 32px;
@@ -14,16 +47,26 @@
 .brand {
   display: inline-flex;
   align-items: center;
-  gap: 10px;
+  gap: 11px;
   min-height: 44px;
-  font-size: 17px;
+  font-size: 16px;
   font-weight: 600;
-  letter-spacing: -0.01em;
+  letter-spacing: -0.015em;
+  white-space: nowrap;
+}
+
+.brand :global(.logo-dot) {
+  fill: var(--accent);
+  transition: fill 0.35s ease;
+}
+
+.overHero .brand :global(.logo-dot) {
+  fill: var(--accent-bright);
 }
 
 .nav {
   display: flex;
-  gap: 4px 28px;
+  gap: 4px clamp(18px, 3vw, 36px);
   font-size: 15px;
 }
 
@@ -32,47 +75,75 @@
   display: inline-flex;
   align-items: center;
   min-height: 44px;
+  opacity: 0.78;
+  transition: opacity 0.25s ease;
 }
 
-.active::after {
+/* Subrayado fino que crece desde la izquierda. */
+.link::after {
   content: '';
   position: absolute;
   left: 0;
   right: 0;
-  bottom: 9px;
+  bottom: 10px;
   height: 1px;
   background: currentColor;
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 0.35s var(--ease-out);
+}
+
+.active,
+.link:focus-visible {
+  opacity: 1;
+}
+
+.active::after {
+  transform: scaleX(1);
+}
+
+@media (hover: hover) {
+  .link:hover {
+    opacity: 1;
+  }
+
+  .link:hover::after {
+    transform: scaleX(1);
+  }
 }
 
 @media (max-width: 400px) {
-  .inner {
-    min-height: 64px;
-    gap: 4px 16px;
-  }
-
   .brand {
     gap: 8px;
-    font-size: 16px;
+    font-size: 15px;
   }
 
   .nav {
-    gap: 4px 18px;
+    gap: 4px 16px;
     font-size: 14px;
   }
 }
 
 @media (max-width: 359px) {
   .inner {
-    gap: 4px 12px;
+    gap: 4px 10px;
   }
 
   .brand {
     gap: 7px;
-    font-size: 15px;
+    font-size: 14px;
   }
 
   .nav {
-    gap: 4px 14px;
+    gap: 4px 12px;
     font-size: 13px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .header,
+  .link,
+  .link::after {
+    transition: none;
   }
 }

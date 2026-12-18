@@ -1,4 +1,6 @@
+import Arrow from '../components/Arrow';
 import Motif from '../components/Motif';
+import Reveal from '../components/Reveal';
 import SectionHeader from '../components/SectionHeader';
 import { products } from '../content';
 import styles from './Products.module.css';
@@ -10,28 +12,30 @@ export default function Products() {
         <SectionHeader id="productos-titulo" title={products.title} label={products.label} />
 
         <div className={styles.grid}>
-          {products.items.map((product) => (
-            <article key={product.id} className={styles.card}>
-              <div className={styles.media}>
+          {products.items.map((product, i) => (
+            <Reveal as="article" key={product.id} className={styles.card} delay={i * 110}>
+              <div className={styles.top}>
+                <p className={`mono-label ${styles.eyebrow}`}>
+                  <span className={styles.number}>{product.number}</span> — {product.eyebrow}
+                </p>
+                <span className={styles.status}>{product.status}</span>
+              </div>
+              <div className={styles.plate}>
                 <Motif kind={product.motif} />
               </div>
-              <p className={styles.eyebrow}>
-                {product.number} — {product.eyebrow}
-              </p>
               <h3 className={styles.name}>{product.title}</h3>
               <div className={styles.description}>
                 {product.description.map((paragraph) => (
                   <p key={paragraph}>{paragraph}</p>
                 ))}
               </div>
-              <div className={styles.meta}>
-                <span className={styles.status}>{product.status}</span>
-                <a href={product.href} className={styles.more}>
+              <a href={product.href} className={styles.more}>
+                <span>
                   Explorar<span className="sr-only"> {product.title}</span>
-                  <span aria-hidden="true">→</span>
-                </a>
-              </div>
-            </article>
+                </span>
+                <Arrow />
+              </a>
+            </Reveal>
           ))}
         </div>
       </div>

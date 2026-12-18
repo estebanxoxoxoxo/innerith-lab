@@ -1,4 +1,5 @@
 import { Link } from 'react-router';
+import Arrow from '../components/Arrow';
 import { pages } from '../content';
 import { useDocumentTitle } from '../useDocumentTitle';
 import styles from './Page.module.css';
@@ -22,8 +23,8 @@ export default function Posts({ kind }: { kind: keyof typeof pages }) {
       {page.posts.length === 0 ? (
         <div className={styles.empty}>
           <p>Todavía no hay publicaciones.</p>
-          <Link to="/" className={styles.back}>
-            Volver al inicio <span aria-hidden="true">→</span>
+          <Link to="/" className={`text-link ${styles.back}`}>
+            Volver al inicio <Arrow />
           </Link>
         </div>
       ) : (

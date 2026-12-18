@@ -1,3 +1,4 @@
+import Reveal from '../components/Reveal';
 import SectionHeader from '../components/SectionHeader';
 import { ourProcess } from '../content';
 import styles from './Process.module.css';
@@ -12,7 +13,11 @@ export default function Process() {
 
         <ol className={styles.index} aria-label="Nuestro proceso">
           {ourProcess.steps.map((step) => (
-            <li key={step.number} className={cx(styles.row, step.highlight && styles.ink, step.gold && styles.gold)}>
+            <Reveal
+              as="li"
+              key={step.number}
+              className={cx(styles.row, step.highlight && styles.ink, step.gold && styles.gold)}
+            >
               <span className={styles.number} aria-hidden="true">
                 {step.number}
               </span>
@@ -29,7 +34,7 @@ export default function Process() {
                 </h3>
                 <p className={styles.caption}>{step.caption}</p>
               </div>
-            </li>
+            </Reveal>
           ))}
         </ol>
       </div>

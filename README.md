@@ -14,7 +14,11 @@ npm run build    # genera dist/
 
 - **Textos**: `src/content.ts` (hero, productos, pasos de la devtool, newsletter, páginas).
 - **Publicaciones** de Pensamientos y Noticias: agregá entradas a `posts` en `src/content.ts`.
-- **Color de acento**: `--accent` en `src/index.css`.
+- **Colores, tipografía y espacios**: variables al inicio de `src/index.css` (el dorado es `--accent`).
+- **Campo animado del hero**: `src/components/SingularityField.tsx` (los parámetros están arriba del archivo).
+- **Ilustraciones de producto**: `src/components/Motif.tsx`.
+
+Las fuentes (Geist y Geist Mono) van incluidas en el sitio vía `@fontsource-variable`, sin pedidos a terceros.
 
 ## Pendiente
 

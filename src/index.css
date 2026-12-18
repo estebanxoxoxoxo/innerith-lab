@@ -1,39 +1,61 @@
+/* Innerith Lab — sistema visual
+   Tinta, papel cálido y oro. Líneas finas, tipografía grande y precisa,
+   y un solo motivo que se repite: el punto dorado (la singularidad) y su campo. */
+
 :root {
-  --bg: #f4f5f3;
-  --surface: #ffffff;
-  --ink: #0f1012;
-  --ink-2: #2a2c30;
-  --muted: #4a4d53;
-  --muted-2: #5a5d63;
-  --line: #d9dbde;
-  --line-2: #c4c7cb;
-  /* Color de marca: dorado. Mate para detalles chicos; la placa pulida queda
-     reservada para lo que cierra cada bloque (paso 06, botón de envío). */
-  --accent: #b98c2e;
-  --accent-bright: #dcb85c;
-  --on-gold: #1c1405;
-  --gold-plate:
-    radial-gradient(120% 80% at 12% 0%, rgba(255, 250, 225, 0.9), rgba(255, 250, 225, 0) 55%),
-    repeating-linear-gradient(100deg, rgba(255, 255, 255, 0.06) 0 1px, rgba(120, 80, 0, 0.04) 1px 3px),
-    linear-gradient(135deg, #c0912e 0%, #e3b94f 22%, #fff1b8 44%, #eac65e 60%, #d3a23a 82%, #c0912e 100%);
-  --gold-bar:
-    repeating-linear-gradient(100deg, rgba(255, 255, 255, 0.06) 0 1px, rgba(120, 80, 0, 0.04) 1px 3px),
-    linear-gradient(100deg, #c0912e 0%, #d9ac45 28%, #f3d98a 50%, #dcb04a 70%, #c0912e 100%);
+  color-scheme: light;
 
-  --dark-muted: #a9acb2;
-  --dark-text: #c9ccd1;
-  --dark-line: #2a2d32;
-  --dark-border: #3a3d42;
+  /* Papel */
+  --paper: #f4f2ed;
+  --paper-raised: #fbfaf7;
+  --line: #dddad3;
+  --line-strong: #c5c2ba;
 
-  --font-sans: 'Geist', system-ui, -apple-system, sans-serif;
-  --font-mono: 'Geist Mono', ui-monospace, Menlo, monospace;
+  /* Tinta */
+  --ink: #0c0c0d;
+  --ink-raised: #151516;
+  --ink-2: #2a2a2d;
+  --muted: #55544f;
+  --muted-2: #6a6963;
 
-  /* Títulos de sección y, 4px por debajo, nombres de producto y pasos de la devtool. */
-  --title-size: clamp(23px, calc(0.85rem + 1.6vw), 36px);
-  --card-title-size: calc(var(--title-size) - 4px);
+  /* Sobre tinta */
+  --on-ink: #f4f2ed;
+  --on-ink-2: #cdcbc4;
+  --on-ink-muted: #9c9a92;
+  --ink-line: #262627;
+  --ink-line-strong: #3d3d3c;
 
-  --max-width: 1280px;
-  --gutter: clamp(16px, 4vw, 40px);
+  /* Oro: mate para detalles; satinado para lo que cierra cada bloque
+     (paso 06, el 100x, los botones de acción). */
+  --accent: #b08a3e;
+  --accent-bright: #dcbb72;
+  --accent-deep: #84641f;
+  --on-gold: #1a1304;
+  --gold-satin: linear-gradient(112deg, #b68d3b 0%, #d2af5e 30%, #edd89e 50%, #d3b061 68%, #b38a38 100%);
+  /* Para superficies grandes: la misma placa, con la luz más abierta y suave. */
+  --gold-plate: linear-gradient(104deg, #b88f3d 0%, #c9a653 26%, #dcc07c 52%, #cba856 76%, #b68c3a 100%);
+  --gold-text: linear-gradient(172deg, #f8edc6 0%, #e4c57e 32%, #bd9444 68%, #8f6c27 100%);
+
+  /* Grano fino para las superficies de tinta. */
+  --grain: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 .55 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+
+  --font-sans: 'Geist Variable', 'Geist', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --font-mono: 'Geist Mono Variable', 'Geist Mono', ui-monospace, 'SF Mono', Menlo, monospace;
+
+  /* Escala tipográfica */
+  --fs-title: clamp(28px, calc(1rem + 2.5vw), 52px); /* títulos de sección */
+  --fs-card: clamp(23px, calc(1rem + 1vw), 30px); /* nombres de producto y pasos */
+  --fs-lead: clamp(18px, calc(1rem + 0.45vw), 21px);
+  --fs-label: 12px;
+
+  /* Espacio */
+  --max-width: 1320px;
+  --gutter: clamp(20px, 4vw, 48px);
+  --section-pad: clamp(72px, 10vw, 136px);
+  --header-h: 72px;
+  --radius: 4px;
+
+  --ease-out: cubic-bezier(0.2, 0.7, 0.2, 1);
 }
 
 *,
@@ -44,25 +66,38 @@
 
 html {
   -webkit-text-size-adjust: 100%;
+  scroll-padding-top: var(--header-h);
 }
 
 body {
   margin: 0;
-  background: var(--bg);
+  background: var(--paper);
   color: var(--ink);
   font-family: var(--font-sans);
   font-size: 16px;
-  line-height: 1.5;
+  line-height: 1.55;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
 }
 
 h1,
 h2,
 h3,
 h4,
-p {
+p,
+dl,
+dd {
   margin: 0;
+}
+
+h1,
+h2 {
+  text-wrap: balance;
+}
+
+h3,
+p {
   text-wrap: pretty;
 }
 
@@ -71,17 +106,20 @@ a {
   text-decoration: none;
 }
 
-a:hover {
-  opacity: 0.65;
+button,
+input,
+textarea {
+  font: inherit;
+}
+
+::selection {
+  background: var(--accent-bright);
+  color: var(--on-gold);
 }
 
 :focus-visible {
-  outline: 2px solid var(--ink);
+  outline: 2px solid currentColor;
   outline-offset: 3px;
-}
-
-input::placeholder {
-  color: #8a8d93;
 }
 
 .container {
@@ -93,14 +131,14 @@ input::placeholder {
 
 .mono-label {
   font-family: var(--font-mono);
-  font-size: 13px;
-  line-height: 2;
-  letter-spacing: 0.08em;
+  font-size: var(--fs-label);
+  line-height: 1.5;
+  letter-spacing: 0.1em;
   text-transform: uppercase;
   color: var(--muted-2);
 }
 
-.fill-accent {
+.logo-dot {
   fill: var(--accent);
 }
 
@@ -120,10 +158,11 @@ input::placeholder {
   position: absolute;
   left: 12px;
   top: -100px;
-  z-index: 10;
+  z-index: 50;
   padding: 10px 14px;
+  border-radius: var(--radius);
   background: var(--ink);
-  color: var(--bg);
+  color: var(--on-ink);
   font-size: 14px;
 }
 
@@ -131,8 +170,26 @@ input::placeholder {
   top: 12px;
 }
 
-/* Botón de acción principal: una placa de oro. Al pasar el mouse la cruza un destello
-   y la flecha avanza. Lo usan «Contactarse» en la home y «Enviar» en el formulario. */
+/* Superficie de tinta con grano: se aplica a secciones oscuras. */
+.ink-surface {
+  position: relative;
+  isolation: isolate;
+  background: var(--ink);
+  color: var(--on-ink);
+}
+
+.ink-surface::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background-image: var(--grain);
+  opacity: 0.07;
+  pointer-events: none;
+}
+
+/* Botón de acción principal: oro satinado. Al pasar el mouse lo cruza un reflejo
+   suave y la flecha avanza. Lo usan «Contactarse» en la home y «Enviar» en el formulario. */
 .gold-action {
   position: relative;
   isolation: isolate;
@@ -140,20 +197,24 @@ input::placeholder {
   display: inline-flex;
   align-items: center;
   justify-content: space-between;
-  gap: 14px;
-  min-height: 52px;
-  padding: 0 20px;
+  gap: 18px;
+  min-height: 54px;
+  padding: 0 20px 0 24px;
   border: 0;
-  background: var(--gold-bar);
+  border-radius: var(--radius);
+  background: var(--gold-satin);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.45),
+    inset 0 -1px 0 rgba(90, 60, 5, 0.3),
+    0 1px 2px rgba(12, 12, 13, 0.18);
   color: var(--on-gold);
-  font: inherit;
   font-size: 16px;
   font-weight: 500;
+  letter-spacing: -0.005em;
   cursor: pointer;
-}
-
-a.gold-action:hover {
-  opacity: 1;
+  transition:
+    box-shadow 0.3s var(--ease-out),
+    transform 0.3s var(--ease-out);
 }
 
 .gold-action:focus-visible {
@@ -166,29 +227,41 @@ a.gold-action:hover {
   position: absolute;
   inset: 0;
   z-index: -1;
-  background: linear-gradient(110deg, transparent 40%, rgba(255, 255, 255, 0.7) 50%, transparent 60%);
+  background: linear-gradient(105deg, transparent 38%, rgba(255, 255, 255, 0.55) 50%, transparent 62%);
   transform: translateX(-120%);
   pointer-events: none;
 }
 
 .arrow-icon {
   flex: none;
-  width: 20px;
-  height: 20px;
+  width: 18px;
+  height: 18px;
   fill: none;
   stroke: currentColor;
-  stroke-width: 1.75;
-  transition: transform 0.3s ease;
+  stroke-width: 1.5;
+  stroke-linecap: square;
+  transition: transform 0.35s var(--ease-out);
 }
 
 @media (hover: hover) {
+  .gold-action:hover {
+    box-shadow:
+      inset 0 1px 0 rgba(255, 255, 255, 0.55),
+      inset 0 -1px 0 rgba(90, 60, 5, 0.3),
+      0 10px 28px -10px rgba(176, 138, 62, 0.65);
+  }
+
   .gold-action:hover::after {
-    animation: gold-sheen 0.9s ease-out;
+    animation: gold-sheen 0.9s var(--ease-out);
   }
 
   .gold-action:hover .arrow-icon {
-    transform: translateX(5px);
+    transform: translateX(4px);
   }
+}
+
+.gold-action:active {
+  transform: translateY(1px);
 }
 
 @keyframes gold-sheen {
@@ -201,12 +274,49 @@ a.gold-action:hover {
   }
 }
 
+/* Enlace de texto con flecha: «Explorar», «Volver al inicio». */
+.text-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 44px;
+  font-weight: 500;
+}
+
+@media (hover: hover) {
+  .text-link:hover .arrow-icon {
+    transform: translateX(4px);
+  }
+}
+
+/* Entrada al hacer scroll: el contenido sube unos píxeles y aparece.
+   Solo se oculta cuando hay JavaScript (clase `.reveal` puesta por <Reveal>). */
+.reveal {
+  opacity: 0;
+  transform: translateY(18px);
+  transition:
+    opacity 0.9s var(--ease-out) var(--reveal-delay, 0ms),
+    transform 0.9s var(--ease-out) var(--reveal-delay, 0ms);
+}
+
+.reveal.is-in {
+  opacity: 1;
+  transform: none;
+}
+
 @media (prefers-reduced-motion: reduce) {
-  .gold-action:hover::after {
-    animation: none;
+  .reveal {
+    opacity: 1;
+    transform: none;
+    transition: none;
   }
 
+  .gold-action,
   .arrow-icon {
     transition: none;
+  }
+
+  .gold-action:hover::after {
+    animation: none;
   }
 }

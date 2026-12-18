@@ -1,72 +1,76 @@
 .section {
-  border-top: 1px solid var(--line);
+  background: var(--paper);
 }
 
 .inner {
   display: flex;
   flex-direction: column;
-  gap: clamp(28px, 4vw, 48px);
-  padding-block: clamp(64px, 8vw, 96px) clamp(72px, 9vw, 112px);
+  gap: clamp(28px, 3.4vw, 44px);
+  padding-block: var(--section-pad);
 }
 
+/* Tres columnas editoriales separadas por líneas finas. */
 .grid {
+  --pad: clamp(20px, 2.4vw, 32px);
   display: grid;
   grid-template-columns: 1fr;
-  gap: 1px;
-  border: 1px solid var(--line);
-  background: var(--line);
 }
 
-/* Cada tarjeta es una grilla: imagen, etiqueta, nombre, descripción y pie.
-   En escritorio usa subgrid para que las tres tarjetas alineen sus filas. */
+/* Cada producto: etiqueta, placa, nombre, descripción y enlace.
+   En escritorio usa subgrid para que las tres columnas alineen sus filas. */
 .card {
-  --pad: clamp(20px, 3vw, 28px);
+  position: relative;
   display: grid;
-  grid-template-columns: 1fr;
+  grid-template-columns: minmax(0, 1fr);
   grid-template-rows: auto auto auto 1fr auto;
-  background: var(--bg);
 }
 
-.media {
+.top {
   display: flex;
   align-items: center;
-  justify-content: center;
-  aspect-ratio: 4 / 3;
-  border-bottom: 1px solid var(--line);
-  background: var(--surface);
-  color: var(--ink);
-}
-
-.media svg {
-  width: 78%;
-  height: auto;
-}
-
-@media (max-width: 599px) {
-  .media {
-    aspect-ratio: 16 / 10;
-  }
-
-  .media svg {
-    width: auto;
-    height: 84%;
-  }
+  justify-content: space-between;
+  gap: 12px;
+  padding-bottom: 16px;
 }
 
 .eyebrow {
-  padding: var(--pad) var(--pad) 0;
+  color: var(--muted);
+}
+
+.number {
+  color: var(--accent-deep);
+}
+
+.status {
+  padding: 3px 7px;
+  border: 1px solid var(--line-strong);
+  border-radius: 3px;
   font-family: var(--font-mono);
-  font-size: 12px;
+  font-size: 11px;
+  line-height: 1.4;
   letter-spacing: 0.08em;
-  text-transform: uppercase;
-  color: var(--muted-2);
-  text-align: center;
+  color: var(--muted);
+}
+
+/* Placa de tinta con una grilla de puntos; adentro, la ilustración. */
+.plate {
+  position: relative;
+  aspect-ratio: 4 / 3;
+  overflow: hidden;
+  border-radius: var(--radius);
+  background:
+    radial-gradient(circle at center, rgba(244, 242, 237, 0.1) 0.75px, transparent 1.25px) 0 0 / 20px 20px,
+    radial-gradient(90% 80% at 50% 50%, rgba(176, 138, 62, 0.12), rgba(176, 138, 62, 0) 70%),
+    var(--ink);
+}
+
+.plate > svg {
+  transition: transform 0.9s var(--ease-out);
 }
 
 .name {
-  padding: 14px var(--pad) 0;
-  text-align: center;
-  font-size: var(--card-title-size);
+  padding-top: clamp(22px, 2.4vw, 30px);
+  font-size: var(--fs-card);
   font-weight: 500;
   line-height: 1.1;
   letter-spacing: -0.03em;
@@ -75,73 +79,109 @@
 .description {
   display: flex;
   flex-direction: column;
-  gap: 10px;
-  padding: 14px var(--pad) 0;
+  gap: 12px;
+  padding-top: 14px;
   color: var(--muted);
 }
 
-.meta {
+.more {
   display: flex;
   align-items: center;
   justify-content: space-between;
   gap: 12px;
-  padding: 16px var(--pad) calc(var(--pad) - 10px);
-}
-
-.status {
-  padding: 4px 8px;
-  border: 1px solid var(--line-2);
-  font-family: var(--font-mono);
-  font-size: 12px;
-  letter-spacing: 0.06em;
-}
-
-.more {
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-  min-height: 44px;
+  min-height: 60px;
+  margin-top: clamp(22px, 2.4vw, 30px);
+  border-top: 1px solid var(--line);
   font-weight: 500;
+  transition: border-color 0.3s ease;
 }
 
-/* Tablet: imagen a la izquierda, texto a la derecha. */
+.more :global(.arrow-icon) {
+  color: var(--accent-deep);
+}
+
+@media (hover: hover) {
+  .card:hover .plate > svg {
+    transform: scale(1.035);
+  }
+
+  .more:hover {
+    border-top-color: var(--ink);
+  }
+
+  .more:hover :global(.arrow-icon) {
+    transform: translateX(4px);
+  }
+}
+
+/* Móvil y tablet: un producto debajo del otro, separados por una línea. */
+@media (max-width: 959px) {
+  .card + .card {
+    margin-top: clamp(36px, 6vw, 48px);
+    padding-top: clamp(36px, 6vw, 48px);
+    border-top: 1px solid var(--line);
+  }
+}
+
+@media (max-width: 599px) {
+  .plate {
+    aspect-ratio: 3 / 2;
+  }
+}
+
+/* Tablet: placa a la izquierda, texto a la derecha. */
 @media (min-width: 600px) and (max-width: 959px) {
   .card {
-    grid-template-columns: minmax(200px, 40%) 1fr;
+    grid-template-columns: minmax(220px, 42%) minmax(0, 1fr);
     grid-template-rows: auto auto 1fr auto;
+    column-gap: clamp(24px, 4vw, 40px);
   }
 
-  .media {
+  .plate {
+    grid-column: 1;
     grid-row: 1 / -1;
-    aspect-ratio: auto;
-    min-height: 260px;
-    border-bottom: 0;
-    border-right: 1px solid var(--line);
+    align-self: start;
   }
 
-  .eyebrow,
+  .top,
   .name,
   .description,
-  .meta {
+  .more {
     grid-column: 2;
   }
 
-  /* Con la imagen al costado, el texto queda alineado a la izquierda. */
-  .eyebrow,
   .name {
-    text-align: left;
+    padding-top: 0;
   }
 }
 
 /* Escritorio: tres columnas con filas alineadas. */
 @media (min-width: 960px) {
   .grid {
-    grid-template-columns: repeat(3, 1fr);
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    column-gap: calc(var(--pad) * 2);
   }
 
   .card {
     grid-row: span 5;
     grid-template-rows: subgrid;
     row-gap: 0;
+  }
+
+  /* La línea divisoria vive en el espacio entre columnas: las tres placas miden lo mismo. */
+  .card + .card::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    left: calc(var(--pad) * -1);
+    width: 1px;
+    background: var(--line);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .plate > svg {
+    transition: none;
   }
 }

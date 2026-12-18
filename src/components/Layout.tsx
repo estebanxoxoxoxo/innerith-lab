@@ -14,7 +14,11 @@ export default function Layout() {
         <Outlet />
       </main>
       <Footer />
-      <ScrollRestoration />
+      {/* Cada carga directa de una URL comparte la clave «default»: se le suma la ruta
+          para no heredar el scroll de otra página abierta antes en la misma pestaña. */}
+      <ScrollRestoration
+        getKey={(location) => (location.key === 'default' ? `default:${location.pathname}` : location.key)}
+      />
     </div>
   );
 }

@@ -54,7 +54,7 @@ export default function ContactForm() {
         />
       </label>
 
-      <button type="submit" className={`gold-action ${styles.wide}`}>
+      <button type="submit" className={`gold-action ${styles.submit} ${styles.wide}`}>
         <span>{page.submit}</span>
         <Arrow />
       </button>

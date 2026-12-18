@@ -1,27 +1,110 @@
+/* Hero en tinta: el título arriba, bien grande y centrado; debajo, el campo de la
+   singularidad. La barra de navegación queda encima (el hero sube por debajo de ella). */
+.hero {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  margin-top: calc(-1 * var(--header-h));
+  min-height: clamp(540px, min(88svh, 70vw + 260px), 940px);
+  background:
+    radial-gradient(60% 46% at 50% 74%, rgba(176, 138, 62, 0.16), rgba(176, 138, 62, 0) 70%),
+    var(--ink);
+  color: var(--on-ink);
+}
+
+/* Grano */
+.hero::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background-image: var(--grain);
+  opacity: 0.07;
+  pointer-events: none;
+}
+
+.field {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  width: 100%;
+  height: 100%;
+  /* El plano lejano (detrás del título) queda más tenue. */
+  -webkit-mask-image: linear-gradient(to bottom, rgba(0, 0, 0, 0.28) 0%, rgba(0, 0, 0, 0.5) 30%, #000 58%);
+  mask-image: linear-gradient(to bottom, rgba(0, 0, 0, 0.28) 0%, rgba(0, 0, 0, 0.5) 30%, #000 58%);
+  animation: field-in 2.4s ease-out both;
+}
+
 .inner {
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: clamp(4px, 0.6vw, 8px);
-  padding-block: clamp(28px, 3vw, 40px);
+  gap: clamp(10px, 1.4vw, 20px);
+  padding-top: calc(var(--header-h) + clamp(20px, 3.4vw, 52px));
   text-align: center;
 }
 
 .title {
-  /* Compensa el aire interno de la tipografía para que el espacio visible
-     arriba del título sea igual al de abajo del subtítulo. */
-  margin-top: -0.08em;
-  font-size: clamp(48px, 14.5vw, 152px);
-  font-weight: 500;
-  line-height: 0.92;
-  letter-spacing: -0.055em;
+  /* Compensa el aire interno de la tipografía. */
+  margin-top: -0.06em;
+  /* El degradé se recorta a la caja del texto: este aire evita que el tracking
+     negativo deje afuera el borde de la última letra. */
+  padding: 0 0.07em 0.04em;
+  font-size: clamp(54px, 15.8vw, 252px);
+  font-weight: 400;
+  line-height: 0.9;
+  letter-spacing: -0.065em;
+  white-space: nowrap;
+  background: linear-gradient(180deg, #ffffff 18%, #c9c6bd 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  animation: rise 1.3s var(--ease-out) both;
 }
 
 .tagline {
-  max-width: 940px;
-  color: var(--ink-2);
-  font-size: clamp(20px, 1rem + 1.6vw, 34px);
-  line-height: 1.2;
-  letter-spacing: -0.025em;
+  max-width: 30em;
+  color: var(--on-ink-2);
+  font-size: clamp(18px, calc(0.85rem + 1vw), 28px);
+  font-weight: 400;
+  line-height: 1.25;
+  letter-spacing: -0.02em;
   text-wrap: balance;
+  animation: rise 1.3s var(--ease-out) 0.18s both;
+}
+
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(0.35em);
+  }
+
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes field-in {
+  from {
+    opacity: 0;
+  }
+
+  to {
+    opacity: 1;
+  }
+}
+
+@media (max-width: 599px) {
+  .hero {
+    min-height: clamp(500px, 78svh, 680px);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .field,
+  .title,
+  .tagline {
+    animation: none;
+  }
 }

@@ -1,6 +1,6 @@
 const paths = {
-  right: 'M3 12h17M13 5l7 7-7 7',
-  left: 'M21 12H4M11 5l-7 7 7 7',
+  right: 'M4 12h15M13 6l6 6-6 6',
+  left: 'M20 12H5M11 6l-6 6 6 6',
 };
 
 export default function Arrow({ direction = 'right' }: { direction?: keyof typeof paths }) {
