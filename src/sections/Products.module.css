@@ -137,10 +137,14 @@
     column-gap: clamp(24px, 4vw, 40px);
   }
 
+  /* La placa ocupa todo el alto de la fila: si el texto es largo crece con él, así su
+     borde de abajo coincide siempre con el de «Explorar». Como mínimo conserva su
+     proporción 4:3. La ilustración queda centrada adentro. */
   .plate {
     grid-column: 1;
     grid-row: 1 / -1;
-    align-self: start;
+    align-self: stretch;
+    justify-self: stretch;
   }
 
   .top,

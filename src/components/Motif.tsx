@@ -32,10 +32,11 @@ function Network() {
 
   return (
     <svg {...frame} className={styles.motif}>
-      {/* La red sigue más allá de la placa. */}
+      {/* La red sigue más allá de la placa: estas líneas se prolongan bien afuera del
+          dibujo, por si la placa es más alta o más ancha que él. */}
       <path
         className={styles.faint}
-        d="M64 104L0 78M136 58L112 0M296 56L330 0M344 132L400 112M332 216L400 248M252 242L272 300M160 248L138 300M98 204L0 232"
+        d="M64 104L-200 -3M136 58L-12 -300M296 56L512 -300M344 132L600 41M332 216L600 342M252 242L375 600M160 248L11 600M98 204L-200 289"
       />
       <path
         className={styles.line}

@@ -2,6 +2,9 @@
   display: block;
   width: 100%;
   height: 100%;
+  /* La placa puede ser más alta o más ancha que el dibujo (4:3), que queda centrado; las
+     líneas que salen del dibujo siguen hasta el borde de la placa, que es la que recorta. */
+  overflow: visible;
   color: var(--on-ink);
 }
 

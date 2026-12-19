@@ -1,6 +1,15 @@
 /* Hero en tinta: el título arriba, bien grande y centrado; debajo, el campo de la
    singularidad, que sube en curva exponencial hasta una punta.
    La barra de navegación queda encima (el hero sube por debajo de ella). */
+
+/* El radio del embudo se declara con tipo para que SingularityField pueda leerlo ya
+   resuelto en píxeles. */
+@property --field-r {
+  syntax: '<length>';
+  inherits: true;
+  initial-value: 0px;
+}
+
 .hero {
   --screen: 100vh;
 
@@ -16,17 +25,30 @@
       var(--tagline-lines)
   );
 
-  /* El embudo, con las mismas cuentas que SingularityField: el radio de la malla y, con
-     él, el cuerpo (altura del cono + frente del plato). */
-  --field-r: max(60vw, 280px);
+  /* El embudo, con las mismas proporciones que usa SingularityField.
+     Tamaño: el radio de base (según el ancho de la pantalla) por una escala: el doble
+     hasta 768px de ancho y un 40% más por encima. Si con esa escala el texto y el embudo
+     no entran en la primera pantalla, el radio se achica hasta que entren: el hero negro
+     nunca mide más que una pantalla (salvo en pantallas ínfimas, donde manda el mínimo). */
+  --field-scale: 2;
+  --field-r-base: max(60vw, 280px);
+  --gap-min: clamp(26px, var(--field-r-base) * 0.05, 46px);
+  --field-r: clamp(
+    280px,
+    (var(--screen) - var(--text-h) - var(--gap-min)) / 0.397,
+    var(--field-r-base) * var(--field-scale)
+  );
+  /* Cuerpo del embudo: la altura del cono y el frente del plato. */
   --field-body: calc(var(--field-r) * 0.397);
-  /* Aire libre de la pantalla, descontados el texto y el embudo. */
-  --free: calc(var(--screen) - var(--text-h) - var(--field-body));
-  /* Separación entre el subtítulo y la punta del embudo: la misma en todos los anchos de
-     cada tramo (90px hasta 768px de ancho, 190px por encima). Solo se achica, hasta un
-     mínimo, si la pantalla es tan baja que el embudo no entraría en la primera pantalla. */
+  /* Separación entre el subtítulo y la punta del embudo: 90px hasta 768px de ancho y
+     190px por encima, siempre que entre. Si la pantalla no alcanza para el texto, esa
+     separación y el embudo, lo que cede es la separación, hasta un mínimo. */
   --gap-target: 90px;
-  --field-gap: clamp(clamp(26px, var(--field-r) * 0.05, 46px), var(--free), var(--gap-target));
+  --field-gap: clamp(
+    var(--gap-min),
+    var(--screen) - var(--text-h) - var(--field-body),
+    var(--gap-target)
+  );
   position: relative;
   isolation: isolate;
   overflow: hidden;
@@ -34,8 +56,8 @@
   flex-direction: column;
   justify-content: center; /* el conjunto (texto + embudo) queda centrado en la pantalla */
   margin-top: calc(-1 * var(--header-h));
-  /* Ocupa siempre toda la primera pantalla: lo que sigue de la página aparece recién al
-     hacer scroll. Solo crece más que la pantalla si el texto y el embudo no entran. */
+  /* Mide exactamente la primera pantalla: el fondo negro no sigue más abajo y el resto
+     de la página aparece recién al hacer scroll. */
   min-height: var(--screen);
   background: var(--ink);
   color: var(--on-ink);
@@ -132,9 +154,11 @@
   }
 }
 
-/* Más de 768px de ancho: la separación con el embudo pasa a 190px. */
+/* Más de 768px de ancho: el embudo va un 40% más grande que el de base (no el doble)
+   y la separación con el subtítulo pasa a 190px. */
 @media (min-width: 769px) {
   .hero {
+    --field-scale: 1.4;
     --gap-target: 190px;
   }
 }

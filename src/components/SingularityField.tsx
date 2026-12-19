@@ -25,8 +25,12 @@ const TILT = 1.42; // inclinación de la cámara (más alto = más de perfil)
 const CONE = 0.224; // altura del embudo como proporción fija del radio de la malla: misma forma en toda pantalla
 const FRONT = 0.173; // frente del plato: cuánto se ve por debajo del llano, como proporción del radio
 const MIN_RADIUS = 280; // radio mínimo de la malla, para pantallas angostas
-// CONE, FRONT y MIN_RADIUS se repiten en Hero.module.css (--field-r y --field-body), que con
-// ellos reserva el lugar del embudo.
+// Escala del embudo sobre el radio de base: el doble hasta 768px de ancho, 40% más por encima.
+const NARROW = '(max-width: 768px)';
+const SCALE_NARROW = 2;
+const SCALE_WIDE = 1.4;
+// Estas medidas se repiten en Hero.module.css (--field-r-base, --field-scale, --field-body),
+// que con ellas reserva el lugar del embudo y decide su radio final (--field-r).
 
 // Trazos dorados
 const TRACERS = 6;
@@ -74,6 +78,7 @@ export default function SingularityField({ className, clearRef }: Props) {
 
     const clearEl = clearRef?.current ?? null;
     const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+    const narrow = window.matchMedia(NARROW);
     // Perfil de la superficie del borde a la boca: posición relativa y longitud acumulada.
     const pathRel = new Float32Array(PATH_SAMPLES + 1);
     const pathLength = new Float32Array(PATH_SAMPLES + 1);
@@ -81,6 +86,7 @@ export default function SingularityField({ className, clearRef }: Props) {
     let height = 0;
     let clearTop = 0; // hasta dónde llega el texto, en píxeles desde arriba del lienzo
     let reserve = 0; // lugar que el texto deja reservado debajo suyo para el embudo (su margen inferior)
+    let cssRadius = 0; // radio de la malla que calculó el hero (--field-r), en píxeles
     let frame = 0;
     let onScreen = true;
 
@@ -91,9 +97,13 @@ export default function SingularityField({ className, clearRef }: Props) {
       ctx.clearRect(0, 0, width, height);
 
       // Geometría de la escena
-      // Radio exterior de la malla: sigue al ancho de la pantalla (con un mínimo), sin
-      // desbordar un lienzo bajo. Todo lo demás se mide contra este radio.
-      const R = Math.min(Math.max(width * 0.6, MIN_RADIUS), height * 1.25);
+      // Radio exterior de la malla; todo lo demás se mide contra él. Lo decide el hero
+      // (--field-r): sigue al ancho de la pantalla, con un mínimo y una escala, y se achica
+      // si la pantalla es muy baja. Si no se puede leer (navegadores sin @property), se
+      // calcula acá, sin ese último ajuste y sin desbordar un lienzo bajo.
+      const scale = narrow.matches ? SCALE_NARROW : SCALE_WIDE;
+      const R =
+        cssRadius > 0 ? cssRadius : Math.min(Math.max(width * 0.6, MIN_RADIUS) * scale, height * 1.25);
       const cx = width / 2;
       const tilt = TILT;
       const ky = Math.cos(tilt);
@@ -106,7 +116,8 @@ export default function SingularityField({ className, clearRef }: Props) {
       // no entra dejando un margen de llano abajo.
       // Del texto a la punta: lo que el texto reservó debajo suyo, menos el cuerpo del
       // embudo (cono + frente del plato). Nunca menos que una separación mínima.
-      const gap = Math.max(Math.min(46, Math.max(26, R * 0.05)), reserve - R * (CONE + FRONT));
+      const gap =
+        reserve > 0 ? Math.max(26, reserve - R * (CONE + FRONT)) : Math.min(46, Math.max(26, R * 0.05));
       const room = height - R * 0.06 - (clearTop + gap);
       const rise = Math.max(Math.min(R * CONE, room), R * 0.08);
       const tipX = cx;
@@ -354,7 +365,9 @@ export default function SingularityField({ className, clearRef }: Props) {
       width = rect.width;
       height = rect.height;
       clearTop = clearEl ? clearEl.getBoundingClientRect().bottom - rect.top : height * 0.4;
-      reserve = clearEl ? parseFloat(getComputedStyle(clearEl).marginBottom) || 0 : 0;
+      const clearStyle = clearEl ? getComputedStyle(clearEl) : null;
+      reserve = clearStyle ? parseFloat(clearStyle.marginBottom) || 0 : 0;
+      cssRadius = clearStyle ? parseFloat(clearStyle.getPropertyValue('--field-r')) || 0 : 0;
       canvas.width = Math.round(width * dpr);
       canvas.height = Math.round(height * dpr);
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
