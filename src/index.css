@@ -25,22 +25,48 @@
   --ink-line: #262627;
   --ink-line-strong: #3d3d3c;
 
-  /* Oro: mate para detalles; satinado para lo que cierra cada bloque
-     (paso 06, el 100x, los botones de acción). */
+  /* Oro. --accent-bright es EL color del sitio: el mismo tono con que se pinta el embudo
+     del hero (la constante GOLD de SingularityField.tsx). De él salen los botones, el 100x,
+     la placa del paso 06, las ilustraciones y los acentos sobre tinta. Para cambiar el color
+     de todo, se cambia acá (y en GOLD). */
+  --accent-bright: #e2c178;
+  --accent-bright-light: #eacf93; /* un paso más claro: luz de los degradés y hover */
+  --accent-bright-dark: #cba95b; /* un paso más oscuro: sombra del 100x */
+  /* Versiones oscuras, solo para detalles chicos sobre papel, donde el tono claro no se leería. */
   --accent: #b08a3e;
-  --accent-bright: #dcbb72;
   --accent-deep: #84641f;
-  --on-gold: #1a1304;
-  --gold-satin: linear-gradient(112deg, #b68d3b 0%, #d2af5e 30%, #edd89e 50%, #d3b061 68%, #b38a38 100%);
-  /* Para superficies grandes: la misma placa, con la luz más abierta y suave. */
-  --gold-plate: linear-gradient(104deg, #b88f3d 0%, #c9a653 26%, #dcc07c 52%, #cba856 76%, #b68c3a 100%);
-  --gold-text: linear-gradient(172deg, #f8edc6 0%, #e4c57e 32%, #bd9444 68%, #8f6c27 100%);
+
+  /* Color de acción: botones, el 100x y la placa del paso 06. Plano, con apenas una luz
+     suave. Las variantes «-on-ink» son opcionales: otro tono para fondo de tinta. */
+  --action-fill: linear-gradient(180deg, var(--accent-bright-light) 0%, var(--accent-bright) 100%);
+  --action-solid: var(--accent-bright);
+  --action-solid-hover: var(--accent-bright-light);
+  --action-text: #1f1700; /* texto sobre el color */
+  --action-glow: color-mix(in srgb, var(--accent-bright) 50%, transparent); /* resplandor al pasar el mouse */
+  --action-edge: rgba(0, 0, 0, 0.2); /* filo inferior */
+  --plate-fill: linear-gradient(
+    104deg,
+    var(--accent-bright) 0%,
+    var(--accent-bright-light) 50%,
+    var(--accent-bright) 100%
+  ); /* paso 06 y «Enviar» */
+  --plate-text: #1f1700;
+  --plate-caption: rgba(31, 23, 0, 0.82);
+  --figure-fill: linear-gradient(
+    172deg,
+    var(--accent-bright-light) 0%,
+    var(--accent-bright) 55%,
+    var(--accent-bright-dark) 100%
+  ); /* el 100x */
+  --figure-glow: color-mix(in srgb, var(--accent-bright) 20%, transparent); /* resplandor del panel del 100x */
 
   /* Grano fino para las superficies de tinta. */
   --grain: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 .55 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
 
-  --font-sans: 'Geist Variable', 'Geist', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --font-sans: 'Plus Jakarta Sans Variable', 'Plus Jakarta Sans', system-ui, -apple-system, 'Segoe UI', sans-serif;
   --font-mono: 'Geist Mono Variable', 'Geist Mono', ui-monospace, 'SF Mono', Menlo, monospace;
+  /* Solo para el título «Innerith Lab» del inicio: sobria y con peso. */
+  --font-display: 'Inter Tight', var(--font-sans);
 
   /* Escala tipográfica */
   --fs-title: clamp(28px, calc(1rem + 2.5vw), 52px); /* títulos de sección */
@@ -76,6 +102,8 @@ body {
   font-family: var(--font-sans);
   font-size: 16px;
   line-height: 1.55;
+  /* Plus Jakarta Sans trae el espacio entre palabras algo justo: se abre apenas. */
+  word-spacing: 0.04em;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
   text-rendering: optimizeLegibility;
@@ -114,7 +142,7 @@ textarea {
 
 ::selection {
   background: var(--accent-bright);
-  color: var(--on-gold);
+  color: var(--action-text);
 }
 
 :focus-visible {
@@ -188,12 +216,10 @@ textarea {
   pointer-events: none;
 }
 
-/* Botón de acción principal: oro satinado. Al pasar el mouse lo cruza un reflejo
-   suave y la flecha avanza. Lo usan «Contactarse» en la home y «Enviar» en el formulario. */
+/* Botón de acción principal, en el color de acción. Al pasar el mouse gana un resplandor
+   y la flecha avanza; no lleva reflejos. Lo usan «Contactarse» en la home y «Enviar» en
+   el formulario. */
 .gold-action {
-  position: relative;
-  isolation: isolate;
-  overflow: hidden;
   display: inline-flex;
   align-items: center;
   justify-content: space-between;
@@ -202,12 +228,12 @@ textarea {
   padding: 0 20px 0 24px;
   border: 0;
   border-radius: var(--radius);
-  background: var(--gold-satin);
+  background: var(--action-fill);
   box-shadow:
     inset 0 1px 0 rgba(255, 255, 255, 0.45),
-    inset 0 -1px 0 rgba(90, 60, 5, 0.3),
+    inset 0 -1px 0 var(--action-edge),
     0 1px 2px rgba(12, 12, 13, 0.18);
-  color: var(--on-gold);
+  color: var(--action-text);
   font-size: 16px;
   font-weight: 500;
   letter-spacing: -0.005em;
@@ -217,19 +243,15 @@ textarea {
     transform 0.3s var(--ease-out);
 }
 
-.gold-action:focus-visible {
-  outline: 2px solid var(--on-gold);
-  outline-offset: -5px;
+/* Sobre fondo de tinta puede llevar otra variante del color (si está definida). */
+.ink-surface .gold-action {
+  background: var(--action-fill-on-ink, var(--action-fill));
+  color: var(--action-text-on-ink, var(--action-text));
 }
 
-.gold-action::after {
-  content: '';
-  position: absolute;
-  inset: 0;
-  z-index: -1;
-  background: linear-gradient(105deg, transparent 38%, rgba(255, 255, 255, 0.55) 50%, transparent 62%);
-  transform: translateX(-120%);
-  pointer-events: none;
+.gold-action:focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: -5px;
 }
 
 .arrow-icon {
@@ -247,12 +269,8 @@ textarea {
   .gold-action:hover {
     box-shadow:
       inset 0 1px 0 rgba(255, 255, 255, 0.55),
-      inset 0 -1px 0 rgba(90, 60, 5, 0.3),
-      0 10px 28px -10px rgba(176, 138, 62, 0.65);
-  }
-
-  .gold-action:hover::after {
-    animation: gold-sheen 0.9s var(--ease-out);
+      inset 0 -1px 0 var(--action-edge),
+      0 10px 28px -10px var(--action-glow);
   }
 
   .gold-action:hover .arrow-icon {
@@ -262,16 +280,6 @@ textarea {
 
 .gold-action:active {
   transform: translateY(1px);
-}
-
-@keyframes gold-sheen {
-  from {
-    transform: translateX(-120%);
-  }
-
-  to {
-    transform: translateX(120%);
-  }
 }
 
 /* Enlace de texto con flecha: «Explorar», «Volver al inicio». */
@@ -314,9 +322,5 @@ textarea {
   .gold-action,
   .arrow-icon {
     transition: none;
-  }
-
-  .gold-action:hover::after {
-    animation: none;
   }
 }

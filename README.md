@@ -18,7 +18,7 @@ npm run build    # genera dist/
 - **Campo animado del hero**: `src/components/SingularityField.tsx` (los parámetros están arriba del archivo).
 - **Ilustraciones de producto**: `src/components/Motif.tsx`.
 
-Las fuentes (Geist y Geist Mono) van incluidas en el sitio vía `@fontsource-variable`, sin pedidos a terceros.
+Las fuentes van incluidas en el sitio, sin pedidos a terceros: Plus Jakarta Sans para todo, Geist Mono para las etiquetas e Inter Tight (negrita) solo para el título del inicio.
 
 ## Pendiente
 

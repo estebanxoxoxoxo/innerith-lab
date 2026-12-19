@@ -2,7 +2,7 @@
 
 export const site = {
   name: 'Innerith Lab',
-  tagline: 'Un laboratorio deep tech en tiempos de singularidad',
+  tagline: 'Desarrollando tecnología profunda para la era de la singularidad',
   // TODO: reemplazar por el correo real, p. ej. { label: 'hola@…', href: 'mailto:hola@…' }
   contact: { label: '[correo de contacto]', href: '#contacto' },
 };
@@ -80,7 +80,7 @@ export type Step = {
 
 export const ourProcess = {
   title: 'De nuestra visión a construcción 100x',
-  label: '[03] Nuestro proceso',
+  label: '[02] Nuestro proceso',
   steps: [
     { number: '01', title: 'Visión', caption: 'Nuestra visión del futuro.' },
     { number: '02', title: 'Ideas', caption: 'Conceptos claros e intenciones que nacen de esa visión.' },
@@ -91,13 +91,16 @@ export const ourProcess = {
     },
     {
       number: '04',
-      title: 'Entendimiento de que la innovación es posible',
-      caption: 'La prueba de que se puede: la idea deja de ser una apuesta.',
+      title: 'Entendimiento interno de que la innovación es posible',
+      caption: 'La evidencia de que la innovación tiene cierta dificultad técnica, pero es posible.',
     },
     {
       number: '05',
-      title: 'Hiperespecificación ontológica',
-      caption: 'Definimos toda la ontología de la innovación y, con la misma precisión, todo lo que no es.',
+      title: 'Hiperespecificación ontológica:',
+      accent: 'Devtool interna',
+      // El espacio fijo (\u00a0) evita que la «Y» quede sola al final de un renglón.
+      caption:
+        'Definimos con precisión y completitud la ontología del proyecto. Cada concepto, cada parte, toda la verdad, sin silencios. Y\u00a0con igual rigor, todo lo que no es.',
       highlight: true,
     },
     {
@@ -106,7 +109,7 @@ export const ourProcess = {
       accent: '100x',
       gold: true,
       caption:
-        'Sabiendo con total precisión qué tiene que construir, la IA construye con autonomía y precisión, a otra velocidad.',
+        'Con la ontología hiperespecificada, la IA conoce con exactitud la meta: avanza sin transitar caminos incorrectos, verificando con tests precisos en cada iteración hasta alcanzarla. Rápido, con eficacia y con una autonomía muy superior.',
     },
   ] satisfies Step[],
 };
@@ -115,8 +118,8 @@ export type Spec = { key: string; value: string };
 
 // TODO: especificaciones de ejemplo (placeholder) hasta tener las reales.
 export const devtool = {
-  title: 'Tenemos una devtool interna que nos potencia: de nuestra visión a construirla en modo 100x',
-  label: '[02] Devtool interna',
+  title: 'Tenemos una devtool interna que nos potencia',
+  label: '[03] Devtool interna',
   specs: [
     { key: 'Entrada', value: 'Visión, conceptos e intenciones en lenguaje natural.' },
     { key: 'Formatos', value: 'Proyectos, papers y specs técnicas.' },

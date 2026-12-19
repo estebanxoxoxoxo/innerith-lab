@@ -3,24 +3,6 @@ import SectionHeader from '../components/SectionHeader';
 import { devtool } from '../content';
 import styles from './Devtool.module.css';
 
-// Regla graduada del panel de resultado: cien divisiones; la última, en oro.
-function Scale() {
-  return (
-    <svg className={styles.scale} viewBox="0 0 100 14" preserveAspectRatio="none" aria-hidden="true">
-      {Array.from({ length: 101 }, (_, i) => (
-        <line
-          key={i}
-          x1={i}
-          x2={i}
-          y1="0"
-          y2={i === 100 ? 14 : i % 10 === 0 ? 10 : 5}
-          className={i === 100 ? styles.scaleEnd : undefined}
-        />
-      ))}
-    </svg>
-  );
-}
-
 export default function Devtool() {
   const { specs, result } = devtool;
 
@@ -43,7 +25,6 @@ export default function Devtool() {
             ))}
 
             <div className={`ink-surface ${styles.result}`}>
-              <Scale />
               <dt className={`${styles.key} ${styles.resultKey}`}>
                 <span className={styles.keyName}>{result.key}</span>
               </dt>

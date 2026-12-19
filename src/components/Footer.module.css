@@ -27,7 +27,7 @@
   font-size: var(--fs-title);
   font-weight: 500;
   line-height: 1.04;
-  letter-spacing: -0.04em;
+  letter-spacing: -0.028em;
 }
 
 .text {
@@ -96,8 +96,8 @@
   padding: 0 20px;
   border: 0;
   border-radius: var(--radius);
-  background: var(--accent-bright);
-  color: var(--on-gold);
+  background: var(--action-solid-on-ink, var(--action-solid));
+  color: var(--action-text-on-ink, var(--action-text));
   font-weight: 500;
   cursor: pointer;
   transition: background-color 0.25s ease;
@@ -109,7 +109,7 @@
 
 @media (hover: hover) {
   .button:hover {
-    background: #ecd392;
+    background: var(--action-solid-hover-on-ink, var(--action-solid-hover));
   }
 }
 
@@ -131,7 +131,7 @@
   gap: 10px;
   color: var(--on-ink);
   font-weight: 600;
-  letter-spacing: -0.01em;
+  letter-spacing: -0.005em;
 }
 
 .brand :global(.logo-dot) {

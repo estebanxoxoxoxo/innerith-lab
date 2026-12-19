@@ -59,7 +59,8 @@
 .submit {
   min-height: 60px;
   border-radius: 0;
-  background: var(--gold-plate);
+  background: var(--plate-fill);
+  color: var(--plate-text);
 }
 
 /* Correo y asunto lado a lado. */

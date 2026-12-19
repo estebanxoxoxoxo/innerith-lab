@@ -1,4 +1,5 @@
 .section {
+  border-top: 1px solid var(--line);
   background: var(--paper-raised);
 }
 
@@ -62,7 +63,7 @@
   color: var(--ink);
   font-size: clamp(18px, calc(1rem + 0.4vw), 21px);
   line-height: 1.32;
-  letter-spacing: -0.015em;
+  letter-spacing: -0.008em;
 }
 
 @media (hover: hover) {
@@ -78,30 +79,9 @@
   flex-direction: column;
   gap: clamp(8px, 1.4vw, 20px);
   padding: clamp(24px, 3.6vw, 48px);
-  padding-top: clamp(44px, 5vw, 64px);
   background:
-    radial-gradient(60% 120% at 6% 110%, rgba(196, 150, 54, 0.26), rgba(196, 150, 54, 0) 62%),
+    radial-gradient(60% 120% at 6% 110%, var(--figure-glow), transparent 62%),
     var(--ink);
-}
-
-.scale {
-  --inset: clamp(24px, 3.6vw, 48px);
-  position: absolute;
-  top: 0;
-  left: var(--inset);
-  width: calc(100% - 2 * var(--inset));
-  height: 14px;
-  overflow: visible;
-  stroke: var(--ink-line-strong);
-}
-
-.scale line {
-  stroke-width: 1;
-  vector-effect: non-scaling-stroke;
-}
-
-.scaleEnd {
-  stroke: var(--accent-bright);
 }
 
 .resultKey,
@@ -110,7 +90,7 @@
 }
 
 .resultKey .keyName::before {
-  background: var(--accent-bright);
+  background: var(--action-solid-on-ink, var(--action-solid));
 }
 
 .resultRow {
@@ -127,9 +107,9 @@
   font-size: clamp(104px, calc(3rem + 17vw), 300px);
   font-weight: 500;
   line-height: 0.8;
-  letter-spacing: -0.065em;
+  letter-spacing: -0.05em;
   font-variant-numeric: tabular-nums;
-  background: var(--gold-text);
+  background: var(--figure-fill);
   -webkit-background-clip: text;
   background-clip: text;
   color: transparent;
@@ -141,7 +121,7 @@
   color: var(--on-ink-2);
   font-size: clamp(18px, calc(1rem + 0.6vw), 24px);
   line-height: 1.28;
-  letter-spacing: -0.015em;
+  letter-spacing: -0.008em;
 }
 
 @media (min-width: 600px) {

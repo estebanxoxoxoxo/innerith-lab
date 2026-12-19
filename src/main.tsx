@@ -1,8 +1,11 @@
 import { StrictMode } from 'react';
 import { createRoot } from 'react-dom/client';
 import { RouterProvider } from 'react-router/dom';
-import '@fontsource-variable/geist';
+// Fuente del sitio (títulos de sección, textos, menú) y monoespaciada de las etiquetas.
+import '@fontsource-variable/plus-jakarta-sans';
 import '@fontsource-variable/geist-mono';
+// Fuente del título del inicio: solo el peso que se usa.
+import '@fontsource/inter-tight/700.css';
 // Los estilos base van antes que los componentes: así cada módulo puede ajustarlos.
 import './index.css';
 import { router } from './router';

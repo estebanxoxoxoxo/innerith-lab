@@ -1,13 +1,16 @@
 /* Hero en tinta: el título arriba, bien grande y centrado; debajo, el campo de la
-   singularidad. La barra de navegación queda encima (el hero sube por debajo de ella). */
+   singularidad, que sube en curva exponencial hasta una punta.
+   La barra de navegación queda encima (el hero sube por debajo de ella). */
 .hero {
   position: relative;
   isolation: isolate;
   overflow: hidden;
   margin-top: calc(-1 * var(--header-h));
-  min-height: clamp(540px, min(88svh, 70vw + 260px), 940px);
+  /* Alto justo para el texto, el cono (pegado al subtítulo) y el llano. Texto y cono
+     crecen con el ancho de la pantalla, así que el alto también. */
+  min-height: clamp(330px, min(92svh, 36.9vw + 186px), 790px);
   background:
-    radial-gradient(60% 46% at 50% 74%, rgba(176, 138, 62, 0.16), rgba(176, 138, 62, 0) 70%),
+    radial-gradient(56% 40% at 50% 86%, rgba(176, 138, 62, 0.15), rgba(176, 138, 62, 0) 70%),
     var(--ink);
   color: var(--on-ink);
 }
@@ -29,9 +32,6 @@
   z-index: -1;
   width: 100%;
   height: 100%;
-  /* El plano lejano (detrás del título) queda más tenue. */
-  -webkit-mask-image: linear-gradient(to bottom, rgba(0, 0, 0, 0.28) 0%, rgba(0, 0, 0, 0.5) 30%, #000 58%);
-  mask-image: linear-gradient(to bottom, rgba(0, 0, 0, 0.28) 0%, rgba(0, 0, 0, 0.5) 30%, #000 58%);
   animation: field-in 2.4s ease-out both;
 }
 
@@ -39,22 +39,29 @@
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: clamp(10px, 1.4vw, 20px);
+  gap: clamp(3px, 0.4vw, 6px); /* separación mínima: el subtítulo casi pegado al título */
   padding-top: calc(var(--header-h) + clamp(20px, 3.4vw, 52px));
   text-align: center;
 }
 
 .title {
-  /* Compensa el aire interno de la tipografía. */
-  margin-top: -0.06em;
-  /* El degradé se recorta a la caja del texto: este aire evita que el tracking
-     negativo deje afuera el borde de la última letra. */
-  padding: 0 0.07em 0.04em;
-  font-size: clamp(54px, 15.8vw, 252px);
-  font-weight: 400;
-  line-height: 0.9;
-  letter-spacing: -0.065em;
+  /* El degradé se recorta a la caja del texto: el aire de arriba y de los lados evita
+     que queden afuera las astas altas y, por el tracking negativo, el borde de la
+     última letra. Abajo no lleva nada: la caja termina en la base de las letras. */
+  padding: 0.04em 0.07em 0;
+  font-family: var(--font-display);
+  /* Con este cuerpo el título ocupa cerca del 78 % del ancho de la pantalla. */
+  font-size: clamp(48px, 15.4vw, 221px);
+  font-weight: 700;
+  /* Interlínea mínima: la caja termina al ras de la base de las letras, así el
+     subtítulo queda pegado, sin hueco. */
+  line-height: 0.75;
+  letter-spacing: -0.045em;
+  word-spacing: normal; /* el título usa otra fuente: no lleva el ajuste del sitio */
   white-space: nowrap;
+  /* No se puede seleccionar con el mouse (sigue siendo texto para lectores y buscadores). */
+  -webkit-user-select: none;
+  user-select: none;
   background: linear-gradient(180deg, #ffffff 18%, #c9c6bd 100%);
   -webkit-background-clip: text;
   background-clip: text;
@@ -62,15 +69,35 @@
   animation: rise 1.3s var(--ease-out) both;
 }
 
+/* El subtítulo nunca queda más ancho que el título.
+   Móvil (hasta 703px): dos renglones. En teléfonos angostos el cuerpo acompaña al
+   título (4.5vw) para que el bloque no lo sobrepase; el tope es 18px. */
 .tagline {
-  max-width: 30em;
-  color: var(--on-ink-2);
-  font-size: clamp(18px, calc(0.85rem + 1vw), 28px);
+  max-width: 18em; /* obliga a los dos renglones */
+  color: var(--accent-bright); /* el dorado del sitio, el mismo del embudo */
+  font-size: clamp(16px, 4.5vw, 18px);
   font-weight: 400;
   line-height: 1.25;
-  letter-spacing: -0.02em;
+  letter-spacing: -0.01em;
   text-wrap: balance;
+  -webkit-user-select: none;
+  user-select: none;
   animation: rise 1.3s var(--ease-out) 0.18s both;
+}
+
+/* Tablet (704–899px): un solo renglón que mide lo mismo que el título y crece con él. */
+@media (min-width: 704px) {
+  .tagline {
+    max-width: none;
+    font-size: 2.56vw;
+  }
+}
+
+/* Escritorio (desde 900px): 23px fijos. */
+@media (min-width: 900px) {
+  .tagline {
+    font-size: 23px;
+  }
 }
 
 @keyframes rise {
@@ -92,12 +119,6 @@
 
   to {
     opacity: 1;
-  }
-}
-
-@media (max-width: 599px) {
-  .hero {
-    min-height: clamp(500px, 78svh, 680px);
   }
 }
 

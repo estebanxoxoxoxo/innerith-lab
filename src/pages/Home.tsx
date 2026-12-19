@@ -13,8 +13,8 @@ export default function Home() {
       <Hero />
       <Products />
       <ContactCta tone="dark" />
-      <Devtool />
       <Process />
+      <Devtool />
       <ContactCta tone="light" />
     </>
   );

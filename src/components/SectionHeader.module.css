@@ -5,11 +5,14 @@
 }
 
 .title {
-  max-width: 21em;
+  /* Ocupa todo el ancho de la sección y el texto llena cada renglón hasta el borde
+     (sin repartirse en renglones parejos); «pretty» solo evita una palabra suelta al final. */
+  width: 100%;
+  text-wrap: pretty;
   font-size: var(--fs-title);
   font-weight: 500;
   line-height: 1.04;
-  letter-spacing: -0.04em;
+  letter-spacing: -0.028em;
 }
 
 .meta {

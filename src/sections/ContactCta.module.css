@@ -45,9 +45,11 @@
 }
 
 .title {
-  max-width: 19em;
+  /* Ocupa todo el ancho de la sección, igual que los demás títulos de sección. */
+  width: 100%;
+  text-wrap: pretty;
   font-size: var(--fs-title);
   font-weight: 500;
   line-height: 1.06;
-  letter-spacing: -0.04em;
+  letter-spacing: -0.028em;
 }
