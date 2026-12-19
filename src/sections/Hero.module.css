@@ -22,13 +22,11 @@
   --field-body: calc(var(--field-r) * 0.397);
   /* Aire libre de la pantalla, descontados el texto y el embudo. */
   --free: calc(var(--screen) - var(--text-h) - var(--field-body));
-  /* Separación entre el subtítulo y la punta del embudo: la mitad del aire libre (la otra
-     mitad se reparte arriba y abajo), con un mínimo para pantallas bajas y un tope. */
-  --field-gap: clamp(
-    clamp(26px, var(--field-r) * 0.05, 46px),
-    var(--free) * 0.5,
-    clamp(64px, var(--field-r) * 0.15, 124px)
-  );
+  /* Separación entre el subtítulo y la punta del embudo: la misma en todos los anchos de
+     cada tramo (90px hasta 768px de ancho, 190px por encima). Solo se achica, hasta un
+     mínimo, si la pantalla es tan baja que el embudo no entraría en la primera pantalla. */
+  --gap-target: 90px;
+  --field-gap: clamp(clamp(26px, var(--field-r) * 0.05, 46px), var(--free), var(--gap-target));
   position: relative;
   isolation: isolate;
   overflow: hidden;
@@ -131,6 +129,13 @@
 
   .tagline {
     max-width: none;
+  }
+}
+
+/* Más de 768px de ancho: la separación con el embudo pasa a 190px. */
+@media (min-width: 769px) {
+  .hero {
+    --gap-target: 190px;
   }
 }
 
