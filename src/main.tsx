@@ -6,6 +6,8 @@ import '@fontsource-variable/plus-jakarta-sans';
 import '@fontsource-variable/geist-mono';
 // Fuente del título del inicio: solo el peso que se usa.
 import '@fontsource/inter-tight/700.css';
+// Fuente de los títulos de sección (prueba): serif gruesa del género de Elephant.
+import '@fontsource/abril-fatface/400.css';
 // Los estilos base van antes que los componentes: así cada módulo puede ajustarlos.
 import './index.css';
 import { router } from './router';

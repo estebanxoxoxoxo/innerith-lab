@@ -67,6 +67,9 @@
   --font-mono: 'Geist Mono Variable', 'Geist Mono', ui-monospace, 'SF Mono', Menlo, monospace;
   /* Solo para el título «Innerith Lab» del inicio: sobria y con peso. */
   --font-display: 'Inter Tight', var(--font-sans);
+  /* Solo para los títulos de las tres secciones: serif gruesa de mucho contraste, la
+     alternativa libre más cercana a Elephant (que es de pago y no se puede servir). */
+  --font-title: 'Abril Fatface', Georgia, 'Times New Roman', serif;
 
   /* Escala tipográfica */
   --fs-title: clamp(28px, calc(1rem + 2.5vw), 52px); /* títulos de sección */
