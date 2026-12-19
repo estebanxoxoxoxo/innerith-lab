@@ -2,17 +2,51 @@
    singularidad, que sube en curva exponencial hasta una punta.
    La barra de navegación queda encima (el hero sube por debajo de ella). */
 .hero {
+  --screen: 100vh;
+
+  /* Medidas del texto. Se declaran acá porque con ellas se calcula cuánto alto ocupa
+     (--text-h) y, por lo tanto, cuánto aire queda libre en la pantalla. */
+  --pad-top: calc(var(--header-h) + clamp(20px, 3.4vw, 52px));
+  --title-size: clamp(48px, 15.4vw, 221px);
+  --text-gap: clamp(3px, 0.4vw, 6px); /* separación mínima entre título y subtítulo */
+  --tagline-size: clamp(16px, 4.5vw, 18px);
+  --tagline-lines: 2;
+  --text-h: calc(
+    var(--pad-top) + var(--title-size) * 0.79 + var(--text-gap) + var(--tagline-size) * 1.25 *
+      var(--tagline-lines)
+  );
+
+  /* El embudo, con las mismas cuentas que SingularityField: el radio de la malla y, con
+     él, el cuerpo (altura del cono + frente del plato). */
+  --field-r: max(60vw, 280px);
+  --field-body: calc(var(--field-r) * 0.397);
+  /* Aire libre de la pantalla, descontados el texto y el embudo. */
+  --free: calc(var(--screen) - var(--text-h) - var(--field-body));
+  /* Separación entre el subtítulo y la punta del embudo: la mitad del aire libre (la otra
+     mitad se reparte arriba y abajo), con un mínimo para pantallas bajas y un tope. */
+  --field-gap: clamp(
+    clamp(26px, var(--field-r) * 0.05, 46px),
+    var(--free) * 0.5,
+    clamp(64px, var(--field-r) * 0.15, 124px)
+  );
   position: relative;
   isolation: isolate;
   overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  justify-content: center; /* el conjunto (texto + embudo) queda centrado en la pantalla */
   margin-top: calc(-1 * var(--header-h));
-  /* Alto justo para el texto, el cono (pegado al subtítulo) y el llano. Texto y cono
-     crecen con el ancho de la pantalla, así que el alto también. */
-  min-height: clamp(330px, min(92svh, 36.9vw + 186px), 790px);
-  background:
-    radial-gradient(56% 40% at 50% 86%, rgba(176, 138, 62, 0.15), rgba(176, 138, 62, 0) 70%),
-    var(--ink);
+  /* Ocupa siempre toda la primera pantalla: lo que sigue de la página aparece recién al
+     hacer scroll. Solo crece más que la pantalla si el texto y el embudo no entran. */
+  min-height: var(--screen);
+  background: var(--ink);
   color: var(--on-ink);
+}
+
+@supports (height: 100svh) {
+  .hero {
+    --screen: 100svh;
+  }
 }
 
 /* Grano */
@@ -39,8 +73,11 @@
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: clamp(3px, 0.4vw, 6px); /* separación mínima: el subtítulo casi pegado al título */
-  padding-top: calc(var(--header-h) + clamp(20px, 3.4vw, 52px));
+  gap: var(--text-gap); /* el subtítulo casi pegado al título */
+  padding-top: var(--pad-top);
+  /* El margen reserva el lugar del embudo, que se dibuja en el lienzo de fondo: la
+     separación y el cuerpo. SingularityField lee este margen para ubicar la punta. */
+  margin-bottom: calc(var(--field-gap) + var(--field-body));
   text-align: center;
 }
 
@@ -51,7 +88,7 @@
   padding: 0.04em 0.07em 0;
   font-family: var(--font-display);
   /* Con este cuerpo el título ocupa cerca del 78 % del ancho de la pantalla. */
-  font-size: clamp(48px, 15.4vw, 221px);
+  font-size: var(--title-size);
   font-weight: 700;
   /* Interlínea mínima: la caja termina al ras de la base de las letras, así el
      subtítulo queda pegado, sin hueco. */
@@ -75,7 +112,7 @@
 .tagline {
   max-width: 18em; /* obliga a los dos renglones */
   color: var(--accent-bright); /* el dorado del sitio, el mismo del embudo */
-  font-size: clamp(16px, 4.5vw, 18px);
+  font-size: var(--tagline-size);
   font-weight: 400;
   line-height: 1.25;
   letter-spacing: -0.01em;
@@ -87,16 +124,20 @@
 
 /* Tablet (704–899px): un solo renglón que mide lo mismo que el título y crece con él. */
 @media (min-width: 704px) {
+  .hero {
+    --tagline-size: 2.56vw;
+    --tagline-lines: 1;
+  }
+
   .tagline {
     max-width: none;
-    font-size: 2.56vw;
   }
 }
 
 /* Escritorio (desde 900px): 23px fijos. */
 @media (min-width: 900px) {
-  .tagline {
-    font-size: 23px;
+  .hero {
+    --tagline-size: 23px;
   }
 }
 

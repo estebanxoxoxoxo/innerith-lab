@@ -23,7 +23,10 @@ const LIFT = 0.12; // parte de la altura que el plato gana en subida pareja, ant
 const TWIST = 0.3; // espiral de los radios
 const TILT = 1.42; // inclinación de la cámara (más alto = más de perfil)
 const CONE = 0.224; // altura del embudo como proporción fija del radio de la malla: misma forma en toda pantalla
+const FRONT = 0.173; // frente del plato: cuánto se ve por debajo del llano, como proporción del radio
 const MIN_RADIUS = 280; // radio mínimo de la malla, para pantallas angostas
+// CONE, FRONT y MIN_RADIUS se repiten en Hero.module.css (--field-r y --field-body), que con
+// ellos reserva el lugar del embudo.
 
 // Trazos dorados
 const TRACERS = 6;
@@ -38,6 +41,7 @@ const PROFILE_START = 0.6; // posición (relativa) donde empieza a verse la curv
 
 const PAPER = [244, 242, 237] as const;
 const GOLD = [226, 193, 120] as const; // el dorado de la malla y de las puntas de los trazos
+const UNDERGLOW = [176, 138, 62] as const; // oro oscuro del resplandor bajo el plato
 
 type Rgb = readonly [number, number, number];
 type Point = [x: number, y: number, scale: number];
@@ -76,6 +80,7 @@ export default function SingularityField({ className, clearRef }: Props) {
     let width = 0;
     let height = 0;
     let clearTop = 0; // hasta dónde llega el texto, en píxeles desde arriba del lienzo
+    let reserve = 0; // lugar que el texto deja reservado debajo suyo para el embudo (su margen inferior)
     let frame = 0;
     let onScreen = true;
 
@@ -95,11 +100,13 @@ export default function SingularityField({ className, clearRef }: Props) {
       const kz = Math.sin(tilt);
       const focal = R * 2.6;
 
-      // El embudo se coloca de arriba hacia abajo: su punta queda a una distancia corta del
-      // texto y de ahí baja hasta el llano. Su altura es una proporción fija de su ancho (el
-      // radio de la malla), así conserva la misma forma en escritorio y en móvil; solo se
-      // achica si no entra dejando un margen de llano abajo.
-      const gap = Math.min(46, Math.max(26, R * 0.05)); // del texto a la punta
+      // El embudo se coloca de arriba hacia abajo: su punta queda separada del texto y de
+      // ahí baja hasta el llano. Su altura es una proporción fija de su ancho (el radio de
+      // la malla), así conserva la misma forma en escritorio y en móvil; solo se achica si
+      // no entra dejando un margen de llano abajo.
+      // Del texto a la punta: lo que el texto reservó debajo suyo, menos el cuerpo del
+      // embudo (cono + frente del plato). Nunca menos que una separación mínima.
+      const gap = Math.max(Math.min(46, Math.max(26, R * 0.05)), reserve - R * (CONE + FRONT));
       const room = height - R * 0.06 - (clearTop + gap);
       const rise = Math.max(Math.min(R * CONE, room), R * 0.08);
       const tipX = cx;
@@ -131,6 +138,19 @@ export default function SingularityField({ className, clearRef }: Props) {
       const fade = (rel: number) => smooth(1, 0.66, rel) * dissolve(rel);
       // Al subir, la línea se vuelve dorada.
       const tone = (rel: number) => mix(PAPER, GOLD, smooth(0.2, 0.015, rel));
+
+      // Resplandor cálido bajo el plato: una elipse muy tenue que acompaña al embudo donde
+      // sea que quede dentro del hero.
+      const glowRadius = R * 0.93;
+      ctx.save();
+      ctx.translate(cx, baseY + R * 0.08);
+      ctx.scale(1, 0.38);
+      const under = ctx.createRadialGradient(0, 0, 0, 0, 0, glowRadius);
+      under.addColorStop(0, rgba(UNDERGLOW, 0.15));
+      under.addColorStop(0.7, rgba(UNDERGLOW, 0));
+      ctx.fillStyle = under;
+      ctx.fillRect(-glowRadius, -glowRadius, glowRadius * 2, glowRadius * 2);
+      ctx.restore();
 
       const flow = (t * 0.085) % 1; // los anillos avanzan hacia el centro y suben
       const spin = t * 0.018; // rotación lenta de toda la malla
@@ -334,6 +354,7 @@ export default function SingularityField({ className, clearRef }: Props) {
       width = rect.width;
       height = rect.height;
       clearTop = clearEl ? clearEl.getBoundingClientRect().bottom - rect.top : height * 0.4;
+      reserve = clearEl ? parseFloat(getComputedStyle(clearEl).marginBottom) || 0 : 0;
       canvas.width = Math.round(width * dpr);
       canvas.height = Math.round(height * dpr);
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
