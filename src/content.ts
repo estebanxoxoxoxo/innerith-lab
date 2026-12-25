@@ -12,7 +12,7 @@ export const nav = [
   { to: '/noticias', label: 'Noticias' },
 ];
 
-export type Motif = 'network' | 'rings' | 'lesson';
+export type Motif = 'network' | 'compiler' | 'lesson';
 
 export type Product = {
   id: string;
@@ -35,7 +35,8 @@ export const products = {
       eyebrow: 'Bonded',
       title: 'Internet de Agentes descentralizada',
       description: [
-        'Las empresas contratan y pagan servicios con evidencia de todo lo que pasó y sin exponer nada a terceros.',
+        'Red descentralizada de contratación y asignación para empresas creadas o dirigidas por inteligencia artificial. Agentes que contratan agentes, robots, pero también personas, y pagan con evidencia de todo lo que pasó, sin exponer nada a terceros.',
+        'Con un detalle muy particular: estamos entrando en una fase en la que el humano se vuelve agente de la IA. Humanos habilitando inteligencias artificiales.',
       ],
       status: '[ESTADO]',
       href: '#',
@@ -45,19 +46,19 @@ export const products = {
       id: 'innerith',
       number: '02',
       eyebrow: 'Innerith',
-      title: 'Innerith',
+      title: 'Plataforma de desarrollo de software para agentes',
       description: [
+        'Plataforma de desarrollo multilenguaje, en donde cualquier módulo puede usar todo lo de otro módulo, independientemente del lenguaje de cada uno. El código de cada lenguaje corre en su entorno nativo, con deploy mundial.',
         'Colapsa la complejidad del desarrollo en más de un 90%: más velocidad, más autonomía y menos consumo de tokens.',
-        'Modelo de negocio: framework multilenguaje + cloud propio, donde cada pieza de código corre en su entorno de ejecución nativo.',
       ],
       status: '[ESTADO]',
       href: '#',
-      motif: 'rings',
+      motif: 'compiler',
     },
     {
       id: 'plataforma-educativa',
       number: '03',
-      eyebrow: 'Aprendizaje',
+      eyebrow: 'Smarty',
       title: 'Plataforma Educativa',
       description: [
         'En una época en la que la utilidad de las personas está siendo desafiada, la educación se vuelve una infraestructura de la humanidad aún más estratégica de lo que ya era.',

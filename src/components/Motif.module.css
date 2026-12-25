@@ -9,10 +9,7 @@
 }
 
 .line,
-.faint,
-.strong,
-.ring,
-.flow {
+.faint {
   fill: none;
   stroke: currentColor;
   stroke-width: 1;
@@ -25,16 +22,6 @@
 
 .faint {
   stroke-opacity: 0.14;
-}
-
-.strong {
-  stroke-opacity: 0.7;
-}
-
-.ring {
-  stroke: var(--accent-bright);
-  stroke-opacity: 0.32;
-  stroke-dasharray: 2 5;
 }
 
 .node {
@@ -55,36 +42,221 @@
   opacity: 0.16;
 }
 
-/* Un trazo corto y dorado que recorre la línea hacia el núcleo. */
-.flow {
+/* ---------- Compilador (Innerith) ----------
+   Repositorio 0–11 % del ciclo, archivos 11–59 %, compilación 59–77 %, despliegue 77–100 %. La duración, --cycle, sale
+   de Motif.tsx. Lo que pasa
+   adentro de cada parte empieza con su propio retraso y se reinicia a mitad de ciclo.
+   Sin animación queda a la vista el paquete ya desplegado. */
+.repo,
+.editor,
+.merge,
+.compiling,
+.ship {
+  opacity: 0;
+}
+
+.code {
+  fill: currentColor;
+  font-family: var(--font-mono);
+  font-size: 13px;
+}
+
+.language {
+  fill: currentColor;
+  fill-rule: evenodd;
+}
+
+.codeOnGold {
+  fill: var(--ink);
+}
+
+.codeGold {
+  fill: var(--accent-bright);
+}
+
+.keyword {
+  fill-opacity: 0.55;
+}
+
+.centered {
+  text-anchor: middle;
+}
+
+.used,
+.route,
+.loader {
+  fill: none;
   stroke: var(--accent-bright);
-  stroke-opacity: 0.9;
-  stroke-dasharray: 6 194;
-  stroke-dashoffset: 6;
-  animation: flow 5.6s linear infinite;
+  stroke-width: 1.5;
 }
 
-.fast {
-  stroke-dasharray: 22 178;
-  stroke-dashoffset: 22;
-  animation: flow-fast 1.9s linear infinite;
+.route {
+  stroke-opacity: 0.55;
+  stroke-dasharray: 100 200;
 }
 
-@keyframes flow {
-  to {
-    stroke-dashoffset: -194;
+.base {
+  fill: var(--ink);
+  stroke: currentColor;
+  stroke-opacity: 0.25;
+  stroke-width: 1.5;
+}
+
+.loader {
+  stroke-width: 3.5;
+  stroke-linecap: round;
+  stroke-dasharray: 26 74;
+}
+
+.compiled {
+  stroke-width: 3;
+}
+
+.face {
+  fill: var(--accent-bright);
+  stroke: var(--ink);
+  stroke-width: 1.5;
+  stroke-linejoin: round;
+}
+
+.chip {
+  fill: var(--ink);
+  stroke: var(--accent-bright);
+  stroke-width: 1.3;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .repo,
+  .editor,
+  .opened,
+  .appear,
+  .merge,
+  .build,
+  .compiling,
+  .deploy,
+  .route,
+  .ship {
+    animation: var(--cycle) ease-in-out infinite backwards;
+  }
+
+  .repo {
+    transform-origin: 200px 100px;
+    animation-name: repo;
+  }
+
+  .editor {
+    transform-origin: 200px 150px;
+    animation-name: editor;
+  }
+
+  .opened {
+    animation-name: opened;
+  }
+
+  .appear {
+    animation-name: appear;
+  }
+
+  .merge {
+    animation-name: merge;
+  }
+
+  .build {
+    transform-origin: 200px 150px;
+    animation-name: build;
+  }
+
+  .compiling {
+    animation-name: compiling;
+  }
+
+  .loader {
+    animation: spin 1.3s linear infinite;
+  }
+
+  .deploy {
+    animation-name: deploy;
+  }
+
+  .route {
+    animation-name: route;
+  }
+
+  .ship {
+    animation-name: ship;
   }
 }
 
-@keyframes flow-fast {
-  to {
-    stroke-dashoffset: -178;
-  }
+/* Se entra al logo: crece hasta salirse de la placa y detrás aparecen los archivos. */
+@keyframes repo {
+  0% { opacity: 0; transform: scale(0.9); }
+  1.5%, 8.5% { opacity: 1; transform: none; animation-timing-function: ease-in; }
+  11.7%, 100% { opacity: 0; transform: scale(6); }
+}
+
+@keyframes editor {
+  0%, 10.22% { opacity: 0; transform: scale(0.8); }
+  12.77%, 57.87% { opacity: 1; transform: none; }
+  59.99%, 100% { opacity: 0; transform: scale(0.7); }
+}
+
+@keyframes opened {
+  0% { opacity: 0; }
+  1.06%, 14.46% { opacity: 1; }
+  15.53%, 100% { opacity: 0; }
+}
+
+@keyframes appear {
+  0% { opacity: 0; }
+  1.28%, 50% { opacity: 1; }
+  50.1%, 100% { opacity: 0; }
+}
+
+@keyframes merge {
+  0% { opacity: 0; transform: translate(var(--x), var(--y)); }
+  1.28%, 2.55% { opacity: 1; transform: translate(var(--x), var(--y)); }
+  8.09% { opacity: 1; }
+  9.36%, 100% { opacity: 0; transform: scale(0.4); }
+}
+
+@keyframes build {
+  0%, 58.72% { opacity: 0; transform: scale(0.8); }
+  60.43%, 97.87% { opacity: 1; transform: none; }
+  100% { opacity: 0; transform: none; }
+}
+
+@keyframes compiling {
+  0%, 60.43% { opacity: 0; }
+  61.7%, 74.47% { opacity: 1; }
+  75.74%, 100% { opacity: 0; }
+}
+
+@keyframes spin {
+  to { transform: rotate(360deg); }
+}
+
+@keyframes deploy {
+  0%, 77.02% { opacity: 0; }
+  77.45%, 97.87% { opacity: 1; }
+  100% { opacity: 0; }
+}
+
+@keyframes ship {
+  0% { opacity: 1; transform: none; }
+  5.96% { opacity: 1; transform: translate(var(--x), var(--y)); }
+  6.39%, 100% { opacity: 0; transform: translate(var(--x), var(--y)); }
+}
+
+@keyframes route {
+  0% { stroke-dashoffset: 100; }
+  2.13%, 50% { stroke-dashoffset: 0; }
+  50.1%, 100% { stroke-dashoffset: 100; }
 }
 
 /* ---------- Lección (Plataforma Educativa) ----------
-   Un ciclo de 16 s: video 0–18 %, camino 18–40 %, dos preguntas 40–78 %, premio 78–100 %.
-   La segunda pregunta repite los tiempos de la primera, 2.96 s después.
+   Un ciclo de 29,8 s: video, carga, camino, dos preguntas, premio, menú, tienda e inicio. Los movimientos de
+   adentro de cada escena empiezan con su propio retraso (`at` en Motif.tsx) y se reinician a
+   mitad de ciclo, cuando su escena ya no se ve.
    Sin animación queda a la vista el camino completo. */
 .scene {
   opacity: 0;
@@ -168,7 +340,8 @@
   stroke-opacity: 1;
 }
 
-.finger {
+.finger,
+.swipe {
   fill: currentColor;
   opacity: 0;
 }
@@ -182,17 +355,67 @@
   text-anchor: middle;
 }
 
+.loadingText {
+  fill: currentColor;
+  font-family: var(--font-mono);
+  font-size: 15px;
+  letter-spacing: 0.14em;
+  text-anchor: middle;
+}
+
+.count {
+  fill: var(--accent-bright);
+  letter-spacing: 0;
+}
+
+.balance,
+.price {
+  fill: currentColor;
+  font-family: var(--font-sans);
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.balance {
+  text-anchor: end;
+}
+
+.price {
+  fill: var(--accent-bright);
+  text-anchor: middle;
+}
+
+.bought {
+  opacity: 0;
+}
+
+.media {
+  fill: currentColor;
+  fill-opacity: 0.06;
+}
+
+.divider {
+  stroke: currentColor;
+  stroke-opacity: 0.25;
+}
+
 @media (prefers-reduced-motion: no-preference) {
   .scene,
   .playing,
+  .loading,
+  .percent,
   .turn,
-  .grow,
-  .chosen,
   .finger,
+  .chosen,
+  .grow,
   .coin,
   .sparks,
-  .prize {
-    animation: 16s ease-in-out infinite backwards;
+  .prize,
+  .bought,
+  .spent,
+  .feed,
+  .swipe {
+    animation: 29.8s ease-in-out infinite backwards;
   }
 
   .video {
@@ -203,6 +426,19 @@
   .playing {
     transform-origin: 136px 187px;
     animation-name: playing;
+  }
+
+  .generating {
+    animation-name: generating;
+  }
+
+  .loading {
+    transform-origin: 130px 178px;
+    animation-name: loading;
+  }
+
+  .percent {
+    animation-name: percent;
   }
 
   .path {
@@ -235,18 +471,8 @@
     animation-name: grow;
   }
 
-  .second .finger,
-  .second .chosen,
-  .second .grow {
-    animation-delay: 2.96s;
-  }
-
   .reward {
     animation-name: reward;
-  }
-
-  .reward .grow {
-    animation-delay: 4.32s;
   }
 
   .coin {
@@ -260,87 +486,181 @@
   .prize {
     animation-name: prize;
   }
+
+  .menu {
+    animation-name: menu;
+  }
+
+  .market {
+    animation-name: market;
+  }
+
+  .bought {
+    animation-name: bought;
+  }
+
+  .spent {
+    animation-name: spent;
+  }
+
+  .home {
+    animation-name: home;
+  }
+
+  .feed {
+    animation-name: feed;
+  }
+
+  .swipe {
+    animation-name: swipe;
+  }
 }
 
 @keyframes video {
   0% { opacity: 0; transform: scale(0.94); }
-  2.5%, 13% { opacity: 1; transform: none; }
-  17% { opacity: 1; transform: translateY(-112px) scale(0.25); }
-  18%, 100% { opacity: 0; transform: translateY(-112px) scale(0.25); }
+  1.35%, 7.71% { opacity: 1; transform: none; }
+  9.39%, 18.46% { opacity: 1; transform: translateY(-50px) scale(0.3); }
+  19.97% { opacity: 1; transform: translateY(-112px) scale(0.25); }
+  20.47%, 100% { opacity: 0; transform: translateY(-112px) scale(0.25); }
 }
 
 @keyframes playing {
-  0%, 2.5% { transform: scaleX(0); }
-  12%, 100% { transform: none; }
+  0%, 1.35% { transform: scaleX(0); }
+  7.05%, 100% { transform: none; }
+}
+
+@keyframes generating {
+  0%, 8.73% { opacity: 0; }
+  10.07%, 18.12% { opacity: 1; }
+  19.3%, 100% { opacity: 0; }
+}
+
+/* La barra y el número avanzan juntos, de a cinco puntos. */
+@keyframes loading {
+  0%, 10.4% { transform: scaleX(0); animation-timing-function: steps(20); }
+  17.11%, 100% { transform: none; }
+}
+
+@keyframes percent {
+  0%, 10.4% { transform: none; animation-timing-function: steps(20); }
+  17.11%, 100% { transform: translateY(-480px); }
 }
 
 @keyframes path {
-  0%, 15% { opacity: 0; transform: none; }
-  18%, 37.5% { opacity: 1; transform: none; }
-  41%, 100% { opacity: 0; transform: scale(1.7); }
+  0%, 18.79% { opacity: 0; transform: none; }
+  20.47%, 30.2% { opacity: 1; transform: none; }
+  31.87%, 100% { opacity: 0; transform: scale(1.7); }
 }
 
 @keyframes turn {
   0% { opacity: 0; }
-  2.5%, 60% { opacity: 1; }
-  61%, 100% { opacity: 0; }
+  1.35%, 50% { opacity: 1; }
+  50.1%, 100% { opacity: 0; }
 }
 
 @keyframes first {
-  0%, 38% { opacity: 0; transform: translateY(24px) scale(0.86); }
-  42%, 57% { opacity: 1; transform: none; }
-  60.5%, 100% { opacity: 0; transform: translateX(-210px); }
+  0%, 30.54% { opacity: 0; transform: translateY(24px) scale(0.86); }
+  32.22%, 39.6% { opacity: 1; transform: none; }
+  41.28%, 100% { opacity: 0; transform: translateX(-210px); }
 }
 
 @keyframes second {
-  0%, 57% { opacity: 0; transform: translateX(210px); }
-  60.5%, 76% { opacity: 1; transform: none; }
-  79.5%, 100% { opacity: 0; transform: translateX(-210px); }
-}
-
-@keyframes finger {
-  0%, 45.5% { opacity: 0; transform: translate(30px, 46px); }
-  47% { opacity: 0.4; }
-  51% { opacity: 0.5; transform: none; }
-  52% { opacity: 0.6; transform: scale(0.75); }
-  54.5%, 100% { opacity: 0; transform: scale(1.7); }
-}
-
-@keyframes chosen {
-  0%, 51.5% { opacity: 0; }
-  52.5%, 100% { opacity: 1; }
-}
-
-@keyframes grow {
-  0%, 53% { transform: scaleX(0); }
-  55.5%, 100% { transform: none; }
+  0%, 39.6% { opacity: 0; transform: translateX(210px); }
+  41.28%, 48.66% { opacity: 1; transform: none; }
+  50.33%, 100% { opacity: 0; transform: translateX(-210px); }
 }
 
 @keyframes reward {
-  0%, 76% { opacity: 0; transform: translateX(210px); }
-  79.5%, 97% { opacity: 1; transform: none; }
+  0%, 48.66% { opacity: 0; transform: translateX(210px); }
+  50.33%, 57.71% { opacity: 1; transform: none; }
+  59.39%, 100% { opacity: 0; transform: translateX(-210px); }
+}
+
+@keyframes menu {
+  0%, 57.72% { opacity: 0; transform: translateX(210px); }
+  59.4%, 65.44% { opacity: 1; transform: none; }
+  67.11%, 100% { opacity: 0; transform: translateX(-210px); }
+}
+
+@keyframes market {
+  0%, 65.44% { opacity: 0; transform: translateX(210px); }
+  67.11%, 79.19% { opacity: 1; transform: none; }
+  80.87%, 100% { opacity: 0; transform: translateX(210px); }
+}
+
+/* Se vuelve atrás: el inicio entra por la izquierda. */
+@keyframes home {
+  0%, 79.19% { opacity: 0; transform: translateX(-210px); }
+  80.87%, 98.32% { opacity: 1; transform: none; }
   100% { opacity: 0; transform: none; }
 }
 
+@keyframes feed {
+  0%, 83.22% { transform: none; }
+  86.24%, 88.93% { transform: translateY(-92px); }
+  91.95%, 93.96% { transform: translateY(-230px); }
+  96.98%, 100% { transform: translateY(-368px); }
+}
+
+@keyframes swipe {
+  0% { opacity: 0; transform: translateY(34px); }
+  0.6% { opacity: 0.5; transform: translateY(30px); }
+  2.35% { opacity: 0.4; transform: translateY(-44px); }
+  3.18%, 100% { opacity: 0; transform: translateY(-58px); }
+}
+
+@keyframes finger {
+  0% { opacity: 0; transform: translate(30px, 46px); }
+  0.84% { opacity: 0.4; }
+  3.02% { opacity: 0.5; transform: none; }
+  3.53% { opacity: 0.6; transform: scale(0.75); }
+  4.86%, 100% { opacity: 0; transform: scale(1.7); }
+}
+
+@keyframes chosen {
+  0% { opacity: 0; }
+  0.5%, 50% { opacity: 1; }
+  50.1%, 100% { opacity: 0; }
+}
+
+@keyframes bought {
+  0% { opacity: 0; }
+  0.84%, 50% { opacity: 1; }
+  50.1%, 100% { opacity: 0; }
+}
+
+@keyframes spent {
+  0% { opacity: 1; }
+  0.84%, 50% { opacity: 0; }
+  50.1%, 100% { opacity: 1; }
+}
+
+@keyframes grow {
+  0% { transform: scaleX(0); }
+  1.35%, 50% { transform: none; }
+  50.1%, 100% { transform: scaleX(0); }
+}
+
 @keyframes coin {
-  0%, 79.5% { transform: scale(0.4); opacity: 0; }
-  82.5% { transform: scale(1.1); opacity: 1; }
-  84%, 100% { transform: none; opacity: 1; }
+  0% { opacity: 0; transform: scale(0.4); }
+  1.51% { opacity: 1; transform: scale(1.1); }
+  2.34%, 50% { opacity: 1; transform: none; }
+  50.1%, 100% { opacity: 0; transform: scale(0.4); }
 }
 
 @keyframes sparks {
-  0%, 82% { transform: scale(0.7); opacity: 0; }
-  84.5% { transform: none; opacity: 1; }
-  90%, 100% { transform: scale(1.12); opacity: 0; }
+  0% { opacity: 0; transform: scale(0.7); }
+  1.35% { opacity: 1; transform: none; }
+  4.36%, 100% { opacity: 0; transform: scale(1.12); }
 }
 
 @keyframes prize {
-  0%, 82% { transform: translateY(10px); opacity: 0; }
-  85%, 100% { transform: none; opacity: 1; }
+  0% { opacity: 0; transform: translateY(10px); }
+  1.68%, 50% { opacity: 1; transform: none; }
+  50.1%, 100% { opacity: 0; transform: translateY(10px); }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .flow,
   .moving {
     display: none;
   }
