@@ -1,5 +1,6 @@
 import type { CSSProperties } from 'react';
 import type { Motif as MotifKind } from '../content';
+import Globe, { type Drop } from './Globe';
 import { browsers, docker, git, languages } from './languageLogos';
 import styles from './Motif.module.css';
 
@@ -321,11 +322,12 @@ function Network() {
 
 // Innerith: se entra a un único repositorio de git y se abren sus archivos: cada uno usa a los
 // de otros lenguajes; todos se compilan en un paquete, que se despliega en varios entornos
-// nativos.
-// Los tiempos están pensados para un ciclo de 22,4 s; PACE lo estira entero (1.4 = 40 % más lento).
+// nativos. Al final los entornos se corren a la izquierda y cada uno se despliega por el mundo.
+// Los tiempos están pensados para un ciclo de 32 s; PACE lo estira entero (1.4 = 40 % más lento).
 const PACE = 1.4;
 const step = (seconds: number) => at(seconds * PACE);
-const cycle = { '--cycle': `${22.4 * PACE}s` } as CSSProperties;
+const COMPILER_CYCLE = 32;
+const cycle = { '--cycle': `${COMPILER_CYCLE * PACE}s` } as CSSProperties;
 
 const cube = ['M0 -24L21 -12L0 0L-21 -12Z', 'M-21 -12L0 0V24L-21 12Z', 'M21 -12L0 0V24L21 12Z'];
 // Los entornos: uno por lenguaje y, arriba, los navegadores.
@@ -337,6 +339,33 @@ const runtimes = [
   { x: 200, y: 264, file: 'server.go' },
   { x: 66, y: 238, file: 'core.rs' },
 ];
+
+// Cuando ya están activos se achican y forman una columna a la izquierda, en este orden.
+const DOCK_X = 56;
+const DOCK_SCALE = 0.68;
+const docked = [1, 0, 2, 3, 4, 5];
+const dockY = (runtime: number) => 34 + docked.indexOf(runtime) * 46.4;
+
+// A la derecha, el mundo. Las ciudades van de este a oeste, como van apareciendo al girar.
+const WORLD_START = 23.2;
+const cities: [number, number][] = [
+  [104, 1], [77, 13], [55, 25], [37, -1], [40, 56], [20, -31],
+  [4, 47], [-13, 15], [-47, -23], [-74, 41], [-99, 19], [-121, 46],
+];
+const worldDrops: Drop[] = cities.map((city, i) => {
+  const runtime = docked[i % docked.length];
+  const { file } = runtimes[runtime];
+  return {
+    city,
+    from: [DOCK_X + (file ? 28 : 48) * DOCK_SCALE, dockY(runtime)],
+    lands: WORLD_START + 1.6 + i * 0.45,
+    icon: file ? (
+      <Language file={file} x={-6.5} y={-6.5} size={13} />
+    ) : (
+      <path className={styles.language} transform="translate(-6.5 -6.5) scale(0.5417)" d={browsers[i < docked.length ? 0 : 1]} />
+    ),
+  };
+});
 
 // El símbolo del lenguaje de un archivo, según su extensión.
 function Language({ file, x, y, size }: { file: string; x: number; y: number; size: number }) {
@@ -422,11 +451,15 @@ function Compiler() {
       {/* 4. El despliegue (va detrás del paquete): a cada entorno le llega un contenedor de Docker
           y queda activo. */}
       <g className={styles.deploy}>
+        <g className={styles.links}>
+          {runtimes.map(({ x, y }, i) => (
+            <path key={i} className={styles.route} style={step(18.3 + i * 0.12)} pathLength={100} d={`M200 150L${x} ${y}`} />
+          ))}
+        </g>
         {runtimes.map(({ x, y, file }, i) => {
           const half = file ? 28 : 48;
           return (
             <g key={i}>
-              <path className={styles.route} style={step(18.3 + i * 0.12)} pathLength={100} d={`M200 150L${x} ${y}`} />
               <g transform="translate(200 150)">
                 <g
                   className={styles.ship}
@@ -436,25 +469,38 @@ function Compiler() {
                   <path className={styles.gold} transform="translate(-12 -12.5)" d={docker} />
                 </g>
               </g>
-              <g className={styles.appear} style={step(18.7 + i * 0.12)}>
-                <rect className={styles.screen} x={x - half} y={y - 28} width={half * 2} height="56" rx="12" />
-                {file ? (
-                  <Language file={file} x={x - 14} y={y - 14} size={28} />
-                ) : (
-                  browsers.map((browser, b) => (
-                    <path
-                      key={browser}
-                      className={styles.language}
-                      transform={`translate(${x - 38 + b * 28} ${y - 10}) scale(${20 / 24})`}
-                      d={browser}
-                    />
-                  ))
-                )}
-              </g>
-              <g className={styles.appear} style={step(20.6 + i * 0.18)}>
-                <rect className={styles.used} x={x - half} y={y - 28} width={half * 2} height="56" rx="12" />
-                <circle className={styles.gold} cx={x + half - 2} cy={y - 26} r="8" />
-                <path className={styles.iconDone} transform={`translate(${x + half - 2} ${y - 26}) scale(0.5)`} d="M-7 0L-2 5L7 -5" />
+              <g
+                className={styles.dock}
+                style={
+                  {
+                    '--x': `${DOCK_X - x}px`,
+                    '--y': `${dockY(i) - y}px`,
+                    '--scale': DOCK_SCALE,
+                    transformOrigin: `${x}px ${y}px`,
+                    ...step(docked.indexOf(i) * 0.06),
+                  } as CSSProperties
+                }
+              >
+                <g className={styles.appear} style={step(18.7 + i * 0.12)}>
+                  <rect className={styles.screen} x={x - half} y={y - 28} width={half * 2} height="56" rx="12" />
+                  {file ? (
+                    <Language file={file} x={x - 14} y={y - 14} size={28} />
+                  ) : (
+                    browsers.map((browser, b) => (
+                      <path
+                        key={browser}
+                        className={styles.language}
+                        transform={`translate(${x - 38 + b * 28} ${y - 10}) scale(${20 / 24})`}
+                        d={browser}
+                      />
+                    ))
+                  )}
+                </g>
+                <g className={styles.appear} style={step(20.6 + i * 0.18)}>
+                  <rect className={styles.used} x={x - half} y={y - 28} width={half * 2} height="56" rx="12" />
+                  <circle className={styles.gold} cx={x + half - 2} cy={y - 26} r="8" />
+                  <path className={styles.iconDone} transform={`translate(${x + half - 2} ${y - 26}) scale(0.5)`} d="M-7 0L-2 5L7 -5" />
+                </g>
               </g>
             </g>
           );
@@ -488,6 +534,9 @@ function Compiler() {
           </g>
         );
       })}
+
+      {/* 5. El mundo: cada entorno se despliega en varios lugares y sigue girando con ellos. */}
+      <Globe center={[262, 150]} radius={104} drops={worldDrops} start={WORLD_START} cycle={COMPILER_CYCLE} pace={PACE} />
     </svg>
   );
 }
