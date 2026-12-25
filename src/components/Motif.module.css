@@ -8,32 +8,15 @@
   color: var(--on-ink);
 }
 
-.line,
-.faint {
+.line {
   fill: none;
   stroke: currentColor;
   stroke-width: 1;
-  vector-effect: non-scaling-stroke;
-}
-
-.line {
   stroke-opacity: 0.34;
-}
-
-.faint {
-  stroke-opacity: 0.14;
-}
-
-.node {
-  fill: var(--ink);
-  stroke: currentColor;
-  stroke-opacity: 0.75;
-  stroke-width: 1;
   vector-effect: non-scaling-stroke;
 }
 
-.gold,
-.packet {
+.gold {
   fill: var(--accent-bright);
 }
 
@@ -42,8 +25,341 @@
   opacity: 0.16;
 }
 
+/* ---------- Mensaje cifrado (Internet de Agentes) ----------
+   Un ciclo de 28,25 s estirado por RELAY_PACE (Motif.tsx). Los fotogramas cuentan un envío
+   completo, que ocupa la primera mitad; el de vuelta usa los mismos, con RELAY_HALF de retraso. `past` es
+   el bloque de la ida, que sigue en la cadena durante la vuelta.
+   Sin animación quedan los usuarios, la red, el sequencer y las dos capas. */
+.trace,
+.wave,
+.gather,
+.mark,
+.sequence,
+.batch,
+.block,
+.landed,
+.proof,
+.firm,
+.past,
+.draft,
+.seal,
+.send,
+.seek,
+.pick,
+.held,
+.unlock,
+.reveal,
+.received {
+  opacity: 0;
+}
+
+.spread,
+.wave,
+.proof {
+  fill: none;
+  stroke: var(--accent-bright);
+  stroke-width: 1.5;
+}
+
+.spread {
+  stroke-linejoin: round;
+  stroke-dasharray: var(--length) var(--length);
+}
+
+.proof {
+  stroke-dasharray: 100 200;
+}
+
+.mesh {
+  fill: none;
+  stroke: var(--accent-bright);
+  stroke-opacity: 0.38;
+  stroke-width: 1;
+  vector-effect: non-scaling-stroke;
+}
+
+.peer {
+  fill: #8f8d87;
+}
+
+.foreign {
+  opacity: 0.5;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .trace,
+  .spread,
+  .wave,
+  .alight,
+  .signed,
+  .gather,
+  .mark,
+  .sequence,
+  .batch,
+  .block,
+  .landed,
+  .proof,
+  .firm,
+  .past,
+  .draft,
+  .seal,
+  .send,
+  .seek,
+  .pick,
+  .held,
+  .unlock,
+  .reveal,
+  .received {
+    animation: var(--cycle) ease-in-out infinite backwards;
+  }
+
+  .trace {
+    animation-name: trace;
+  }
+
+  .spread {
+    animation-name: spread;
+  }
+
+  .wave {
+    animation-name: wave;
+  }
+
+  .alight {
+    animation-name: alight;
+  }
+
+  .signed {
+    animation-name: signed;
+  }
+
+  .gather {
+    animation-name: gather;
+  }
+
+  .mark {
+    animation-name: mark;
+  }
+
+  .sequence {
+    animation-name: sequence;
+  }
+
+  .batch {
+    animation-name: batch;
+  }
+
+  .block {
+    animation-name: block;
+  }
+
+  .landed {
+    animation-name: landed;
+  }
+
+  .proof {
+    animation-name: proof;
+  }
+
+  .firm {
+    animation-name: firm;
+  }
+
+  .past {
+    animation-name: past;
+  }
+
+  .draft {
+    animation-name: draft;
+  }
+
+  .seal {
+    animation-name: seal;
+  }
+
+  .send {
+    animation-name: send;
+  }
+
+  .seek {
+    animation-name: seek;
+  }
+
+  .pick {
+    animation-name: pick;
+  }
+
+  .held {
+    animation-name: held;
+  }
+
+  .unlock {
+    animation-name: unlock;
+  }
+
+  .reveal {
+    animation-name: reveal;
+  }
+
+  .received {
+    animation-name: received;
+  }
+}
+
+@keyframes draft {
+  0%, 1.05% { opacity: 0; transform: scale(0); }
+  2.47%, 5.3% { opacity: 1; transform: none; }
+  5.67%, 100% { opacity: 0; transform: none; }
+}
+
+@keyframes seal {
+  0%, 3.89% { opacity: 0; transform: scale(1.8); }
+  5.3%, 7.09% { opacity: 1; transform: none; }
+  7.79%, 100% { opacity: 0; transform: scale(0.6); }
+}
+
+@keyframes send {
+  0%, 7.09% { opacity: 0; transform: translate(var(--p0)) scale(0.6); }
+  7.79%, 8.14% { opacity: 1; transform: translate(var(--p0)); }
+  10.44% { opacity: 1; transform: translate(var(--p1)); }
+  10.97%, 100% { opacity: 0; transform: translate(var(--p1)); }
+}
+
+@keyframes wave {
+  0%, 9.92% { opacity: 0; transform: scale(0.35); }
+  10.26% { opacity: 0.9; transform: scale(0.35); }
+  14.52%, 100% { opacity: 0; transform: none; }
+}
+
+/* El trazo corre parejo de punta a punta; todo lo encendido se apaga junto. */
+@keyframes trace {
+  0%, 10.09% { opacity: 0; }
+  10.44%, 20.88% { opacity: 1; }
+  22.65%, 100% { opacity: 0; }
+}
+
+@keyframes spread {
+  0%, 10.44% { stroke-dashoffset: var(--length); animation-timing-function: linear; }
+  16.11%, 100% { stroke-dashoffset: 0; }
+}
+
+@keyframes alight {
+  0%, 10.34% { opacity: 0; transform: scale(0.4); animation-timing-function: ease-out; }
+  11.15%, 100% { opacity: 1; transform: none; }
+}
+
+@keyframes signed {
+  0%, 16.28% { opacity: 0; transform: scale(0.4); animation-timing-function: ease-out; }
+  17.17%, 100% { opacity: 1; transform: none; }
+}
+
+@keyframes gather {
+  0%, 19.11% { opacity: 0; transform: translate(var(--p0)); }
+  19.47% { opacity: 1; transform: translate(var(--p0)); animation-timing-function: ease-in; }
+  21.94% { opacity: 1; transform: translate(var(--p1)); }
+  22.3%, 100% { opacity: 0; transform: translate(var(--p1)); }
+}
+
+@keyframes mark {
+  0%, 21.59% { opacity: 0; transform: translate(var(--p0)) scale(0.3); }
+  22.65%, 23.36% { opacity: 1; transform: translate(var(--p0)); animation-timing-function: ease-in; }
+  25.13%, 30.45% { opacity: 1; transform: translate(var(--p1)) scale(0.5); }
+  32.56%, 36.81% { opacity: 1; transform: translate(var(--p2)) scale(0.5); }
+  37.17%, 47.43% { opacity: 0.3; transform: translate(var(--p2)) scale(0.5); }
+  49.2%, 100% { opacity: 0; transform: translate(var(--p2)) scale(0.5); }
+}
+
+@keyframes sequence {
+  0%, 24.78% { opacity: 0; }
+  25.49%, 30.45% { opacity: 1; }
+  31.85%, 100% { opacity: 0; }
+}
+
+@keyframes batch {
+  0%, 25.49% { opacity: 0; transform: scale(0.5); }
+  26.37%, 47.43% { opacity: 1; transform: none; }
+  49.2%, 100% { opacity: 0; transform: none; }
+}
+
+@keyframes block {
+  0%, 24.42% { opacity: 0; transform: translate(var(--p0)); }
+  25.13%, 30.45% { opacity: 1; transform: translate(var(--p0)); }
+  32.56%, 47.43% { opacity: 1; transform: translate(var(--p1)); }
+  49.2%, 100% { opacity: 0; transform: translate(var(--p1)); }
+}
+
+@keyframes landed {
+  0%, 32.39% { opacity: 0; }
+  33.09%, 47.43% { opacity: 1; }
+  49.2%, 100% { opacity: 0; }
+}
+
+@keyframes proof {
+  0%, 33.63% { opacity: 1; stroke-dashoffset: 100; animation-timing-function: linear; }
+  45.32%, 47.43% { opacity: 1; stroke-dashoffset: 0; }
+  49.2%, 100% { opacity: 0; stroke-dashoffset: 0; }
+}
+
+@keyframes firm {
+  0%, 44.95% { opacity: 0; }
+  45.85%, 48.5% { opacity: 1; }
+  49.91%, 100% { opacity: 0; }
+}
+
+@keyframes past {
+  0%, 47.43% { opacity: 0; }
+  48.85%, 96.28% { opacity: 0.5; }
+  98.05%, 100% { opacity: 0; }
+}
+
+@keyframes seek {
+  0%, 32.92% { opacity: 0; transform: translate(var(--p0)) scale(0.4); }
+  33.46% { opacity: 1; transform: translate(var(--p0)); animation-timing-function: ease-in; }
+  34.51% { opacity: 1; transform: translate(var(--p1)); animation-timing-function: linear; }
+  35.75% { opacity: 1; transform: translate(var(--p2)); }
+  36.64%, 37.17% { opacity: 1; transform: translate(var(--p3)) scale(0.5); }
+  38.4% { opacity: 1; transform: translate(var(--p2)); animation-timing-function: ease-in; }
+  40.36% { opacity: 1; transform: translate(var(--p1)); animation-timing-function: ease-out; }
+  41.23% { opacity: 1; transform: translate(var(--p4)); }
+  42.12%, 100% { opacity: 0; transform: translate(var(--p4)); }
+}
+
+@keyframes pick {
+  0%, 36.64% { opacity: 0; transform: translate(var(--p0)) scale(0.5); }
+  36.81%, 37.17% { opacity: 1; transform: translate(var(--p0)) scale(0.5); }
+  38.4% { opacity: 1; transform: translate(var(--p1)); animation-timing-function: ease-in; }
+  40.36% { opacity: 1; transform: translate(var(--p2)); animation-timing-function: ease-out; }
+  41.23%, 42.48% { opacity: 1; transform: translate(var(--p3)); }
+  43.01%, 100% { opacity: 0; transform: translate(var(--p3)); }
+}
+
+@keyframes held {
+  0%, 41.94% { opacity: 0; transform: scale(1.8); }
+  43.01%, 44.78% { opacity: 1; transform: none; }
+  45.32%, 100% { opacity: 0; transform: none; }
+}
+
+@keyframes unlock {
+  0%, 44.43% { opacity: 0; transform: scale(0.8); }
+  45.14%, 46.55% { opacity: 1; transform: none; }
+  47.43%, 100% { opacity: 0; transform: scale(1.5); }
+}
+
+@keyframes reveal {
+  0%, 46.19% { opacity: 0; transform: translate(var(--p0)); }
+  46.55%, 47.26% { opacity: 1; transform: translate(var(--p0)); }
+  48.32% { opacity: 1; transform: translate(var(--p1)); }
+  48.67%, 100% { opacity: 0; transform: translate(var(--p1)); }
+}
+
+@keyframes received {
+  0%, 47.96% { opacity: 0; }
+  48.67%, 51.67% { opacity: 1; }
+  53.09%, 100% { opacity: 0; }
+}
+
 /* ---------- Compilador (Innerith) ----------
-   Repositorio 0–11 % del ciclo, archivos 11–59 %, compilación 59–77 %, despliegue 77–100 %. La duración, --cycle, sale
+   Repositorio 0–12 % del ciclo, archivos 12–62 %, compilación 62–81 %, despliegue 81–100 %. La duración, --cycle, sale
    de Motif.tsx. Lo que pasa
    adentro de cada parte empieza con su propio retraso y se reinicia a mitad de ciclo.
    Sin animación queda a la vista el paquete ya desplegado. */
@@ -190,45 +506,45 @@
 /* Se entra al logo: crece hasta salirse de la placa y detrás aparecen los archivos. */
 @keyframes repo {
   0% { opacity: 0; transform: scale(0.9); }
-  1.5%, 8.5% { opacity: 1; transform: none; animation-timing-function: ease-in; }
-  11.7%, 100% { opacity: 0; transform: scale(6); }
+  1.57%, 8.92% { opacity: 1; transform: none; animation-timing-function: ease-in; }
+  12.27%, 100% { opacity: 0; transform: scale(6); }
 }
 
 @keyframes editor {
-  0%, 10.22% { opacity: 0; transform: scale(0.8); }
-  12.77%, 57.87% { opacity: 1; transform: none; }
-  59.99%, 100% { opacity: 0; transform: scale(0.7); }
+  0%, 10.72% { opacity: 0; transform: scale(0.8); }
+  13.4%, 60.71% { opacity: 1; transform: none; }
+  62.94%, 100% { opacity: 0; transform: scale(0.7); }
 }
 
 @keyframes opened {
   0% { opacity: 0; }
-  1.06%, 14.46% { opacity: 1; }
-  15.53%, 100% { opacity: 0; }
+  1.11%, 15.17% { opacity: 1; }
+  16.29%, 100% { opacity: 0; }
 }
 
 @keyframes appear {
   0% { opacity: 0; }
-  1.28%, 50% { opacity: 1; }
+  1.34%, 50% { opacity: 1; }
   50.1%, 100% { opacity: 0; }
 }
 
 @keyframes merge {
   0% { opacity: 0; transform: translate(var(--x), var(--y)); }
-  1.28%, 2.55% { opacity: 1; transform: translate(var(--x), var(--y)); }
-  8.09% { opacity: 1; }
-  9.36%, 100% { opacity: 0; transform: scale(0.4); }
+  1.34%, 2.68% { opacity: 1; transform: translate(var(--x), var(--y)); }
+  8.49% { opacity: 1; }
+  9.82%, 100% { opacity: 0; transform: scale(0.4); }
 }
 
 @keyframes build {
-  0%, 58.72% { opacity: 0; transform: scale(0.8); }
-  60.43%, 97.87% { opacity: 1; transform: none; }
+  0%, 61.61% { opacity: 0; transform: scale(0.8); }
+  63.39%, 98.66% { opacity: 1; transform: none; }
   100% { opacity: 0; transform: none; }
 }
 
 @keyframes compiling {
-  0%, 60.43% { opacity: 0; }
-  61.7%, 74.47% { opacity: 1; }
-  75.74%, 100% { opacity: 0; }
+  0%, 63.4% { opacity: 0; }
+  64.73%, 78.13% { opacity: 1; }
+  79.46%, 100% { opacity: 0; }
 }
 
 @keyframes spin {
@@ -236,20 +552,20 @@
 }
 
 @keyframes deploy {
-  0%, 77.02% { opacity: 0; }
-  77.45%, 97.87% { opacity: 1; }
+  0%, 80.8% { opacity: 0; }
+  81.25%, 98.66% { opacity: 1; }
   100% { opacity: 0; }
 }
 
 @keyframes ship {
   0% { opacity: 1; transform: none; }
-  5.96% { opacity: 1; transform: translate(var(--x), var(--y)); }
-  6.39%, 100% { opacity: 0; transform: translate(var(--x), var(--y)); }
+  6.25% { opacity: 1; transform: translate(var(--x), var(--y)); }
+  6.7%, 100% { opacity: 0; transform: translate(var(--x), var(--y)); }
 }
 
 @keyframes route {
   0% { stroke-dashoffset: 100; }
-  2.13%, 50% { stroke-dashoffset: 0; }
+  2.23%, 50% { stroke-dashoffset: 0; }
   50.1%, 100% { stroke-dashoffset: 100; }
 }
 
@@ -660,8 +976,3 @@
   50.1%, 100% { opacity: 0; transform: translateY(10px); }
 }
 
-@media (prefers-reduced-motion: reduce) {
-  .moving {
-    display: none;
-  }
-}

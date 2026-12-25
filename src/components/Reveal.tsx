@@ -25,8 +25,9 @@ export default function Reveal({ as = 'div', delay = 0, className, children }: P
     }
 
     const observer = new IntersectionObserver(
-      ([entry]) => {
-        if (entry.isIntersecting || entry.boundingClientRect.top < 0) {
+      // Pueden llegar varios avisos juntos («no se ve», «se ve»): alcanza con que uno lo muestre.
+      (entries) => {
+        if (entries.some((entry) => entry.isIntersecting || entry.boundingClientRect.top < 0)) {
           setShown(true);
           observer.disconnect();
         }

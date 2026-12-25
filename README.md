@@ -12,7 +12,7 @@ npm run build    # genera dist/
 
 ## Dónde editar
 
-- **Textos**: `src/content.ts` (hero, productos, pasos de la devtool, newsletter, páginas).
+- **Textos**: `src/content.ts` (hero, productos, visión, proceso, newsletter, páginas).
 - **Publicaciones** de Pensamientos y Noticias: agregá entradas a `posts` en `src/content.ts`.
 - **Colores, tipografía y espacios**: variables al inicio de `src/index.css` (el dorado es `--accent`).
 - **Campo animado del hero**: `src/components/SingularityField.tsx` (los parámetros están arriba del archivo).

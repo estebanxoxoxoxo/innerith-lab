@@ -379,7 +379,9 @@ export default function SingularityField({ className, clearRef }: Props) {
     resizeObserver.observe(canvas);
     if (clearEl) resizeObserver.observe(clearEl);
 
-    const visibilityObserver = new IntersectionObserver(([entry]) => {
+    const visibilityObserver = new IntersectionObserver((entries) => {
+      // Si llegan varios avisos juntos, vale el último.
+      const entry = entries[entries.length - 1];
       onScreen = entry.isIntersecting;
       start();
     });

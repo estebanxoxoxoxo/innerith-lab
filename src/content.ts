@@ -78,7 +78,7 @@ export const vision = {
   title: 'Una visión sobre el futuro como hilo conductor de todo lo que hacemos',
   text: [
     'Esperamos este momento durante años. Veíamos llegar los avances, veíamos todo lo que habilitaban y veíamos inevitable un mundo donde fueran realidad, pero la pregunta era siempre la misma: **cuándo**.',
-    'Ese cuándo que nos preguntábamos es esta época. Claramente estamos viviendo la primera parte de la singularidad, pero todo lo que se habilitó en este tiempo no tiene la infraestructura para funcionar en el mundo real.',
+    'Ese cuándo que nos preguntábamos es esta época. Claramente estamos viviendo la primera parte de la singularidad, pero gran parte de lo que se habilitó en este tiempo no tiene la infraestructura para funcionar en el mundo real.',
     'Así vemos todo lo que hacemos: el mundo que esperábamos ya está habilitado y requiere una infraestructura que lo sostenga. A eso nos dedicamos.',
   ],
 };
@@ -126,48 +126,6 @@ export const ourProcess = {
         'Con la ontología hiperespecificada, la IA conoce con exactitud la meta: avanza sin transitar caminos incorrectos, verificando con tests precisos en cada iteración hasta alcanzarla. Rápido, con eficacia y con una autonomía muy superior.',
     },
   ] satisfies Step[],
-};
-
-export type Spec = { key: string; value: string };
-
-// Los pasos de la devtool. El primero es el principio de la aplicación (cada verdad es
-// sagrada: no se promedia); después se definen las verdades, se les da un background que
-// las sostiene, quedan asentadas en un documento master y de él se derivan los demás
-// artefactos. El panel del resultado cierra la secuencia.
-export const devtool = {
-  title: 'Nuestra devtool interna que nos potencia',
-  label: '[04] Devtool interna',
-  specs: [
-    {
-      key: 'Cada verdad es sagrada',
-      value:
-        'Una aplicación que respeta cada verdad definida como sagrada. Impide que los modelos promedien la verdad o le busquen sentido dentro de su entrenamiento: hacerlo sería diluir la innovación. La innovación es innovación porque presenta nuevas relaciones entre partes que todavía no existen.',
-    },
-    {
-      key: 'Definición de verdades',
-      value: 'Cada una de las verdades que definen la innovación.',
-    },
-    {
-      key: 'Background',
-      value:
-        'Un background desde papers, ejemplos y experimentos que le proveen profundidad y consistencia a cada verdad.',
-    },
-    {
-      key: 'Documento master que representa la verdad del proyecto',
-      value:
-        'En un solo documento toda la verdad, precisa y completa, de lo que la innovación es y de lo que no es.',
-    },
-    {
-      key: 'Artefactos derivados',
-      value:
-        'De esa verdad se derivan papers, documentación del producto, documentación comercial y especificaciones de construcción.',
-    },
-  ] satisfies Spec[],
-  result: {
-    key: 'Resultado',
-    value: '100x',
-    caption: 'Velocidad de construcción, con autonomía y precisión.',
-  },
 };
 
 export const contact = {

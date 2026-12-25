@@ -11,66 +11,310 @@ const frame = { viewBox: '0 0 400 300', fill: 'none', 'aria-hidden': true } as c
 // En qué segundo de su ciclo empieza a moverse una pieza.
 const at = (seconds: number) => ({ animationDelay: `${seconds}s` });
 
-// Internet de Agentes: una malla sin centro, con paquetes que viajan entre nodos.
-function Network() {
-  const nodes = [
-    [64, 104],
-    [136, 58],
-    [296, 56],
-    [344, 132],
-    [270, 170],
-    [180, 172],
-    [160, 248],
-    [252, 242],
-  ];
-  const agents = [
-    [216, 92],
-    [98, 204],
-    [332, 216],
-  ];
-  const routes = [
-    { d: 'M64 104L136 58L216 92', dur: 5, begin: 0 },
-    { d: 'M332 216L252 242L160 248L98 204', dur: 7, begin: 1.4 },
-    { d: 'M344 132L270 170L180 172L98 204', dur: 7.5, begin: 3.1 },
-    { d: 'M216 92L296 56L344 132L332 216', dur: 8, begin: 4.6 },
-  ];
+// Internet de Agentes: un usuario cifra algo (un punto) y lo manda a un nodo, ya convertido en un
+// ítem (#). La red lo propaga, lo firma por quórum y lo manda al sequencer, que arma un bloque con
+// los ítems de varios y lo suma a la cadena de la L2; más tarde la L1 lo deja firme. La contraparte
+// saca su ítem de adentro del bloque y recién cuando lo tiene lo descifra. Después, lo mismo al
+// revés, en el bloque siguiente. El candado es de los usuarios: ni la red ni las capas lo tienen.
+// Cada envío dura RELAY_HALF y al final hay una pausa: del último destello al primer punto pasa un
+// segundo. RELAY_PACE estira el ciclo entero.
+const RELAY_PACE = 1.1;
+const RELAY_HALF = 13.9;
+const RELAY_CYCLE = 2 * RELAY_HALF + 0.45;
+
+const relayIcons = {
+  person: 'M-11 12a11 9.5 0 0 1 22 0M0 -12a6 6 0 1 0 .01 0',
+  locked: 'M-5 -1H5V7H-5ZM-3 -1V-4a3 3 0 0 1 6 0V-1',
+  unlocked: 'M-5 -1H5V7H-5ZM-3 -1V-5a3 3 0 0 1 5.8 -1',
+  hash: 'M-4 -1.8H4.4M-4.4 1.8H4M-1.2 -4.6L-2.4 4.6M2.4 -4.6L1.2 4.6',
+  check: 'M-7 0L-2 5L7 -5',
+};
+
+type Point = [number, number];
+
+// Por dónde entra cada usuario a la red, y por dónde sale lo firmado hacia el sequencer.
+const relayEntries: [Point, Point] = [[100, 62], [300, 62]];
+const relayQuorum: Point = [200, 110];
+
+const distance = ([ax, ay]: Point, [bx, by]: Point) => Math.hypot(ax - bx, ay - by);
+
+// La red es un óvalo exacto. El borde se arma por cuartos, con los puntos a la misma distancia uno
+// de otro; las entradas y la salida caen justo en los extremos.
+const relayOval = { x: 200, y: 62, rx: 100, ry: 48 };
+const relayNodes: Point[] = [...relayEntries, relayQuorum];
+{
+  const { x, y, rx, ry } = relayOval;
+  const arc = Array.from({ length: 721 }, (_, i): Point => {
+    const angle = (i / 720) * (Math.PI / 2);
+    return [rx * Math.cos(angle), ry * Math.sin(angle)];
+  });
+  const lengths = arc.map(() => 0);
+  for (let i = 1; i < arc.length; i++) lengths[i] = lengths[i - 1] + distance(arc[i - 1], arc[i]);
+  const steps = 9;
+  const quarter = Array.from({ length: steps + 1 }, (_, i) => arc[lengths.findIndex((l) => l >= (lengths[720] * i) / steps - 1e-6)]);
+  relayNodes.push([x, y - ry]);
+  for (const [dx, dy] of quarter.slice(1, -1)) relayNodes.push([x + dx, y + dy], [x - dx, y + dy], [x + dx, y - dy], [x - dx, y - dy]);
+
+  // Los de adentro arrancan en una grilla y se empujan entre sí hasta quedar repartidos parejo.
+  const border = relayNodes.length;
+  for (let row = 0; row < 9; row++) {
+    for (let column = 0; column < 18; column++) {
+      const point: Point = [94 + column * 12.5 + (row % 2) * 6, 18 + row * 11 + Math.sin(row * 78 + column * 12.9) * 2];
+      if (((point[0] - x) / (rx - 9)) ** 2 + ((point[1] - y) / (ry - 8)) ** 2 < 1) relayNodes.push(point);
+    }
+  }
+  for (let round = 0; round < 60; round++) {
+    for (let i = border; i < relayNodes.length; i++) {
+      let [px, py] = relayNodes[i];
+      for (const other of relayNodes) {
+        const gap = distance(relayNodes[i], other);
+        if (gap === 0 || gap > 14) continue;
+        px += ((relayNodes[i][0] - other[0]) / gap) * (14 - gap) * 0.12;
+        py += ((relayNodes[i][1] - other[1]) / gap) * (14 - gap) * 0.12;
+      }
+      relayNodes[i] = [px, py];
+    }
+  }
+  relayNodes.forEach(([px, py], i) => (relayNodes[i] = [Math.round(px * 10) / 10, Math.round(py * 10) / 10]));
+}
+const relayNeighbors = relayNodes.map((node) =>
+  relayNodes.flatMap((other, i) => (other !== node && distance(node, other) < 17 ? [i] : [])),
+);
+
+// Un mensaje no enciende toda la red: va desde la entrada hasta unos pocos nodos, que son los que
+// firman, por el camino más corto. La luz corre a la misma velocidad por todos los caminos, y cada
+// nodo se enciende justo cuando le llega.
+const RELAY_SPREAD = 1.6;
+
+function relayRoute(entry: number, targets: Point[]) {
+  const reach = relayNodes.map(() => Infinity);
+  const from = relayNodes.map(() => -1);
+  const pending = new Set(relayNodes.keys());
+  reach[entry] = 0;
+  while (pending.size) {
+    const node = [...pending].reduce((best, i) => (reach[i] < reach[best] ? i : best));
+    pending.delete(node);
+    for (const next of relayNeighbors[node]) {
+      const total = reach[node] + distance(relayNodes[node], relayNodes[next]);
+      if (total < reach[next]) {
+        reach[next] = total;
+        from[next] = node;
+      }
+    }
+  }
+  const signers = targets.map((target) =>
+    relayNodes.reduce((best, node, i) => (distance(node, target) < distance(relayNodes[best], target) ? i : best), 0),
+  );
+  const paths = signers.map((signer) => {
+    const path: number[] = [];
+    for (let node = signer; node !== -1; node = from[node]) path.unshift(node);
+    return path;
+  });
+  const length = Math.ceil(Math.max(...signers.map((signer) => reach[signer])));
+  return {
+    signers,
+    length,
+    paths: paths.map((path) => `M${path.map((node) => relayNodes[node].join(' ')).join('L')}`),
+    lit: [...new Set(paths.flat())].map((node) => ({ node, delay: (reach[node] / length) * RELAY_SPREAD })),
+  };
+}
+const relayRoutes = [
+  relayRoute(0, [[146, 30], [160, 92], [214, 46], [236, 90], [268, 40]]),
+  relayRoute(1, [[256, 26], [244, 94], [190, 70], [160, 34], [138, 84]]),
+];
+
+// Donde quien recibe descifra lo suyo, ya fuera de la L2.
+const relayDesk: Point = [356, 118];
+const SEQUENCER_Y = 142;
+const L2_Y = 201;
+const L1_Y = 260;
+// La cadena: los bloques que ya estaban; la ida suma el siguiente y la vuelta, el que le sigue.
+const relayChain = [132, 166];
+const relayNext = [200, 234];
+// Cada bloque lleva cuatro ítems; el que se sigue es el primero.
+const relaySlots: Point[] = [[-6, -6], [6, -6], [-6, 6], [6, 6]];
+
+// Un bloque ya firme: con sus ítems, enlazado al anterior y con su tilde en la L1.
+function SettledBlock({ x, first = false }: { x: number; first?: boolean }) {
+  return (
+    <>
+      <g transform={`translate(${x} ${L2_Y})`}>
+        <rect className={styles.icon} x="-15" y="-15" width="30" height="30" rx="5" />
+        {relaySlots.map(([dx, dy]) => (
+          <rect key={`${dx}${dy}`} className={styles.language} x={dx - 4.5} y={dy - 4.5} width="9" height="9" rx="2" fillOpacity="0.5" />
+        ))}
+        {!first && <path className={styles.icon} d="M-19 0H-15" />}
+      </g>
+      <g transform={`translate(${x} ${L1_Y})`}>
+        <rect className={styles.icon} x="-15" y="-8" width="30" height="16" rx="4" />
+        <path className={styles.icon} transform="scale(0.55)" d={relayIcons.check} />
+        {!first && <path className={styles.icon} d="M-19 0H-15" />}
+      </g>
+    </>
+  );
+}
+
+function Relay({ back = false }: { back?: boolean }) {
+  const flip = ([x, y]: Point): Point => [back ? 400 - x : x, y];
+  const place = (point: Point) => `translate(${flip(point).join(' ')})`;
+  const timing = (delay = 0) => at(((back ? RELAY_HALF : 0) + delay) * RELAY_PACE);
+  const through = (points: Point[]) =>
+    ({
+      ...Object.fromEntries(points.map((point, i) => [`--p${i}`, point.map((n) => `${n}px`).join(', ')])),
+      ...timing(),
+    }) as CSSProperties;
+  const route = relayRoutes[back ? 1 : 0];
+  const entry = relayEntries[back ? 1 : 0];
+  const x = relayNext[back ? 1 : 0];
+  const [slotX, slotY] = relaySlots[0];
+  const inside: Point = [x + slotX, L2_Y + slotY];
+  const above: Point = [x, 171];
+  const corner = flip([356, 171]);
 
   return (
-    <svg {...frame} className={styles.motif}>
-      {/* La red sigue más allá de la placa: estas líneas se prolongan bien afuera del
-          dibujo, por si la placa es más alta o más ancha que él. */}
-      <path
-        className={styles.faint}
-        d="M64 104L-200 -3M136 58L-12 -300M296 56L512 -300M344 132L600 41M332 216L600 342M252 242L375 600M160 248L11 600M98 204L-200 289"
-      />
-      <path
-        className={styles.line}
-        d="M64 104L136 58L216 92L296 56L344 132L270 170L216 92L180 172L64 104M64 104L98 204L180 172L160 248L98 204M160 248L252 242L270 170L180 172M252 242L332 216L344 132"
-      />
-      {nodes.map(([x, y]) => (
-        <circle key={`${x}-${y}`} className={styles.node} cx={x} cy={y} r="4" />
-      ))}
-      {agents.map(([x, y]) => (
-        <g key={`${x}-${y}`}>
-          <circle className={styles.halo} cx={x} cy={y} r="13" />
-          <circle className={styles.gold} cx={x} cy={y} r="5" />
-        </g>
-      ))}
-      <g className={styles.moving}>
-        {routes.map((route) => (
-          <circle key={route.d} className={styles.packet} r="2.4" opacity="0">
-            <animateMotion dur={`${route.dur}s`} begin={`${route.begin}s`} repeatCount="indefinite" path={route.d} />
-            <animate
-              attributeName="opacity"
-              values="0;1;1;0"
-              keyTimes="0;0.08;0.92;1"
-              dur={`${route.dur}s`}
-              begin={`${route.begin}s`}
-              repeatCount="indefinite"
-            />
-          </circle>
+    <g>
+      {/* La red: el mensaje avanza por algunos nodos y los del final lo firman. */}
+      <g className={styles.trace} style={timing()}>
+        {route.paths.map((d) => (
+          <path key={d} className={styles.spread} style={{ ...timing(), '--length': route.length } as CSSProperties} d={d} />
+        ))}
+        {route.lit.map(({ node, delay }) => (
+          <g key={node} transform={`translate(${relayNodes[node].join(' ')})`}>
+            <circle className={`${styles.gold} ${styles.alight}`} style={timing(delay)} r={node < 2 ? 5 : 3} />
+          </g>
+        ))}
+        {route.signers.map((node, i) => (
+          <g key={node} transform={`translate(${relayNodes[node].join(' ')})`}>
+            <g className={styles.signed} style={timing(i * 0.1)}>
+              <circle className={styles.gold} r="8" />
+              <path className={styles.iconDone} transform="scale(0.55)" d={relayIcons.check} />
+            </g>
+          </g>
         ))}
       </g>
+      <g transform={`translate(${entry.join(' ')})`}>
+        <circle className={styles.wave} style={timing()} r="24" />
+      </g>
+      {route.signers.map((node) => (
+        <circle key={node} className={`${styles.gold} ${styles.gather}`} style={through([relayNodes[node], relayQuorum])} r="3" />
+      ))}
+
+      {/* El sequencer junta el ítem con los de otros, cierra el bloque y lo suma a la L2. */}
+      <rect className={`${styles.used} ${styles.sequence}`} style={timing()} x="180" y={SEQUENCER_Y - 20} width="40" height="40" rx="9" />
+      <g className={styles.block} style={through([[200, SEQUENCER_Y], [x, L2_Y]])}>
+        <rect className={styles.chip} x="-15" y="-15" width="30" height="30" rx="5" />
+      </g>
+      {relaySlots.slice(1).map(([dx, dy], i) => (
+        <g key={i} className={styles.block} style={through([[200, SEQUENCER_Y], [x, L2_Y]])}>
+          <g className={styles.batch} style={timing(i * 0.25)}>
+            <rect className={styles.language} x={dx - 4.5} y={dy - 4.5} width="9" height="9" rx="2" fillOpacity="0.6" />
+          </g>
+        </g>
+      ))}
+      <g className={styles.mark} style={through([relayQuorum, [200 + slotX, SEQUENCER_Y + slotY], inside])}>
+        <rect className={styles.gold} x="-9" y="-9" width="18" height="18" rx="4" />
+        <path className={styles.iconDone} d={relayIcons.hash} />
+      </g>
+      <path className={`${styles.used} ${styles.landed}`} style={timing()} d={`M${x - 19} ${L2_Y}H${x - 15}`} />
+
+      {/* La L1 lo deja firme bastante después. */}
+      <path className={styles.proof} style={timing()} pathLength={100} d={`M${x} ${L2_Y + 15}V${L1_Y - 8}`} />
+      <g transform={`translate(${x} ${L1_Y})`}>
+        <g className={styles.firm} style={timing()}>
+          <rect className={styles.gold} x="-15" y="-8" width="30" height="16" rx="4" />
+          <path className={styles.iconDone} transform="scale(0.55)" d={relayIcons.check} />
+          <path className={styles.used} d="M-19 0H-15" />
+        </g>
+      </g>
+      {!back && (
+        <g className={styles.past} style={timing()}>
+          <SettledBlock x={x} />
+        </g>
+      )}
+
+      {/* Quien envía: el punto se cierra en un candado y sale hacia el nodo como ítem. */}
+      <g transform={place([44, 20])}>
+        <circle className={`${styles.gold} ${styles.draft}`} style={timing()} r="6" />
+        <g className={styles.seal} style={timing()}>
+          <circle className={styles.chip} r="13" />
+          <path className={styles.used} d={relayIcons.locked} />
+        </g>
+      </g>
+      <g className={styles.send} style={through([flip([44, 20]), entry])}>
+        <rect className={styles.gold} x="-9" y="-9" width="18" height="18" rx="4" />
+        <path className={styles.iconDone} d={relayIcons.hash} />
+      </g>
+
+      {/* Quien recibe: saca su ítem de adentro del bloque y, cuando ya lo tiene, abre el candado. */}
+      <g className={styles.seek} style={through([flip([356, 90]), corner, above, inside, flip(relayDesk)])}>
+        <circle className={styles.used} r="15" />
+      </g>
+      <g className={styles.pick} style={through([inside, above, corner, flip(relayDesk)])}>
+        <rect className={styles.gold} x="-9" y="-9" width="18" height="18" rx="4" />
+        <path className={styles.iconDone} d={relayIcons.hash} />
+      </g>
+      <g transform={place(relayDesk)}>
+        <g className={styles.held} style={timing()}>
+          <circle className={styles.chip} r="13" />
+          <path className={styles.used} d={relayIcons.locked} />
+        </g>
+      </g>
+      <g className={styles.reveal} style={through([flip(relayDesk), flip([356, 78])])}>
+        <circle className={styles.gold} r="6" />
+      </g>
+      <g transform={place(relayDesk)}>
+        <g className={styles.unlock} style={timing()}>
+          <circle className={styles.gold} r="13" />
+          <path className={styles.iconDone} d={relayIcons.unlocked} />
+        </g>
+      </g>
+      <g transform={place([356, 62])}>
+        <g className={styles.received} style={timing()}>
+          <circle className={styles.gold} r="24" />
+          <path className={styles.iconDone} d={relayIcons.person} />
+        </g>
+      </g>
+    </g>
+  );
+}
+
+function Network() {
+  return (
+    <svg {...frame} className={styles.motif} style={{ '--cycle': `${RELAY_CYCLE * RELAY_PACE}s` } as CSSProperties}>
+      {/* Lo fijo: los caminos, la red, el sequencer, las dos capas y los dos usuarios. */}
+      <path className={styles.line} d="M44 62H100M356 62H300M44 62V161Q44 171 54 171H92Q102 171 102 178M356 62V161Q356 171 346 171H308Q298 171 298 178" />
+      <path className={styles.line} d="M200 110V122M200 162V178M200 224V244" />
+      <path
+        className={styles.mesh}
+        d={relayNeighbors
+          .flatMap((neighbors, i) => neighbors.filter((other) => other > i).map((other) => `M${relayNodes[i].join(' ')}L${relayNodes[other].join(' ')}`))
+          .join('')}
+      />
+      {relayNodes.map(([x, y], i) => (
+        <circle key={i} className={styles.peer} cx={x} cy={y} r={i < 2 ? 4 : 1.8} />
+      ))}
+      <rect className={styles.screen} x="180" y={SEQUENCER_Y - 20} width="40" height="40" rx="9" />
+      <rect className={styles.screen} x="84" y={L2_Y - 23} width="232" height="46" rx="10" />
+      <rect className={styles.screen} x="84" y={L1_Y - 16} width="232" height="32" rx="10" />
+      {[{ name: 'L2', y: L2_Y }, { name: 'L1', y: L1_Y }].map(({ name, y }) => (
+        <text key={name} className={`${styles.code} ${styles.centered}`} x="102" y={y + 4}>
+          {name}
+        </text>
+      ))}
+      <g className={styles.foreign}>
+        {relayChain.map((x, i) => (
+          <SettledBlock key={x} x={x} first={i === 0} />
+        ))}
+      </g>
+      {[44, 356].map((x) => (
+        <g key={x} transform={`translate(${x} 62)`}>
+          <circle className={styles.screen} r="24" />
+          <path className={styles.icon} d={relayIcons.person} />
+        </g>
+      ))}
+
+      <Relay />
+      <Relay back />
     </svg>
   );
 }
@@ -78,10 +322,10 @@ function Network() {
 // Innerith: se entra a un único repositorio de git y se abren sus archivos: cada uno usa a los
 // de otros lenguajes; todos se compilan en un paquete, que se despliega en varios entornos
 // nativos.
-// Los tiempos están pensados para un ciclo de 23,5 s; PACE lo estira entero (1.4 = 40 % más lento).
+// Los tiempos están pensados para un ciclo de 22,4 s; PACE lo estira entero (1.4 = 40 % más lento).
 const PACE = 1.4;
 const step = (seconds: number) => at(seconds * PACE);
-const cycle = { '--cycle': `${23.5 * PACE}s` } as CSSProperties;
+const cycle = { '--cycle': `${22.4 * PACE}s` } as CSSProperties;
 
 const cube = ['M0 -24L21 -12L0 0L-21 -12Z', 'M-21 -12L0 0V24L-21 12Z', 'M21 -12L0 0V24L21 12Z'];
 // Los entornos: uno por lenguaje y, arriba, los navegadores.
