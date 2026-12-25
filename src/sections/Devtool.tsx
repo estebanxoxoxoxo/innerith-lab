@@ -11,14 +11,17 @@ export default function Devtool() {
       <div className={`container ${styles.inner}`}>
         <SectionHeader id="devtool-titulo" title={devtool.title} label={devtool.label} />
 
-        {/* Ficha técnica: cada especificación en una celda; el resultado cierra a todo el ancho. */}
+        {/* Ficha técnica: cada especificación en una celda, numerada como los pasos de
+            «Nuestro proceso»; el resultado cierra a todo el ancho. */}
         <Reveal>
           <dl className={styles.sheet}>
             {specs.map((spec, i) => (
               <div key={spec.key} className={styles.spec}>
                 <dt className={styles.key}>
+                  <span className={styles.number} aria-hidden="true">
+                    {String(i + 1).padStart(2, '0')}
+                  </span>
                   <span className={styles.keyName}>{spec.key}</span>
-                  <span aria-hidden="true">{String(i + 1).padStart(2, '0')}</span>
                 </dt>
                 <dd className={styles.value}>{spec.value}</dd>
               </div>

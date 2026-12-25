@@ -1,0 +1,34 @@
+.section {
+  border-bottom: 1px solid var(--line);
+  background: var(--paper-raised);
+}
+
+.inner {
+  display: flex;
+  flex-direction: column;
+  gap: clamp(28px, 3.4vw, 44px);
+  padding-block: var(--section-pad);
+}
+
+/* Un texto corrido y grande, para leer de una vez. */
+.text {
+  display: flex;
+  flex-direction: column;
+  gap: 0.9em;
+  max-width: 41em;
+  color: var(--muted);
+  font-size: clamp(20px, calc(1rem + 1vw), 30px);
+  line-height: 1.38;
+  letter-spacing: -0.012em;
+}
+
+/* El cierre va en tinta: es la idea a la que llega todo el texto. */
+.text p:last-child {
+  color: var(--ink);
+  font-weight: 500;
+}
+
+.text strong {
+  color: var(--ink);
+  font-weight: 700;
+}

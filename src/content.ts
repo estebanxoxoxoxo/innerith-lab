@@ -12,7 +12,7 @@ export const nav = [
   { to: '/noticias', label: 'Noticias' },
 ];
 
-export type Motif = 'network' | 'rings' | 'steps';
+export type Motif = 'network' | 'rings' | 'lesson';
 
 export type Product = {
   id: string;
@@ -26,8 +26,8 @@ export type Product = {
 };
 
 export const products = {
-  title: 'Una visión sobre el futuro como hilo conductor de todo lo que hacemos',
-  label: '[01] Productos',
+  title: 'Productos',
+  label: '[01]',
   items: [
     {
       id: 'bonded',
@@ -60,13 +60,26 @@ export const products = {
       eyebrow: 'Aprendizaje',
       title: 'Plataforma Educativa',
       description: [
-        'Generación de rutas de aprendizaje on demand a partir de un corpus cuidadosamente validado. Búsqueda de imágenes, videos, artículos y chat 100% moderado. Todo gamificado, con red social y store para canjear lo ganado.',
+        'En una época en la que la utilidad de las personas está siendo desafiada, la educación se vuelve una infraestructura de la humanidad aún más estratégica de lo que ya era.',
+        'Generación de rutas de aprendizaje on demand a partir de un corpus multimedia cuidadosamente validado. Búsqueda de imágenes, videos, artículos y chat 100% moderado. Todo gamificado, con red social y store para canjear lo ganado.',
       ],
       status: '[ESTADO]',
       href: '#',
-      motif: 'steps',
+      motif: 'lesson',
     },
   ] satisfies Product[],
+};
+
+// Nuestra visión: el último párrafo es el cierre y se muestra destacado.
+// Lo que va entre **asteriscos** se muestra en negrita.
+export const vision = {
+  label: '[02] Nuestra visión',
+  title: 'Una visión sobre el futuro como hilo conductor de todo lo que hacemos',
+  text: [
+    'Esperamos este momento durante años. Veíamos llegar los avances, veíamos todo lo que habilitaban y veíamos inevitable un mundo donde fueran realidad, pero la pregunta era siempre la misma: **cuándo**.',
+    'Ese cuándo que nos preguntábamos es esta época. Claramente estamos viviendo la primera parte de la singularidad, pero todo lo que se habilitó en este tiempo no tiene la infraestructura para funcionar en el mundo real.',
+    'Así vemos todo lo que hacemos: el mundo que esperábamos ya está habilitado y requiere una infraestructura que lo sostenga. A eso nos dedicamos.',
+  ],
 };
 
 export type Step = {
@@ -80,7 +93,7 @@ export type Step = {
 
 export const ourProcess = {
   title: 'De nuestra visión a construcción 100x',
-  label: '[02] Nuestro proceso',
+  label: '[03] Nuestro proceso',
   steps: [
     { number: '01', title: 'Visión', caption: 'Nuestra visión del futuro.' },
     { number: '02', title: 'Ideas', caption: 'Conceptos claros e intenciones que nacen de esa visión.' },
@@ -116,17 +129,38 @@ export const ourProcess = {
 
 export type Spec = { key: string; value: string };
 
-// TODO: especificaciones de ejemplo (placeholder) hasta tener las reales.
+// Los pasos de la devtool. El primero es el principio de la aplicación (cada verdad es
+// sagrada: no se promedia); después se definen las verdades, se les da un background que
+// las sostiene, quedan asentadas en un documento master y de él se derivan los demás
+// artefactos. El panel del resultado cierra la secuencia.
 export const devtool = {
-  title: 'Tenemos una devtool interna que nos potencia',
-  label: '[03] Devtool interna',
+  title: 'Nuestra devtool interna que nos potencia',
+  label: '[04] Devtool interna',
   specs: [
-    { key: 'Entrada', value: 'Visión, conceptos e intenciones en lenguaje natural.' },
-    { key: 'Formatos', value: 'Proyectos, papers y specs técnicas.' },
-    { key: 'Ontología', value: 'Entidades, relaciones, reglas y límites del sistema, sin ambigüedad.' },
-    { key: 'Lo que no es', value: 'Cada especificación declara también todo lo que el sistema no es.' },
-    { key: 'Criterios de éxito', value: 'Tests y métricas definidos antes de la primera línea de código.' },
-    { key: 'Entorno', value: 'Gamificado: la IA sabe qué busca, qué testear y cuándo el trabajo está bien hecho.' },
+    {
+      key: 'Cada verdad es sagrada',
+      value:
+        'Una aplicación que respeta cada verdad definida como sagrada. Impide que los modelos promedien la verdad o le busquen sentido dentro de su entrenamiento: hacerlo sería diluir la innovación. La innovación es innovación porque presenta nuevas relaciones entre partes que todavía no existen.',
+    },
+    {
+      key: 'Definición de verdades',
+      value: 'Cada una de las verdades que definen la innovación.',
+    },
+    {
+      key: 'Background',
+      value:
+        'Un background desde papers, ejemplos y experimentos que le proveen profundidad y consistencia a cada verdad.',
+    },
+    {
+      key: 'Documento master que representa la verdad del proyecto',
+      value:
+        'En un solo documento toda la verdad, precisa y completa, de lo que la innovación es y de lo que no es.',
+    },
+    {
+      key: 'Artefactos derivados',
+      value:
+        'De esa verdad se derivan papers, documentación del producto, documentación comercial y especificaciones de construcción.',
+    },
   ] satisfies Spec[],
   result: {
     key: 'Resultado',

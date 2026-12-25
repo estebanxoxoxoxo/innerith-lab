@@ -1,5 +1,6 @@
 import Hero from '../sections/Hero';
 import Products from '../sections/Products';
+import Vision from '../sections/Vision';
 import Process from '../sections/Process';
 import Devtool from '../sections/Devtool';
 import ContactCta from '../sections/ContactCta';
@@ -13,6 +14,7 @@ export default function Home() {
       <Hero />
       <Products />
       <ContactCta tone="dark" />
+      <Vision />
       <Process />
       <Devtool />
       <ContactCta tone="light" />

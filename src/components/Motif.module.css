@@ -11,7 +11,6 @@
 .line,
 .faint,
 .strong,
-.dashed,
 .ring,
 .flow {
   fill: none;
@@ -30,11 +29,6 @@
 
 .strong {
   stroke-opacity: 0.7;
-}
-
-.dashed {
-  stroke-opacity: 0.3;
-  stroke-dasharray: 2 6;
 }
 
 .ring {
@@ -86,6 +80,263 @@
   to {
     stroke-dashoffset: -178;
   }
+}
+
+/* ---------- Lección (Plataforma Educativa) ----------
+   Un ciclo de 16 s: video 0–18 %, camino 18–40 %, dos preguntas 40–78 %, premio 78–100 %.
+   La segunda pregunta repite los tiempos de la primera, 2.96 s después.
+   Sin animación queda a la vista el camino completo. */
+.scene {
+  opacity: 0;
+}
+
+.path {
+  opacity: 1;
+}
+
+.screen,
+.stop,
+.option {
+  fill: var(--ink);
+  stroke: currentColor;
+  stroke-opacity: 0.5;
+  stroke-width: 1.2;
+}
+
+.track,
+.fill {
+  fill: none;
+  stroke: currentColor;
+  stroke-opacity: 0.2;
+  stroke-width: 3;
+  stroke-linecap: round;
+}
+
+.fill {
+  stroke: var(--accent-bright);
+  stroke-opacity: 1;
+}
+
+.icon,
+.iconDone,
+.sparks {
+  fill: none;
+  stroke: currentColor;
+  stroke-opacity: 0.7;
+  stroke-width: 1.6;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.iconDone {
+  stroke: var(--ink);
+  stroke-opacity: 1;
+}
+
+.lit {
+  stroke: var(--accent-bright);
+  stroke-opacity: 1;
+}
+
+.question,
+.answer {
+  fill: none;
+  stroke: currentColor;
+  stroke-opacity: 0.6;
+  stroke-width: 3.5;
+  stroke-linecap: round;
+}
+
+.answer {
+  stroke-opacity: 0.28;
+  stroke-width: 3;
+}
+
+.option {
+  stroke-opacity: 0.28;
+}
+
+.chosen {
+  fill: none;
+  stroke: var(--accent-bright);
+  stroke-width: 2.4;
+  opacity: 0;
+}
+
+.sparks {
+  stroke: var(--accent-bright);
+  stroke-opacity: 1;
+}
+
+.finger {
+  fill: currentColor;
+  opacity: 0;
+}
+
+.prize {
+  fill: var(--accent-bright);
+  font-family: var(--font-sans);
+  font-size: 32px;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  text-anchor: middle;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .scene,
+  .playing,
+  .turn,
+  .grow,
+  .chosen,
+  .finger,
+  .coin,
+  .sparks,
+  .prize {
+    animation: 16s ease-in-out infinite backwards;
+  }
+
+  .video {
+    transform-origin: 200px 150px;
+    animation-name: video;
+  }
+
+  .playing {
+    transform-origin: 136px 187px;
+    animation-name: playing;
+  }
+
+  .path {
+    transform-origin: 200px 262px;
+    animation-name: path;
+  }
+
+  .turn {
+    animation-name: turn;
+  }
+
+  .first {
+    transform-origin: 200px 150px;
+    animation-name: first;
+  }
+
+  .second {
+    animation-name: second;
+  }
+
+  .finger {
+    animation-name: finger;
+  }
+
+  .chosen {
+    animation-name: chosen;
+  }
+
+  .grow {
+    animation-name: grow;
+  }
+
+  .second .finger,
+  .second .chosen,
+  .second .grow {
+    animation-delay: 2.96s;
+  }
+
+  .reward {
+    animation-name: reward;
+  }
+
+  .reward .grow {
+    animation-delay: 4.32s;
+  }
+
+  .coin {
+    animation-name: coin;
+  }
+
+  .sparks {
+    animation-name: sparks;
+  }
+
+  .prize {
+    animation-name: prize;
+  }
+}
+
+@keyframes video {
+  0% { opacity: 0; transform: scale(0.94); }
+  2.5%, 13% { opacity: 1; transform: none; }
+  17% { opacity: 1; transform: translateY(-112px) scale(0.25); }
+  18%, 100% { opacity: 0; transform: translateY(-112px) scale(0.25); }
+}
+
+@keyframes playing {
+  0%, 2.5% { transform: scaleX(0); }
+  12%, 100% { transform: none; }
+}
+
+@keyframes path {
+  0%, 15% { opacity: 0; transform: none; }
+  18%, 37.5% { opacity: 1; transform: none; }
+  41%, 100% { opacity: 0; transform: scale(1.7); }
+}
+
+@keyframes turn {
+  0% { opacity: 0; }
+  2.5%, 60% { opacity: 1; }
+  61%, 100% { opacity: 0; }
+}
+
+@keyframes first {
+  0%, 38% { opacity: 0; transform: translateY(24px) scale(0.86); }
+  42%, 57% { opacity: 1; transform: none; }
+  60.5%, 100% { opacity: 0; transform: translateX(-210px); }
+}
+
+@keyframes second {
+  0%, 57% { opacity: 0; transform: translateX(210px); }
+  60.5%, 76% { opacity: 1; transform: none; }
+  79.5%, 100% { opacity: 0; transform: translateX(-210px); }
+}
+
+@keyframes finger {
+  0%, 45.5% { opacity: 0; transform: translate(30px, 46px); }
+  47% { opacity: 0.4; }
+  51% { opacity: 0.5; transform: none; }
+  52% { opacity: 0.6; transform: scale(0.75); }
+  54.5%, 100% { opacity: 0; transform: scale(1.7); }
+}
+
+@keyframes chosen {
+  0%, 51.5% { opacity: 0; }
+  52.5%, 100% { opacity: 1; }
+}
+
+@keyframes grow {
+  0%, 53% { transform: scaleX(0); }
+  55.5%, 100% { transform: none; }
+}
+
+@keyframes reward {
+  0%, 76% { opacity: 0; transform: translateX(210px); }
+  79.5%, 97% { opacity: 1; transform: none; }
+  100% { opacity: 0; transform: none; }
+}
+
+@keyframes coin {
+  0%, 79.5% { transform: scale(0.4); opacity: 0; }
+  82.5% { transform: scale(1.1); opacity: 1; }
+  84%, 100% { transform: none; opacity: 1; }
+}
+
+@keyframes sparks {
+  0%, 82% { transform: scale(0.7); opacity: 0; }
+  84.5% { transform: none; opacity: 1; }
+  90%, 100% { transform: scale(1.12); opacity: 0; }
+}
+
+@keyframes prize {
+  0%, 82% { transform: translateY(10px); opacity: 0; }
+  85%, 100% { transform: none; opacity: 1; }
 }
 
 @media (prefers-reduced-motion: reduce) {
