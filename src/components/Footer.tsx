@@ -1,11 +1,12 @@
 import { useId, type FormEvent } from 'react';
 import { Link } from 'react-router';
 import Logo from './Logo';
-import { nav, newsletter, site } from '../content';
+import { useContent } from '../content';
 import styles from './Footer.module.css';
 
 function NewsletterForm() {
   const inputId = useId();
+  const { newsletter } = useContent();
 
   function handleSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
@@ -36,6 +37,7 @@ function NewsletterForm() {
 }
 
 export default function Footer() {
+  const { nav, newsletter, site, accessibility } = useContent();
   const year = new Date().getFullYear();
 
   return (
@@ -54,7 +56,7 @@ export default function Footer() {
             <Logo size={28} />
             {site.name}
           </span>
-          <nav aria-label="Pie" className={styles.nav}>
+          <nav aria-label={accessibility.footerNav} className={styles.nav}>
             {nav.map((item) => (
               <Link key={item.to} to={item.to} className={styles.navLink}>
                 {item.label}
@@ -64,7 +66,7 @@ export default function Footer() {
               {site.contact.label}
             </a>
           </nav>
-          <span className={styles.copy}>© {year} Innerith Lab</span>
+          <span dir="ltr" className={styles.copy}>© {year} {site.name}</span>
         </div>
       </div>
     </footer>

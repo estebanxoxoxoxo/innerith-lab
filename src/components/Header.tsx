@@ -1,7 +1,8 @@
 import { useEffect, useState } from 'react';
 import { Link, NavLink, useLocation } from 'react-router';
 import Logo from './Logo';
-import { nav, site } from '../content';
+import LanguageMenu from './LanguageMenu';
+import { useContent } from '../content';
 import styles from './Header.module.css';
 
 const cx = (...names: (string | false | undefined)[]) => names.filter(Boolean).join(' ');
@@ -35,25 +36,29 @@ function useHeaderTone() {
 
 export default function Header() {
   const { overHero, scrolled } = useHeaderTone();
+  const { nav, site, accessibility } = useContent();
 
   return (
     <header className={cx(styles.header, overHero && styles.overHero, scrolled && styles.scrolled)}>
       <div className={`container ${styles.inner}`}>
         <Link to="/" className={styles.brand}>
           <Logo />
-          {site.name}
+          <span className={styles.brandName}>{site.name}</span>
         </Link>
-        <nav aria-label="Principal" className={styles.nav}>
-          {nav.map((item) => (
-            <NavLink
-              key={item.to}
-              to={item.to}
-              className={({ isActive }) => cx(styles.link, isActive && styles.active)}
-            >
-              {item.label}
-            </NavLink>
-          ))}
-        </nav>
+        <div className={styles.menu}>
+          <nav aria-label={accessibility.mainNav} className={styles.nav}>
+            {nav.map((item) => (
+              <NavLink
+                key={item.to}
+                to={item.to}
+                className={({ isActive }) => cx(styles.link, isActive && styles.active)}
+              >
+                {item.label}
+              </NavLink>
+            ))}
+          </nav>
+          <LanguageMenu />
+        </div>
       </div>
     </header>
   );

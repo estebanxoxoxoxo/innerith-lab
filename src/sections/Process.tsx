@@ -1,18 +1,20 @@
 import Reveal from '../components/Reveal';
 import SectionHeader from '../components/SectionHeader';
-import { ourProcess } from '../content';
+import { useContent } from '../content';
 import styles from './Process.module.css';
 
 const cx = (...names: (string | false | undefined)[]) => names.filter(Boolean).join(' ');
 
 export default function Process() {
+  const { process } = useContent();
+
   return (
     <section id="proceso" className={styles.section} aria-labelledby="proceso-titulo">
       <div className={`container ${styles.inner}`}>
-        <SectionHeader id="proceso-titulo" title={ourProcess.title} />
+        <SectionHeader id="proceso-titulo" title={process.title} />
 
-        <ol className={styles.index} aria-label="Nuestro proceso">
-          {ourProcess.steps.map((step) => (
+        <ol className={styles.index} aria-label={process.label}>
+          {process.steps.map((step) => (
             <Reveal
               as="li"
               key={step.number}
@@ -23,7 +25,7 @@ export default function Process() {
               </span>
               <div className={styles.body}>
                 <h3 className={styles.title}>
-                  <span className="sr-only">Paso {step.number}: </span>
+                  <span className="sr-only">{process.step} {step.number}: </span>
                   {step.title}
                   {step.accent && (
                     <>

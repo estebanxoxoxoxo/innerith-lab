@@ -2,10 +2,12 @@ import Arrow from '../components/Arrow';
 import Motif from '../components/Motif';
 import Reveal from '../components/Reveal';
 import SectionHeader from '../components/SectionHeader';
-import { products } from '../content';
+import { useContent } from '../content';
 import styles from './Products.module.css';
 
 export default function Products() {
+  const { products } = useContent();
+
   return (
     <section id="productos" className={styles.section} aria-labelledby="productos-titulo">
       <div className={`container ${styles.inner}`}>
@@ -16,7 +18,7 @@ export default function Products() {
             <Reveal as="article" key={product.id} className={styles.card} delay={i * 110}>
               <div className={styles.top}>
                 <p className={`mono-label ${styles.eyebrow}`}>
-                  <span className={styles.number}>{product.number}</span> — {product.eyebrow}
+                  <span className={styles.number}>{product.number}</span> — {product.name}
                 </p>
                 <span className={styles.status}>{product.status}</span>
               </div>
@@ -31,7 +33,8 @@ export default function Products() {
               </div>
               <a href={product.href} className={styles.more}>
                 <span>
-                  Explorar<span className="sr-only"> {product.title}</span>
+                  {products.explore}
+                  <span className="sr-only"> {product.title}</span>
                 </span>
                 <Arrow />
               </a>

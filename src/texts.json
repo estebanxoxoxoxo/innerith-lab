@@ -1,0 +1,248 @@
+{
+  "site": {
+    "name": "Innerith Lab",
+    "tagline": {
+      "es": "Desarrollando tecnología profunda para la era de la singularidad",
+      "en": "Developing deep technology for the era of the singularity",
+      "he": "מפתחים טכנולוגיה עמוקה לעידן הסינגולריות"
+    },
+    "contact": {
+      "es": "[correo de contacto]",
+      "en": "[contact email]",
+      "he": "[אימייל ליצירת קשר]"
+    }
+  },
+  "nav": {
+    "thoughts": { "es": "Pensamientos", "en": "Thoughts", "he": "מחשבות" },
+    "news": { "es": "Noticias", "en": "News", "he": "חדשות" }
+  },
+  "products": {
+    "title": { "es": "Productos", "en": "Products", "he": "מוצרים" },
+    "explore": { "es": "Explorar", "en": "Explore", "he": "גלו עוד" },
+    "bonded": {
+      "name": "Bonded",
+      "status": { "es": "[ESTADO]", "en": "[STATUS]", "he": "[סטטוס]" },
+      "title": {
+        "es": "Internet de agentes descentralizada",
+        "en": "Decentralized internet of agents",
+        "he": "אינטרנט סוכנים מבוזר"
+      },
+      "description": [
+        {
+          "es": "Red descentralizada de contratación y asignación para empresas creadas o dirigidas por inteligencia artificial. Agentes que contratan agentes, robots, pero también personas, y pagan con evidencia de todo lo que pasó, sin exponer nada a terceros.",
+          "en": "A decentralized hiring and assignment network for companies created or run by artificial intelligence. Agents that hire agents, robots, but also people, and pay with evidence of everything that happened, without exposing anything to third parties.",
+          "he": "רשת מבוזרת לגיוס ולהקצאת משימות עבור חברות שנוצרו או מנוהלות בידי בינה מלאכותית. סוכנים ששוכרים סוכנים, רובוטים וגם בני אדם, ומשלמים על סמך ראיות לכל מה שקרה, בלי לחשוף דבר לצדדים שלישיים."
+        },
+        {
+          "es": "Con un detalle muy particular: estamos entrando en una fase en la que el humano se vuelve agente de la IA. Humanos habilitando inteligencias artificiales.",
+          "en": "With one very particular detail: we are entering a phase in which humans become agents of AI. Humans enabling artificial intelligences.",
+          "he": "עם פרט ייחודי במיוחד: אנחנו נכנסים לשלב שבו האדם הופך לסוכן של הבינה המלאכותית. בני אדם שמאפשרים בינות מלאכותיות."
+        }
+      ]
+    },
+    "innerith": {
+      "name": "Innerith",
+      "status": { "es": "[ESTADO]", "en": "[STATUS]", "he": "[סטטוס]" },
+      "title": {
+        "es": "Plataforma de desarrollo de software para agentes",
+        "en": "Software development platform for agents",
+        "he": "פלטפורמת פיתוח תוכנה לסוכנים"
+      },
+      "description": [
+        {
+          "es": "Plataforma de desarrollo multilenguaje, en donde cualquier módulo puede usar todo lo de otro módulo, independientemente del lenguaje de cada uno. El código de cada lenguaje corre en su entorno nativo, con deploy mundial.",
+          "en": "A multi-language development platform where any module can use everything in any other module, whatever language each one is written in. The code of each language runs in its native environment, with worldwide deployment.",
+          "he": "פלטפורמת פיתוח מרובת שפות, שבה כל מודול יכול להשתמש בכל מה שיש במודול אחר, בלי תלות בשפה של כל אחד מהם. הקוד של כל שפה רץ בסביבה הטבעית שלה, עם פריסה עולמית."
+        },
+        {
+          "es": "Colapsa la complejidad del desarrollo en más de un 90%: más velocidad, más autonomía y menos consumo de tokens.",
+          "en": "It collapses development complexity by more than 90%: more speed, more autonomy and lower token consumption.",
+          "he": "מצמצמת את מורכבות הפיתוח ביותר מ-90%: יותר מהירות, יותר אוטונומיה ופחות צריכת טוקנים."
+        }
+      ],
+      "animation": { "es": "One repository", "en": "One repository", "he": "מאגר אחד" }
+    },
+    "smarty": {
+      "name": "Smarty",
+      "status": { "es": "[ESTADO]", "en": "[STATUS]", "he": "[סטטוס]" },
+      "title": {
+        "es": "Plataforma educativa",
+        "en": "Educational platform",
+        "he": "פלטפורמה חינוכית"
+      },
+      "description": [
+        {
+          "es": "En una época en la que la utilidad de las personas está siendo desafiada, la educación se vuelve una infraestructura de la humanidad aún más estratégica de lo que ya era.",
+          "en": "At a time when the usefulness of people is being challenged, education becomes an even more strategic infrastructure for humanity than it already was.",
+          "he": "בתקופה שבה התועלת של בני האדם עומדת למבחן, החינוך הופך לתשתית אסטרטגית עוד יותר עבור האנושות משהיה עד כה."
+        },
+        {
+          "es": "Generación de rutas de aprendizaje on demand a partir de un corpus multimedia cuidadosamente validado. Búsqueda de imágenes, videos, artículos y chat 100% moderado. Todo gamificado, con red social y store para canjear lo ganado.",
+          "en": "On-demand learning paths generated from a carefully validated multimedia corpus. Search for images, videos and articles, and a 100% moderated chat. All gamified, with a social network and a store to redeem what you earn.",
+          "he": "יצירת מסלולי למידה לפי דרישה מתוך מאגר מולטימדיה שעבר אימות קפדני. חיפוש תמונות, סרטונים ומאמרים, וצ׳אט מפוקח ב-100%. הכול במתכונת משחקית, עם רשת חברתית וחנות למימוש מה שנצבר."
+        }
+      ],
+      "animation": { "es": "GENERATING", "en": "GENERATING", "he": "מייצר" }
+    }
+  },
+  "vision": {
+    "title": {
+      "es": "Una visión sobre el futuro como hilo conductor de todo lo que hacemos",
+      "en": "A vision of the future as the common thread in everything we do",
+      "he": "חזון על העתיד כחוט המקשר בכל מה שאנחנו עושים"
+    },
+    "text": [
+      {
+        "es": "Durante años esperamos este momento. Veíamos llegar los avances, entendíamos todo lo que habilitaban y sabíamos que un mundo donde fueran realidad era inevitable. La pregunta era siempre la misma: **cuándo**.",
+        "en": "For years we waited for this moment. We saw the advances coming, understood everything they enabled and knew that a world where they were a reality was inevitable. The question was always the same: **when**.",
+        "he": "שנים חיכינו לרגע הזה. ראינו את פריצות הדרך מגיעות, הבנו את כל מה שהן מאפשרות וידענו שעולם שבו הן מציאות הוא בלתי נמנע. השאלה תמיד הייתה אותה שאלה: **מתי**."
+      },
+      {
+        "es": "Ese cuándo que nos preguntábamos es esta época. Claramente estamos viviendo la primera parte de la singularidad, pero gran parte de lo que se habilitó en este tiempo no tiene la infraestructura para funcionar en el mundo real.",
+        "en": "The when we kept asking about is this era. We are clearly living through the first part of the singularity, but much of what has been enabled in this time lacks the infrastructure to work in the real world.",
+        "he": "ה״מתי״ ששאלנו עליו הוא התקופה הזו. ברור שאנחנו חיים את החלק הראשון של הסינגולריות, אבל לחלק גדול ממה שהתאפשר בזמן הזה אין תשתית שתאפשר לו לפעול בעולם האמיתי."
+      },
+      {
+        "es": "Así vemos todo lo que hacemos: el mundo que esperábamos ya está habilitado y requiere una infraestructura que lo sostenga. A eso nos dedicamos.",
+        "en": "This is how we see everything we do: the world we were waiting for is already enabled and needs an infrastructure to sustain it. That is our work.",
+        "he": "כך אנחנו רואים את כל מה שאנחנו עושים: העולם שחיכינו לו כבר אפשרי, והוא דורש תשתית שתחזיק אותו. לזה אנחנו מקדישים את עצמנו."
+      }
+    ]
+  },
+  "process": {
+    "title": {
+      "es": "De nuestra visión a construcción 100x",
+      "en": "From our vision to 100x construction",
+      "he": "מהחזון שלנו לבנייה 100x"
+    },
+    "label": { "es": "Nuestro proceso", "en": "Our process", "he": "התהליך שלנו" },
+    "step": { "es": "Paso", "en": "Step", "he": "שלב" },
+    "vision": {
+      "title": { "es": "Visión", "en": "Vision", "he": "חזון" },
+      "caption": {
+        "es": "Nuestra visión del futuro.",
+        "en": "Our vision of the future.",
+        "he": "החזון שלנו לעתיד."
+      }
+    },
+    "ideas": {
+      "title": { "es": "Ideas", "en": "Ideas", "he": "רעיונות" },
+      "caption": {
+        "es": "Conceptos claros e intenciones que nacen de esa visión.",
+        "en": "Clear concepts and intentions born from that vision.",
+        "he": "מושגים ברורים וכוונות שנולדים מתוך החזון הזה."
+      }
+    },
+    "pocs": {
+      "title": { "es": "POCs", "en": "POCs", "he": "הוכחות היתכנות" },
+      "caption": {
+        "es": "Pruebas de concepto rápidas que validan el camino antes de construir.",
+        "en": "Quick proofs of concept that validate the path before building.",
+        "he": "בדיקות מהירות שמאמתות את הדרך לפני שבונים."
+      }
+    },
+    "understanding": {
+      "title": {
+        "es": "Entendimiento interno de que la innovación es posible",
+        "en": "Internal understanding that the innovation is possible",
+        "he": "הבנה פנימית שהחדשנות אפשרית"
+      },
+      "caption": {
+        "es": "La evidencia de que la innovación tiene cierta dificultad técnica, pero es posible.",
+        "en": "The evidence that the innovation has a certain technical difficulty, but is possible.",
+        "he": "הראיות לכך שהחדשנות כרוכה בקושי טכני מסוים, אבל אפשרית."
+      }
+    },
+    "specification": {
+      "title": {
+        "es": "Hiperespecificación ontológica:",
+        "en": "Ontological hyperspecification:",
+        "he": "היפר-אפיון אונטולוגי:"
+      },
+      "accent": { "es": "Devtool interna", "en": "Internal devtool", "he": "כלי פיתוח פנימי" },
+      "caption": {
+        "es": "Definimos con precisión y completitud la ontología del proyecto. Cada concepto, cada parte, toda la verdad, sin silencios. Y\u00a0con igual rigor, todo lo que no es.",
+        "en": "We define the ontology of the project precisely and completely. Every concept, every part, the whole truth, with no silences. And with equal rigor, everything it is not.",
+        "he": "אנחנו מגדירים בדיוק ובשלמות את האונטולוגיה של הפרויקט. כל מושג, כל חלק, כל האמת, בלי שתיקות. ובאותה קפדנות, את כל מה שהוא לא."
+      }
+    },
+    "construction": {
+      "title": { "es": "Construcción", "en": "Construction", "he": "בנייה" },
+      "accent": "100x",
+      "caption": {
+        "es": "Con la ontología hiperespecificada, la IA conoce con exactitud la meta: avanza sin transitar caminos incorrectos, verificando con tests precisos en cada iteración hasta alcanzarla. Rápido, con eficacia y con una autonomía muy superior.",
+        "en": "With the ontology hyperspecified, the AI knows the goal exactly: it moves forward without going down wrong paths, verifying with precise tests at every iteration until it gets there. Fast, effectively and with far greater autonomy.",
+        "he": "כשהאונטולוגיה מאופיינת עד הסוף, הבינה המלאכותית יודעת במדויק מהי המטרה: היא מתקדמת בלי ללכת בדרכים שגויות, ומאמתת בבדיקות מדויקות בכל איטרציה עד שהיא מגיעה אליה. מהר, ביעילות ובאוטונומיה גבוהה בהרבה."
+      }
+    }
+  },
+  "contact": {
+    "question": {
+      "es": "¿Te interesa lo que hacemos y crees que puede haber una sinergia?",
+      "en": "Are you interested in what we do and think there could be a synergy?",
+      "he": "מעניין אתכם מה שאנחנו עושים ונראה לכם שיכולה להיות סינרגיה?"
+    },
+    "button": { "es": "Contactarse", "en": "Get in touch", "he": "צרו קשר" },
+    "title": { "es": "Contacto", "en": "Contact", "he": "יצירת קשר" },
+    "back": { "es": "Volver", "en": "Back", "he": "חזרה" },
+    "email": { "es": "Correo electrónico", "en": "Email", "he": "דואר אלקטרוני" },
+    "subject": { "es": "Asunto", "en": "Subject", "he": "נושא" },
+    "message": { "es": "Mensaje", "en": "Message", "he": "הודעה" },
+    "submit": { "es": "Enviar", "en": "Send", "he": "שליחה" }
+  },
+  "newsletter": {
+    "title": {
+      "es": "Recibe pensamientos y noticias",
+      "en": "Receive thoughts and news",
+      "he": "קבלו מחשבות וחדשות"
+    },
+    "text": {
+      "es": "Un correo cuando publiquemos algo nuevo del laboratorio.",
+      "en": "An email when we publish something new from the lab.",
+      "he": "מייל כשנפרסם משהו חדש מהמעבדה."
+    },
+    "label": { "es": "Correo electrónico", "en": "Email", "he": "דואר אלקטרוני" },
+    "placeholder": { "es": "tu@correo.com", "en": "you@email.com", "he": "you@email.com" },
+    "button": { "es": "Suscribirme", "en": "Subscribe", "he": "הרשמה" }
+  },
+  "pages": {
+    "thoughts": {
+      "title": { "es": "Pensamientos", "en": "Thoughts", "he": "מחשבות" },
+      "description": {
+        "es": "Ideas y reflexiones del laboratorio.",
+        "en": "Ideas and reflections from the lab.",
+        "he": "רעיונות והרהורים מהמעבדה."
+      }
+    },
+    "news": {
+      "title": { "es": "Noticias", "en": "News", "he": "חדשות" },
+      "description": {
+        "es": "Novedades del laboratorio y de nuestros productos.",
+        "en": "Updates from the lab and our products.",
+        "he": "עדכונים מהמעבדה ומהמוצרים שלנו."
+      }
+    },
+    "empty": {
+      "es": "Todavía no hay publicaciones.",
+      "en": "There are no posts yet.",
+      "he": "עדיין אין פרסומים."
+    },
+    "home": { "es": "Volver al inicio", "en": "Back to home", "he": "חזרה לדף הבית" },
+    "notFound": {
+      "es": "Página no encontrada",
+      "en": "Page not found",
+      "he": "הדף לא נמצא"
+    },
+    "notFoundTitle": {
+      "es": "Esta página no existe.",
+      "en": "This page does not exist.",
+      "he": "הדף הזה לא קיים."
+    }
+  },
+  "accessibility": {
+    "skip": { "es": "Saltar al contenido", "en": "Skip to content", "he": "דילוג לתוכן" },
+    "mainNav": { "es": "Principal", "en": "Main", "he": "ראשי" },
+    "footerNav": { "es": "Pie", "en": "Footer", "he": "תחתית הדף" },
+    "language": { "es": "Idioma", "en": "Language", "he": "שפה" }
+  }
+}

@@ -1,19 +1,20 @@
 import { Link } from 'react-router';
 import Arrow from '../components/Arrow';
-import { pages } from '../content';
+import { useContent } from '../content';
+import { useLang } from '../i18n';
 import { useDocumentTitle } from '../useDocumentTitle';
 import styles from './Page.module.css';
 
-const dateFormat = new Intl.DateTimeFormat('es', { day: 'numeric', month: 'long', year: 'numeric' });
-
-export default function Posts({ kind }: { kind: keyof typeof pages }) {
+export default function Posts({ kind }: { kind: 'thoughts' | 'news' }) {
+  const { pages } = useContent();
   const page = pages[kind];
+  const dateFormat = new Intl.DateTimeFormat(useLang(), { day: 'numeric', month: 'long', year: 'numeric' });
   useDocumentTitle(page.title);
 
   return (
     <section className={`container ${styles.page}`} aria-labelledby="pagina-titulo">
       <div className={styles.header}>
-        <p className="mono-label">{page.label}</p>
+        <p className="mono-label">{page.title}</p>
         <h1 id="pagina-titulo" className={styles.title}>
           {page.title}
         </h1>
@@ -22,9 +23,9 @@ export default function Posts({ kind }: { kind: keyof typeof pages }) {
 
       {page.posts.length === 0 ? (
         <div className={styles.empty}>
-          <p>Todavía no hay publicaciones.</p>
+          <p>{pages.empty}</p>
           <Link to="/" className={`text-link ${styles.back}`}>
-            Volver al inicio <Arrow />
+            {pages.home} <Arrow />
           </Link>
         </div>
       ) : (

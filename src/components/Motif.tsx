@@ -1,5 +1,5 @@
 import type { CSSProperties } from 'react';
-import type { Motif as MotifKind } from '../content';
+import { useContent, type Motif as MotifKind } from '../content';
 import Globe, { type Drop } from './Globe';
 import { browsers, docker, git, languages } from './languageLogos';
 import styles from './Motif.module.css';
@@ -383,6 +383,7 @@ function Language({ file, x, y, size }: { file: string; x: number; y: number; si
 }
 
 function Compiler() {
+  const { products } = useContent();
   const files = ['app.ts', 'model.py', 'Api.java', 'server.go', 'core.rs'];
   // Los tres archivos que se abren, y a cuáles usa cada uno.
   const opened = [
@@ -398,7 +399,7 @@ function Compiler() {
       <g className={styles.repo}>
         <path className={styles.gold} transform="translate(152 52) scale(4)" d={git} />
         <text className={`${styles.code} ${styles.centered}`} x="200" y="190">
-          One repository
+          {products.innerith.animation}
         </text>
         {files.map((file, i) => (
           <Language key={file} file={file} x={131 + i * 30} y={212} size={18} />
@@ -563,6 +564,7 @@ const icons = {
 };
 
 function Lesson() {
+  const { smarty } = useContent().products;
   const stops = [
     { x: 200, y: 38, icon: icons.video },
     { x: 246, y: 94, icon: icons.article },
@@ -636,7 +638,7 @@ function Lesson() {
         {/* 2. La carga: el porcentaje es una tira de números que corre detrás de una ventana. */}
         <g className={`${styles.scene} ${styles.generating}`}>
           <text className={styles.loadingText} x="200" y="158">
-            GENERATING
+            {smarty.animation}
           </text>
           <path className={styles.track} d="M130 178H270" />
           <path className={`${styles.fill} ${styles.loading}`} d="M130 178H270" />

@@ -6,6 +6,9 @@
   border-bottom: 1px solid transparent;
   background: var(--paper);
   color: var(--ink);
+  /* Para el desplegable de idiomas. */
+  --menu-fill: var(--paper-raised);
+  --menu-line: var(--line-strong);
   transition:
     background-color 0.35s ease,
     border-color 0.35s ease,
@@ -25,6 +28,8 @@
   border-bottom-color: transparent;
   background: transparent;
   color: var(--on-ink);
+  --menu-fill: var(--ink-raised);
+  --menu-line: var(--ink-line-strong);
   -webkit-backdrop-filter: none;
   backdrop-filter: none;
 }
@@ -64,9 +69,13 @@
   stroke: var(--accent-bright);
 }
 
+.menu,
 .nav {
   display: flex;
   gap: 4px clamp(18px, 3vw, 36px);
+}
+
+.menu {
   font-size: 15px;
 }
 
@@ -79,7 +88,7 @@
   transition: opacity 0.25s ease;
 }
 
-/* Subrayado fino que crece desde la izquierda. */
+/* Subrayado fino que crece desde donde empieza la lectura. */
 .link::after {
   content: '';
   position: absolute;
@@ -91,6 +100,10 @@
   transform: scaleX(0);
   transform-origin: left;
   transition: transform 0.35s var(--ease-out);
+}
+
+:global([dir='rtl']) .link::after {
+  transform-origin: right;
 }
 
 .active,
@@ -112,31 +125,52 @@
   }
 }
 
-@media (max-width: 400px) {
+/* En teléfonos el menú se ajusta por pasos para que entren la marca, los enlaces y el idioma. */
+@media (max-width: 459px) {
+  .inner {
+    gap: 8px 12px;
+  }
+
   .brand {
     gap: 8px;
     font-size: 15px;
   }
 
+  .menu,
   .nav {
-    gap: 4px 16px;
+    gap: 4px 14px;
     font-size: 14px;
   }
 }
 
-@media (max-width: 359px) {
-  .inner {
-    gap: 4px 10px;
+@media (max-width: 409px) {
+  .menu,
+  .nav {
+    gap: 4px 12px;
   }
+}
 
+@media (max-width: 389px) {
   .brand {
     gap: 7px;
     font-size: 14px;
   }
 
+  .menu,
   .nav {
-    gap: 4px 12px;
+    gap: 4px 10px;
     font-size: 13px;
+  }
+}
+
+/* En los más angostos queda el logo solo; el nombre sigue para lectores de pantalla. */
+@media (max-width: 359px) {
+  .brandName {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
   }
 }
 

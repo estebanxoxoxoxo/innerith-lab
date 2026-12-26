@@ -10,8 +10,10 @@
   },
   "dependencies": {
     "@fontsource-variable/geist-mono": "^5.3.1",
+    "@fontsource-variable/heebo": "^6.0.0",
     "@fontsource-variable/plus-jakarta-sans": "^5.3.1",
     "@fontsource/abril-fatface": "^5.3.1",
+    "@fontsource/frank-ruhl-libre": "^6.0.0",
     "@fontsource/inter-tight": "^5.3.1",
     "react": "^19.3.1",
     "react-dom": "^19.3.1",

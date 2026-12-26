@@ -1,85 +1,10 @@
-// Todos los textos del sitio en un solo lugar: editá acá sin tocar los componentes.
+import { languages, localize, useLang, type Lang, type Phrase } from './i18n';
+import texts from './texts.json';
 
-export const site = {
-  name: 'Innerith Lab',
-  tagline: 'Desarrollando tecnología profunda para la era de la singularidad',
-  // TODO: reemplazar por el correo real, p. ej. { label: 'hola@…', href: 'mailto:hola@…' }
-  contact: { label: '[correo de contacto]', href: '#contacto' },
-};
-
-export const nav = [
-  { to: '/pensamientos', label: 'Pensamientos' },
-  { to: '/noticias', label: 'Noticias' },
-];
+// Los textos están todos en texts.json, cada frase en español, inglés y hebreo. Acá solo va lo que
+// no es texto: enlaces, números, orden y variantes.
 
 export type Motif = 'network' | 'compiler' | 'lesson';
-
-export type Product = {
-  id: string;
-  number: string;
-  eyebrow: string;
-  title: string;
-  description: string[];
-  status: string;
-  href: string;
-  motif: Motif;
-};
-
-export const products = {
-  title: 'Productos',
-  items: [
-    {
-      id: 'bonded',
-      number: '01',
-      eyebrow: 'Bonded',
-      title: 'Internet de agentes descentralizada',
-      description: [
-        'Red descentralizada de contratación y asignación para empresas creadas o dirigidas por inteligencia artificial. Agentes que contratan agentes, robots, pero también personas, y pagan con evidencia de todo lo que pasó, sin exponer nada a terceros.',
-        'Con un detalle muy particular: estamos entrando en una fase en la que el humano se vuelve agente de la IA. Humanos habilitando inteligencias artificiales.',
-      ],
-      status: '[ESTADO]',
-      href: '#',
-      motif: 'network',
-    },
-    {
-      id: 'innerith',
-      number: '02',
-      eyebrow: 'Innerith',
-      title: 'Plataforma de desarrollo de software para agentes',
-      description: [
-        'Plataforma de desarrollo multilenguaje, en donde cualquier módulo puede usar todo lo de otro módulo, independientemente del lenguaje de cada uno. El código de cada lenguaje corre en su entorno nativo, con deploy mundial.',
-        'Colapsa la complejidad del desarrollo en más de un 90%: más velocidad, más autonomía y menos consumo de tokens.',
-      ],
-      status: '[ESTADO]',
-      href: '#',
-      motif: 'compiler',
-    },
-    {
-      id: 'plataforma-educativa',
-      number: '03',
-      eyebrow: 'Smarty',
-      title: 'Plataforma educativa',
-      description: [
-        'En una época en la que la utilidad de las personas está siendo desafiada, la educación se vuelve una infraestructura de la humanidad aún más estratégica de lo que ya era.',
-        'Generación de rutas de aprendizaje on demand a partir de un corpus multimedia cuidadosamente validado. Búsqueda de imágenes, videos, artículos y chat 100% moderado. Todo gamificado, con red social y store para canjear lo ganado.',
-      ],
-      status: '[ESTADO]',
-      href: '#',
-      motif: 'lesson',
-    },
-  ] satisfies Product[],
-};
-
-// Nuestra visión: el último párrafo es el cierre y se muestra destacado.
-// Lo que va entre **asteriscos** se muestra en negrita.
-export const vision = {
-  title: 'Una visión sobre el futuro como hilo conductor de todo lo que hacemos',
-  text: [
-    'Durante años esperamos este momento. Veíamos llegar los avances, entendíamos todo lo que habilitaban y sabíamos que un mundo donde fueran realidad era inevitable. La pregunta era siempre la misma: **cuándo**.',
-    'Ese cuándo que nos preguntábamos es esta época. Claramente estamos viviendo la primera parte de la singularidad, pero gran parte de lo que se habilitó en este tiempo no tiene la infraestructura para funcionar en el mundo real.',
-    'Así vemos todo lo que hacemos: el mundo que esperábamos ya está habilitado y requiere una infraestructura que lo sostenga. A eso nos dedicamos.',
-  ],
-};
 
 export type Step = {
   number: string;
@@ -90,88 +15,69 @@ export type Step = {
   gold?: boolean;
 };
 
-export const ourProcess = {
-  title: 'De nuestra visión a construcción 100x',
-  steps: [
-    { number: '01', title: 'Visión', caption: 'Nuestra visión del futuro.' },
-    { number: '02', title: 'Ideas', caption: 'Conceptos claros e intenciones que nacen de esa visión.' },
-    {
-      number: '03',
-      title: 'POCs',
-      caption: 'Pruebas de concepto rápidas que validan el camino antes de construir.',
-    },
-    {
-      number: '04',
-      title: 'Entendimiento interno de que la innovación es posible',
-      caption: 'La evidencia de que la innovación tiene cierta dificultad técnica, pero es posible.',
-    },
-    {
-      number: '05',
-      title: 'Hiperespecificación ontológica:',
-      accent: 'Devtool interna',
-      // El espacio fijo (\u00a0) evita que la «Y» quede sola al final de un renglón.
-      caption:
-        'Definimos con precisión y completitud la ontología del proyecto. Cada concepto, cada parte, toda la verdad, sin silencios. Y\u00a0con igual rigor, todo lo que no es.',
-      highlight: true,
-    },
-    {
-      number: '06',
-      title: 'Construcción',
-      accent: '100x',
-      gold: true,
-      caption:
-        'Con la ontología hiperespecificada, la IA conoce con exactitud la meta: avanza sin transitar caminos incorrectos, verificando con tests precisos en cada iteración hasta alcanzarla. Rápido, con eficacia y con una autonomía muy superior.',
-    },
-  ] satisfies Step[],
-};
-
-export const contact = {
-  // En la home: la pregunta y un botón que lleva a la página de contacto.
-  question: '¿Te interesa lo que hacemos y crees que puede haber una sinergia?',
-  button: 'Contactarse',
-  // Página /contacto
-  page: {
-    title: 'Contacto',
-    back: 'Volver',
-    // El nombre de cada campo se muestra como placeholder dentro del campo.
-    email: 'Correo electrónico',
-    subject: 'Asunto',
-    message: 'Mensaje',
-    submit: 'Enviar',
-  },
-};
-
-export const newsletter = {
-  title: 'Recibe pensamientos y noticias',
-  text: 'Un correo cuando publiquemos algo nuevo del laboratorio.',
-  label: 'Correo electrónico',
-  placeholder: 'tu@correo.com',
-  button: 'Suscribirme',
-};
-
 export type Post = {
   slug: string;
-  title: string;
+  title: Phrase;
   date: string; // AAAA-MM-DD
-  summary: string;
+  summary: Phrase;
 };
 
-export const pages: Record<'pensamientos' | 'noticias', {
-  label: string;
-  title: string;
-  description: string;
-  posts: Post[];
-}> = {
-  pensamientos: {
-    label: 'Pensamientos',
-    title: 'Pensamientos',
-    description: 'Ideas y reflexiones del laboratorio.',
-    posts: [],
-  },
-  noticias: {
-    label: 'Noticias',
-    title: 'Noticias',
-    description: 'Novedades del laboratorio y de nuestros productos.',
-    posts: [],
-  },
+const posts: Record<'thoughts' | 'news', Post[]> = {
+  thoughts: [],
+  news: [],
 };
+
+function build(lang: Lang) {
+  const t = localize(texts, lang);
+
+  return {
+    site: {
+      ...t.site,
+      // TODO: reemplazar por el correo real: el texto en texts.json y acá href: 'mailto:hola@…'
+      contact: { label: t.site.contact, href: '#contacto' },
+    },
+    nav: [
+      { to: '/pensamientos', label: t.nav.thoughts },
+      { to: '/noticias', label: t.nav.news },
+    ],
+    products: {
+      ...t.products,
+      items: [
+        { id: 'bonded', number: '01', href: '#', motif: 'network' as Motif, ...t.products.bonded },
+        { id: 'innerith', number: '02', href: '#', motif: 'compiler' as Motif, ...t.products.innerith },
+        { id: 'plataforma-educativa', number: '03', href: '#', motif: 'lesson' as Motif, ...t.products.smarty },
+      ],
+    },
+    // El último párrafo es el cierre y se muestra destacado. Lo que va entre **asteriscos**, en negrita.
+    vision: t.vision,
+    process: {
+      ...t.process,
+      steps: [
+        { number: '01', ...t.process.vision },
+        { number: '02', ...t.process.ideas },
+        { number: '03', ...t.process.pocs },
+        { number: '04', ...t.process.understanding },
+        { number: '05', highlight: true, ...t.process.specification },
+        { number: '06', gold: true, ...t.process.construction },
+      ] as Step[],
+    },
+    contact: t.contact,
+    newsletter: t.newsletter,
+    pages: {
+      ...t.pages,
+      thoughts: { ...t.pages.thoughts, posts: localize(posts.thoughts, lang) },
+      news: { ...t.pages.news, posts: localize(posts.news, lang) },
+    },
+    accessibility: t.accessibility,
+  };
+}
+
+const content = Object.fromEntries(languages.map(({ code }) => [code, build(code)])) as Record<
+  Lang,
+  ReturnType<typeof build>
+>;
+
+/** Los textos y datos del sitio en el idioma elegido. */
+export function useContent() {
+  return content[useLang()];
+}

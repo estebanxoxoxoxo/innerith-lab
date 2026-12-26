@@ -2,7 +2,7 @@ import { useId } from 'react';
 import { Link } from 'react-router';
 import Arrow from '../components/Arrow';
 import Reveal from '../components/Reveal';
-import { contact } from '../content';
+import { useContent } from '../content';
 import styles from './ContactCta.module.css';
 
 type Props = {
@@ -28,6 +28,7 @@ function Ripples() {
 // Banda de contacto sin número: la pregunta y un botón que lleva a la página /contacto.
 export default function ContactCta({ tone = 'dark' }: Props) {
   const titleId = useId();
+  const { contact } = useContent();
 
   return (
     <section

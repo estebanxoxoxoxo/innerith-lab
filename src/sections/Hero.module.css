@@ -131,7 +131,18 @@
    título (4.5vw) para que el bloque no lo sobrepase; el tope es 18px. */
 .tagline {
   max-width: 18em; /* obliga a los dos renglones */
-  color: var(--accent-bright); /* el dorado del sitio, el mismo del embudo */
+  /* Blanco, y oscuro solo en la franja donde las letras cruzan el rayo, que es casi blanco.
+     --beam-half es la mitad del ancho del rayo: la misma medida que usa Beam. */
+  --beam-half: calc(var(--field-r) * 0.00466 + 0.6px);
+  background: linear-gradient(
+    90deg,
+    var(--on-ink) calc(50% - var(--beam-half)),
+    var(--ink) calc(50% - var(--beam-half)) calc(50% + var(--beam-half)),
+    var(--on-ink) calc(50% + var(--beam-half))
+  );
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
   font-size: var(--tagline-size);
   font-weight: 400;
   line-height: 1.25;
@@ -142,6 +153,11 @@
   animation: rise 1.3s var(--ease-out) 0.18s both;
 }
 
+/* El hebreo es más compacto: sin esto entraría en un renglón más ancho que el título. */
+.tagline:lang(he) {
+  max-width: 14em;
+}
+
 /* Tablet (704–899px): un solo renglón que mide lo mismo que el título y crece con él. */
 @media (min-width: 704px) {
   .hero {
@@ -149,7 +165,8 @@
     --tagline-lines: 1;
   }
 
-  .tagline {
+  .tagline,
+  .tagline:lang(he) {
     max-width: none;
   }
 }

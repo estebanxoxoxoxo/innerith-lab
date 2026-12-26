@@ -124,14 +124,14 @@
   }
 }
 
-/* Hacia la izquierda: en reposo está contra el borde de la tarjeta y no debe salirse. */
+/* Hacia adentro: en reposo está contra el borde de la tarjeta y no debe salirse. */
 @keyframes arrow-sway {
   from {
     transform: translateX(0);
   }
 
   to {
-    transform: translateX(-8px);
+    transform: translateX(calc(-8px * var(--forward)));
   }
 }
 
@@ -199,7 +199,7 @@
     position: absolute;
     top: 0;
     bottom: 0;
-    left: calc(var(--pad) * -1);
+    inset-inline-start: calc(var(--pad) * -1);
     width: 1px;
     background: var(--line);
   }

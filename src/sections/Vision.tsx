@@ -1,9 +1,11 @@
 import Reveal from '../components/Reveal';
 import SectionHeader from '../components/SectionHeader';
-import { vision } from '../content';
+import { useContent } from '../content';
 import styles from './Vision.module.css';
 
 export default function Vision() {
+  const { vision } = useContent();
+
   return (
     <section id="vision" className={styles.section} aria-labelledby="vision-titulo">
       <div className={`container ${styles.inner}`}>

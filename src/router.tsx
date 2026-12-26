@@ -11,8 +11,8 @@ export const router = createBrowserRouter([
     element: <Layout />,
     children: [
       { index: true, element: <Home /> },
-      { path: 'pensamientos', element: <Posts kind="pensamientos" /> },
-      { path: 'noticias', element: <Posts kind="noticias" /> },
+      { path: 'pensamientos', element: <Posts kind="thoughts" /> },
+      { path: 'noticias', element: <Posts kind="news" /> },
       { path: 'contacto', element: <Contact /> },
       { path: '*', element: <NotFound /> },
     ],

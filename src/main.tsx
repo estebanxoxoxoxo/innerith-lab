@@ -8,6 +8,9 @@ import '@fontsource-variable/geist-mono';
 import '@fontsource/inter-tight/700.css';
 // Fuente de los títulos de sección (prueba): serif gruesa del género de Elephant.
 import '@fontsource/abril-fatface/400.css';
+// Las mismas dos familias en hebreo: el navegador solo las baja si hay texto en ese idioma.
+import '@fontsource-variable/heebo';
+import '@fontsource/frank-ruhl-libre/hebrew-900.css';
 // Los estilos base van antes que los componentes: así cada módulo puede ajustarlos.
 import './index.css';
 import { router } from './router';

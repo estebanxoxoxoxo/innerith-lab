@@ -1,12 +1,13 @@
 import { useLocation, useNavigate } from 'react-router';
 import Arrow from '../components/Arrow';
 import ContactForm from '../components/ContactForm';
-import { contact } from '../content';
+import { useContent } from '../content';
 import { useDocumentTitle } from '../useDocumentTitle';
 import styles from './Contact.module.css';
 
 export default function Contact() {
-  useDocumentTitle(contact.page.title);
+  const { contact } = useContent();
+  useDocumentTitle(contact.title);
   const navigate = useNavigate();
   const location = useLocation();
 
@@ -21,13 +22,13 @@ export default function Contact() {
     <section className={`container ${styles.page}`} aria-labelledby="contacto-titulo">
       <button type="button" className={styles.back} onClick={goBack}>
         <Arrow direction="left" />
-        {contact.page.back}
+        {contact.back}
       </button>
 
       <div className={styles.layout}>
         <div className={styles.header}>
           <h1 id="contacto-titulo" className={styles.title}>
-            {contact.page.title}
+            {contact.title}
           </h1>
           <p className={styles.lead}>{contact.question}</p>
         </div>

@@ -6,6 +6,8 @@
      líneas que salen del dibujo siguen hasta el borde de la placa, que es la que recorta. */
   overflow: visible;
   color: var(--on-ink);
+  /* El dibujo no se espeja en hebreo. */
+  direction: ltr;
 }
 
 .line {
