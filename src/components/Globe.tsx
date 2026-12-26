@@ -9,6 +9,8 @@ export type Drop = {
   from: Point;
   /** Ciudad a la que llega. */
   city: LonLat;
+  /** Dónde queda dentro del grupo que comparte esa ciudad, desde su centro. */
+  spot: Point;
   /** En qué segundo toca el mundo. */
   lands: number;
   icon: ReactNode;
@@ -80,31 +82,34 @@ export default function Globe({ center, radius, drops, start, cycle, pace }: Pro
       }
       dots.current?.setAttribute('d', path);
 
-      drops.forEach(({ from, city, lands }, i) => {
-        const { at, facing } = place(city);
+      drops.forEach(({ from, city, spot, lands }, i) => {
+        const { at: hub, facing } = place(city);
         const flight = clamp((time - lands + FLIGHT) / FLIGHT);
         const k = smooth(flight);
         const since = time - lands;
+        const seen = since < 0 ? 1 : clamp((facing - 0.08) / 0.22);
+        const size = 0.72 + 0.28 * seen;
+        const at: Point = [hub[0] + spot[0] * size, hub[1] + spot[1] * size];
         // El vuelo es una curva hacia donde está la ciudad en ese momento, con lo que cae justo.
         const [mx, my] = mix(from, at, 0.5);
         const bend: Point = [mx, my - 26];
         const reached = mix(from, bend, k);
         const position = mix(reached, mix(bend, at, k), k);
-        const seen = since < 0 ? 1 : clamp((facing - 0.08) / 0.22);
 
         const trail = trails.current[i];
         trail?.setAttribute('d', `M${write(from)}Q${write(reached)} ${write(position)}`);
         trail?.setAttribute('opacity', String(flight > 0 ? clamp(1 - since / 0.5) * seen : 0));
 
         const chip = chips.current[i];
-        chip?.setAttribute('transform', `translate(${write(position)}) scale(${(0.72 + 0.28 * seen).toFixed(3)})`);
+        chip?.setAttribute('transform', `translate(${write(position)}) scale(${size.toFixed(3)})`);
         chip?.setAttribute('opacity', String(clamp(flight * 6) * seen));
 
+        // Una sola onda por ciudad: la del primero que la nombra.
         const ring = rings.current[i];
         const wave = clamp(since / 0.8);
-        ring?.setAttribute('cx', at[0].toFixed(2));
-        ring?.setAttribute('cy', at[1].toFixed(2));
-        ring?.setAttribute('r', (11 + 11 * wave).toFixed(2));
+        ring?.setAttribute('cx', hub[0].toFixed(2));
+        ring?.setAttribute('cy', hub[1].toFixed(2));
+        ring?.setAttribute('r', (18 + 12 * wave).toFixed(2));
         ring?.setAttribute('opacity', String(since > 0 ? (1 - wave) * 0.8 * seen : 0));
       });
     };
@@ -130,15 +135,17 @@ export default function Globe({ center, radius, drops, start, cycle, pace }: Pro
       </radialGradient>
       <circle className={styles.base} cx={cx} cy={cy} r={radius} />
       <path ref={dots} className={styles.land} stroke="url(#globe-land)" />
-      {drops.map((_, i) => (
+      {drops.map(({ city }, i) => (
         <g key={i}>
           <path ref={(el) => void (trails.current[i] = el)} className={styles.used} opacity="0" />
-          <circle ref={(el) => void (rings.current[i] = el)} className={styles.used} opacity="0" />
+          {drops.findIndex((drop) => drop.city === city) === i && (
+            <circle ref={(el) => void (rings.current[i] = el)} className={styles.used} opacity="0" />
+          )}
         </g>
       ))}
       {drops.map(({ icon }, i) => (
         <g key={i} ref={(el) => void (chips.current[i] = el)} opacity="0">
-          <circle className={styles.chip} r="11" />
+          <circle className={styles.chip} r="8.5" />
           {icon}
         </g>
       ))}

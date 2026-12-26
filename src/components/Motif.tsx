@@ -13,10 +13,10 @@ const frame = { viewBox: '0 0 400 300', fill: 'none', 'aria-hidden': true } as c
 const at = (seconds: number) => ({ animationDelay: `${seconds}s` });
 
 // Internet de Agentes: un usuario cifra algo (un punto) y lo manda a un nodo, ya convertido en un
-// ítem (#). La red lo propaga, lo firma por quórum y lo manda al sequencer, que arma un bloque con
-// los ítems de varios y lo suma a la cadena de la L2; más tarde la L1 lo deja firme. La contraparte
-// saca su ítem de adentro del bloque y recién cuando lo tiene lo descifra. Después, lo mismo al
-// revés, en el bloque siguiente. El candado es de los usuarios: ni la red ni las capas lo tienen.
+// ítem (#). La red lo propaga y lo firma por quórum. Apenas sale del quórum, el ítem se bifurca: la
+// contraparte se lo lleva y lo descifra y, a la vez, sigue al sequencer, que arma un bloque con los
+// ítems de varios y lo suma a la cadena de la L2; más tarde la L1 lo deja firme. Después, lo mismo
+// al revés, en el bloque siguiente. El candado es de los usuarios: ni la red ni las capas lo tienen.
 // Cada envío dura RELAY_HALF y al final hay una pausa: del último destello al primer punto pasa un
 // segundo. RELAY_PACE estira el ciclo entero.
 const RELAY_PACE = 1.1;
@@ -124,11 +124,13 @@ const relayRoutes = [
   relayRoute(1, [[256, 26], [244, 94], [190, 70], [160, 34], [138, 84]]),
 ];
 
-// Donde quien recibe descifra lo suyo, ya fuera de la L2.
-const relayDesk: Point = [356, 118];
-const SEQUENCER_Y = 142;
-const L2_Y = 201;
-const L1_Y = 260;
+// Entre el quórum y el sequencer: de ahí toma cada parte su ítem.
+const relayFork: Point = [200, 126];
+// Donde quien recibe descifra lo suyo.
+const relayDesk: Point = [356, 112];
+const SEQUENCER_Y = 160;
+const L2_Y = 213;
+const L1_Y = 266;
 // La cadena: los bloques que ya estaban; la ida suma el siguiente y la vuelta, el que le sigue.
 const relayChain = [132, 166];
 const relayNext = [200, 234];
@@ -169,8 +171,7 @@ function Relay({ back = false }: { back?: boolean }) {
   const x = relayNext[back ? 1 : 0];
   const [slotX, slotY] = relaySlots[0];
   const inside: Point = [x + slotX, L2_Y + slotY];
-  const above: Point = [x, 171];
-  const corner = flip([356, 171]);
+  const corner = flip([356, relayFork[1]]);
 
   return (
     <g>
@@ -212,7 +213,7 @@ function Relay({ back = false }: { back?: boolean }) {
           </g>
         </g>
       ))}
-      <g className={styles.mark} style={through([relayQuorum, [200 + slotX, SEQUENCER_Y + slotY], inside])}>
+      <g className={styles.mark} style={through([relayQuorum, relayFork, [200 + slotX, SEQUENCER_Y + slotY], inside])}>
         <rect className={styles.gold} x="-9" y="-9" width="18" height="18" rx="4" />
         <path className={styles.iconDone} d={relayIcons.hash} />
       </g>
@@ -246,11 +247,11 @@ function Relay({ back = false }: { back?: boolean }) {
         <path className={styles.iconDone} d={relayIcons.hash} />
       </g>
 
-      {/* Quien recibe: saca su ítem de adentro del bloque y, cuando ya lo tiene, abre el candado. */}
-      <g className={styles.seek} style={through([flip([356, 90]), corner, above, inside, flip(relayDesk)])}>
+      {/* Quien recibe: toma su ítem a la salida del quórum y, cuando ya lo tiene, abre el candado. */}
+      <g className={styles.seek} style={through([flip([356, 90]), corner, relayFork, flip(relayDesk)])}>
         <circle className={styles.used} r="15" />
       </g>
-      <g className={styles.pick} style={through([inside, above, corner, flip(relayDesk)])}>
+      <g className={styles.pick} style={through([relayFork, corner, flip(relayDesk)])}>
         <rect className={styles.gold} x="-9" y="-9" width="18" height="18" rx="4" />
         <path className={styles.iconDone} d={relayIcons.hash} />
       </g>
@@ -283,8 +284,8 @@ function Network() {
   return (
     <svg {...frame} className={styles.motif} style={{ '--cycle': `${RELAY_CYCLE * RELAY_PACE}s` } as CSSProperties}>
       {/* Lo fijo: los caminos, la red, el sequencer, las dos capas y los dos usuarios. */}
-      <path className={styles.line} d="M44 62H100M356 62H300M44 62V161Q44 171 54 171H92Q102 171 102 178M356 62V161Q356 171 346 171H308Q298 171 298 178" />
-      <path className={styles.line} d="M200 110V122M200 162V178M200 224V244" />
+      <path className={styles.line} d="M44 62H100M356 62H300M44 62V116Q44 126 54 126H346Q356 126 356 116V62" />
+      <path className={styles.line} d={`M200 110V${SEQUENCER_Y - 20}M200 ${SEQUENCER_Y + 20}V${L2_Y - 23}M200 ${L2_Y + 23}V${L1_Y - 16}`} />
       <path
         className={styles.mesh}
         d={relayNeighbors
@@ -323,10 +324,15 @@ function Network() {
 // Innerith: se entra a un único repositorio de git y se abren sus archivos: cada uno usa a los
 // de otros lenguajes; todos se compilan en un paquete, que se despliega en varios entornos
 // nativos. Al final los entornos se corren a la izquierda y cada uno se despliega por el mundo.
-// Los tiempos están pensados para un ciclo de 32 s; PACE lo estira entero (1.4 = 40 % más lento).
+// Los tiempos están pensados para un ciclo de 33 s; PACE lo estira entero (1.4 = 40 % más lento).
 const PACE = 1.4;
 const step = (seconds: number) => at(seconds * PACE);
-const COMPILER_CYCLE = 32;
+// Medio segundo real más por cada archivo abierto. Lo que viene después de los tres (`later`) se
+// corre lo que suman; los porcentajes de Motif.module.css ya lo tienen en cuenta.
+const HOLD = 0.5 / PACE;
+const CODE_HOLD = 3 * HOLD;
+const later = (seconds: number) => step(seconds + CODE_HOLD);
+const COMPILER_CYCLE = 32 + CODE_HOLD;
 const cycle = { '--cycle': `${COMPILER_CYCLE * PACE}s` } as CSSProperties;
 
 const cube = ['M0 -24L21 -12L0 0L-21 -12Z', 'M-21 -12L0 0V24L-21 12Z', 'M21 -12L0 0V24L21 12Z'];
@@ -346,25 +352,37 @@ const DOCK_SCALE = 0.68;
 const docked = [1, 0, 2, 3, 4, 5];
 const dockY = (runtime: number) => 34 + docked.indexOf(runtime) * 46.4;
 
-// A la derecha, el mundo. Las ciudades van de este a oeste, como van apareciendo al girar.
-const WORLD_START = 23.2;
+// A la derecha, el mundo. Los centros de datos van de este a oeste, como van apareciendo al girar, y
+// bien separados, para que cada grupo se lea solo.
+const WORLD_START = 23.2 + CODE_HOLD;
 const cities: [number, number][] = [
-  [104, 1], [77, 13], [55, 25], [37, -1], [40, 56], [20, -31],
-  [4, 47], [-13, 15], [-47, -23], [-74, 41], [-99, 19], [-121, 46],
+  [116, 40], [104, 1], [77, 28], [62, 57], [37, -1], [28, -28],
+  [0, 51], [-17, 14], [-47, -23], [-74, 41], [-99, 19], [-122, 47],
 ];
-const worldDrops: Drop[] = cities.map((city, i) => {
-  const runtime = docked[i % docked.length];
-  const { file } = runtimes[runtime];
-  return {
-    city,
-    from: [DOCK_X + (file ? 28 : 48) * DOCK_SCALE, dockY(runtime)],
-    lands: WORLD_START + 1.6 + i * 0.45,
-    icon: file ? (
-      <Language file={file} x={-6.5} y={-6.5} size={13} />
-    ) : (
-      <path className={styles.language} transform="translate(-6.5 -6.5) scale(0.5417)" d={browsers[i < docked.length ? 0 : 1]} />
-    ),
-  };
+// Los navegadores van a todos los centros de datos. Los lenguajes, en dos grupos que nunca se
+// mezclan: TypeScript con Python en unos, y Java, Go y Rust en los otros. A cada centro llega todo a
+// la vez y queda junto; `spots` es el lugar de cada uno, con los navegadores primero.
+const BROWSERS = 1;
+const dataCenters: { runtimes: number[]; spots: Point[] }[] = [
+  { runtimes: [BROWSERS, 0, 2], spots: [[0, -9.5], [-9, 6], [9, 6]] },
+  { runtimes: [BROWSERS, 3, 4, 5], spots: [[-9, -9], [9, -9], [-9, 9], [9, 9]] },
+];
+const worldDrops: Drop[] = cities.flatMap((city, i) => {
+  const center = dataCenters[i % dataCenters.length];
+  return center.runtimes.map((runtime, r): Drop => {
+    const { file } = runtimes[runtime];
+    return {
+      city,
+      spot: center.spots[r],
+      from: [DOCK_X + (file ? 28 : 48) * DOCK_SCALE, dockY(runtime)],
+      lands: WORLD_START + 1.6 + i * 0.45,
+      icon: file ? (
+        <Language file={file} x={-5.5} y={-5.5} size={11} />
+      ) : (
+        <path className={styles.language} transform="translate(-5.5 -5.5) scale(0.4583)" d={browsers[i % browsers.length]} />
+      ),
+    };
+  });
 });
 
 // El símbolo del lenguaje de un archivo, según su extensión.
@@ -388,8 +406,8 @@ function Compiler() {
   // Los tres archivos que se abren, y a cuáles usa cada uno.
   const opened = [
     { file: 0, start: 3, uses: [{ file: 1, call: 'model.run()' }, { file: 4, call: 'core.hash()' }] },
-    { file: 1, start: 6.6, uses: [{ file: 2, call: 'Api.fetch()' }, { file: 4, call: 'core.sum()' }] },
-    { file: 3, start: 10.2, uses: [{ file: 0, call: 'app.state()' }, { file: 2, call: 'Api.save()' }] },
+    { file: 1, start: 6.6 + HOLD, uses: [{ file: 2, call: 'Api.fetch()' }, { file: 4, call: 'core.sum()' }] },
+    { file: 3, start: 10.2 + 2 * HOLD, uses: [{ file: 0, call: 'app.state()' }, { file: 2, call: 'Api.save()' }] },
   ];
   const row = (file: number) => 88 + file * 36;
 
@@ -454,7 +472,7 @@ function Compiler() {
       <g className={styles.deploy}>
         <g className={styles.links}>
           {runtimes.map(({ x, y }, i) => (
-            <path key={i} className={styles.route} style={step(18.3 + i * 0.12)} pathLength={100} d={`M200 150L${x} ${y}`} />
+            <path key={i} className={styles.route} style={later(18.3 + i * 0.12)} pathLength={100} d={`M200 150L${x} ${y}`} />
           ))}
         </g>
         {runtimes.map(({ x, y, file }, i) => {
@@ -464,7 +482,7 @@ function Compiler() {
               <g transform="translate(200 150)">
                 <g
                   className={styles.ship}
-                  style={{ '--x': `${x - 200}px`, '--y': `${y - 150}px`, ...step(19.3 + i * 0.18) } as CSSProperties}
+                  style={{ '--x': `${x - 200}px`, '--y': `${y - 150}px`, ...later(19.3 + i * 0.18) } as CSSProperties}
                 >
                   <circle className={styles.base} r="17" />
                   <path className={styles.gold} transform="translate(-12 -12.5)" d={docker} />
@@ -482,7 +500,7 @@ function Compiler() {
                   } as CSSProperties
                 }
               >
-                <g className={styles.appear} style={step(18.7 + i * 0.12)}>
+                <g className={styles.appear} style={later(18.7 + i * 0.12)}>
                   <rect className={styles.screen} x={x - half} y={y - 28} width={half * 2} height="56" rx="12" />
                   {file ? (
                     <Language file={file} x={x - 14} y={y - 14} size={28} />
@@ -497,7 +515,7 @@ function Compiler() {
                     ))
                   )}
                 </g>
-                <g className={styles.appear} style={step(20.6 + i * 0.18)}>
+                <g className={styles.appear} style={later(20.6 + i * 0.18)}>
                   <rect className={styles.used} x={x - half} y={y - 28} width={half * 2} height="56" rx="12" />
                   <circle className={styles.gold} cx={x + half - 2} cy={y - 26} r="8" />
                   <path className={styles.iconDone} transform={`translate(${x + half - 2} ${y - 26}) scale(0.5)`} d="M-7 0L-2 5L7 -5" />
@@ -516,10 +534,10 @@ function Compiler() {
           <g className={styles.compiling}>
             <circle className={styles.loader} pathLength={100} r="42" />
           </g>
-          <circle className={`${styles.used} ${styles.compiled} ${styles.appear}`} style={step(17.5)} r="42" />
+          <circle className={`${styles.used} ${styles.compiled} ${styles.appear}`} style={later(17.5)} r="42" />
           <path className={styles.icon} d={cube.join('')} />
           {cube.map((face, i) => (
-            <path key={face} className={`${styles.face} ${styles.appear}`} style={step(16.1 + i * 0.5)} fillOpacity={1 - i * 0.24} d={face} />
+            <path key={face} className={`${styles.face} ${styles.appear}`} style={later(16.1 + i * 0.5)} fillOpacity={1 - i * 0.24} d={face} />
           ))}
         </g>
       </g>
@@ -528,7 +546,7 @@ function Compiler() {
         const from = { '--x': `${Math.cos(angle) * 128}px`, '--y': `${Math.sin(angle) * 108}px` } as CSSProperties;
         return (
           <g key={file} transform="translate(200 150)">
-            <g className={styles.merge} style={{ ...from, ...step(13.9 + i * 0.2) }}>
+            <g className={styles.merge} style={{ ...from, ...later(13.9 + i * 0.2) }}>
               <circle className={styles.chip} r="20" />
               <Language file={file} x={-11} y={-11} size={22} />
             </g>
