@@ -27,13 +27,12 @@ export type Product = {
 
 export const products = {
   title: 'Productos',
-  label: '[01]',
   items: [
     {
       id: 'bonded',
       number: '01',
       eyebrow: 'Bonded',
-      title: 'Internet de Agentes descentralizada',
+      title: 'Internet de agentes descentralizada',
       description: [
         'Red descentralizada de contratación y asignación para empresas creadas o dirigidas por inteligencia artificial. Agentes que contratan agentes, robots, pero también personas, y pagan con evidencia de todo lo que pasó, sin exponer nada a terceros.',
         'Con un detalle muy particular: estamos entrando en una fase en la que el humano se vuelve agente de la IA. Humanos habilitando inteligencias artificiales.',
@@ -59,7 +58,7 @@ export const products = {
       id: 'plataforma-educativa',
       number: '03',
       eyebrow: 'Smarty',
-      title: 'Plataforma Educativa',
+      title: 'Plataforma educativa',
       description: [
         'En una época en la que la utilidad de las personas está siendo desafiada, la educación se vuelve una infraestructura de la humanidad aún más estratégica de lo que ya era.',
         'Generación de rutas de aprendizaje on demand a partir de un corpus multimedia cuidadosamente validado. Búsqueda de imágenes, videos, artículos y chat 100% moderado. Todo gamificado, con red social y store para canjear lo ganado.',
@@ -74,10 +73,9 @@ export const products = {
 // Nuestra visión: el último párrafo es el cierre y se muestra destacado.
 // Lo que va entre **asteriscos** se muestra en negrita.
 export const vision = {
-  label: '[02] Nuestra visión',
   title: 'Una visión sobre el futuro como hilo conductor de todo lo que hacemos',
   text: [
-    'Esperamos este momento durante años. Veíamos llegar los avances, veíamos todo lo que habilitaban y veíamos inevitable un mundo donde fueran realidad, pero la pregunta era siempre la misma: **cuándo**.',
+    'Durante años esperamos este momento. Veíamos llegar los avances, entendíamos todo lo que habilitaban y sabíamos que un mundo donde fueran realidad era inevitable. La pregunta era siempre la misma: **cuándo**.',
     'Ese cuándo que nos preguntábamos es esta época. Claramente estamos viviendo la primera parte de la singularidad, pero gran parte de lo que se habilitó en este tiempo no tiene la infraestructura para funcionar en el mundo real.',
     'Así vemos todo lo que hacemos: el mundo que esperábamos ya está habilitado y requiere una infraestructura que lo sostenga. A eso nos dedicamos.',
   ],
@@ -94,7 +92,6 @@ export type Step = {
 
 export const ourProcess = {
   title: 'De nuestra visión a construcción 100x',
-  label: '[03] Nuestro proceso',
   steps: [
     { number: '01', title: 'Visión', caption: 'Nuestra visión del futuro.' },
     { number: '02', title: 'Ideas', caption: 'Conceptos claros e intenciones que nacen de esa visión.' },

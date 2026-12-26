@@ -9,7 +9,7 @@ export default function Process() {
   return (
     <section id="proceso" className={styles.section} aria-labelledby="proceso-titulo">
       <div className={`container ${styles.inner}`}>
-        <SectionHeader id="proceso-titulo" title={ourProcess.title} label={ourProcess.label} />
+        <SectionHeader id="proceso-titulo" title={ourProcess.title} />
 
         <ol className={styles.index} aria-label="Nuestro proceso">
           {ourProcess.steps.map((step) => (

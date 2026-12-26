@@ -15,9 +15,10 @@
   display: flex;
   flex-direction: column;
   gap: 0.9em;
-  max-width: 41em;
+  max-width: 50em; /* el mismo ancho que el título */
   color: var(--muted);
-  font-size: clamp(20px, calc(1rem + 1vw), 30px);
+  /* 25px desde tablet. En celular baja a 20px: con 25 quedaría casi del tamaño del título (28px). */
+  font-size: clamp(20px, 3.3vw, 25px);
   line-height: 1.38;
   letter-spacing: -0.012em;
 }

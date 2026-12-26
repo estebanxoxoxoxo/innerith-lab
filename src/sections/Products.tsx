@@ -9,7 +9,7 @@ export default function Products() {
   return (
     <section id="productos" className={styles.section} aria-labelledby="productos-titulo">
       <div className={`container ${styles.inner}`}>
-        <SectionHeader id="productos-titulo" title={products.title} label={products.label} />
+        <SectionHeader id="productos-titulo" title={products.title} />
 
         <div className={styles.grid}>
           {products.items.map((product, i) => (

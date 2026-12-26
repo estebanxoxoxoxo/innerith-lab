@@ -72,7 +72,7 @@
   --font-title: 'Abril Fatface', Georgia, 'Times New Roman', serif;
 
   /* Escala tipográfica */
-  --fs-title: clamp(28px, calc(1rem + 2.5vw), 52px); /* títulos de sección */
+  --fs-title: clamp(28px, calc(20px + 1.6vw), 36px); /* títulos de sección */
   --fs-card: clamp(23px, calc(1rem + 1vw), 30px); /* nombres de producto y pasos */
   --fs-lead: clamp(18px, calc(1rem + 0.45vw), 21px);
   --fs-label: 12px;

@@ -47,7 +47,6 @@ const gold = (alpha: number) => `rgba(${GOLD},${alpha.toFixed(3)})`;
 const hot = (alpha: number) => `rgba(${HOT},${alpha.toFixed(3)})`;
 const warm = (alpha: number) => `rgba(${WARM},${alpha.toFixed(3)})`;
 const halo = (alpha: number) => `rgba(${HALO},${alpha.toFixed(3)})`;
-const black = (alpha: number) => `rgba(0,0,0,${alpha.toFixed(3)})`;
 
 type Props = {
   className?: string;
@@ -69,7 +68,6 @@ export default function Beam({ className, clearRef }: Props) {
     let center = 0;
     let tip = 0;
     let rise = 0;
-    let quiet: [top: number, height: number] = [0, 0]; // la franja del subtítulo
     let frame = 0;
     let onScreen = true;
 
@@ -223,19 +221,6 @@ export default function Beam({ className, clearRef }: Props) {
       ctx.fillStyle = bloom;
       ctx.fillRect(-flare, -flare, flare * 2, flare * 2);
       ctx.restore();
-
-      // Detrás del subtítulo baja la intensidad, para que se lea bien.
-      const [top, height] = quiet;
-      if (!height) return;
-      const veil = ctx.createLinearGradient(0, top, 0, top + height);
-      veil.addColorStop(0, black(0));
-      veil.addColorStop(16 / height, black(0.88));
-      veil.addColorStop(1 - 16 / height, black(0.88));
-      veil.addColorStop(1, black(0));
-      ctx.globalCompositeOperation = 'destination-out';
-      ctx.fillStyle = veil;
-      ctx.fillRect(center - glow, top, glow * 2, height);
-      ctx.globalCompositeOperation = 'source-over';
     }
 
     // La hora es la misma que usa el embudo, así los anillos de los dos lienzos suben juntos.
@@ -265,11 +250,6 @@ export default function Beam({ className, clearRef }: Props) {
       center = rect.width / 2;
       tip = text.getBoundingClientRect().bottom - rect.top + Math.max(26, reserve - radius * (CONE + FRONT));
       rise = Math.max(Math.min(radius * CONE, rect.height - radius * 0.06 - tip), radius * 0.08);
-      // Con offset*: la animación de entrada mueve el subtítulo, y eso no debe contar.
-      const tagline = text.lastElementChild;
-      if (tagline instanceof HTMLElement) {
-        quiet = [tagline.offsetTop - canvas.offsetTop - 12, tagline.offsetHeight + 24];
-      }
       if (reduceMotion.matches || !onScreen) draw(STILL);
     }
 

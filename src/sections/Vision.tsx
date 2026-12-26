@@ -7,7 +7,7 @@ export default function Vision() {
   return (
     <section id="vision" className={styles.section} aria-labelledby="vision-titulo">
       <div className={`container ${styles.inner}`}>
-        <SectionHeader id="vision-titulo" title={vision.title} label={vision.label} />
+        <SectionHeader id="vision-titulo" title={vision.title} />
         <Reveal className={styles.text}>
           {vision.text.map((paragraph) => (
             <p key={paragraph}>

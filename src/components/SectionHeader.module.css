@@ -1,9 +1,3 @@
-.header {
-  display: flex;
-  flex-direction: column;
-  gap: clamp(22px, 3vw, 40px);
-}
-
 .title {
   /* Ocupa todo el ancho de la sección y el texto llena cada renglón hasta el borde
      (sin repartirse en renglones parejos); «pretty» solo evita una palabra suelta al final. */
@@ -17,25 +11,4 @@
   line-height: 1.08;
   letter-spacing: 0;
   word-spacing: normal;
-}
-
-.meta {
-  display: flex;
-  align-items: center;
-  gap: 16px;
-}
-
-.label {
-  flex: none;
-  color: var(--muted);
-}
-
-.number {
-  color: var(--accent-deep);
-}
-
-.rule {
-  flex: 1 1 auto;
-  height: 1px;
-  background: var(--line-strong);
 }

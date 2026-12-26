@@ -34,6 +34,7 @@
 }
 
 .eyebrow {
+  font-size: 16px;
   color: var(--muted);
 }
 
@@ -42,11 +43,11 @@
 }
 
 .status {
-  padding: 3px 7px;
+  padding: 4px 9px;
   border: 1px solid var(--line-strong);
   border-radius: 3px;
   font-family: var(--font-mono);
-  font-size: 11px;
+  font-size: 14px;
   line-height: 1.4;
   letter-spacing: 0.08em;
   color: var(--muted);
@@ -93,11 +94,16 @@
   margin-top: clamp(22px, 2.4vw, 30px);
   border-top: 1px solid var(--line);
   font-weight: 500;
-  transition: border-color 0.3s ease;
+  transition:
+    border-color 0.3s ease,
+    font-weight 0.3s ease;
 }
 
 .more :global(.arrow-icon) {
   color: var(--accent-deep);
+  transition:
+    color 0.3s ease,
+    stroke-width 0.3s ease;
 }
 
 @media (hover: hover) {
@@ -107,10 +113,25 @@
 
   .more:hover {
     border-top-color: var(--ink);
+    font-weight: 700;
   }
 
+  /* La flecha va y viene mientras el cursor está encima. */
   .more:hover :global(.arrow-icon) {
-    transform: translateX(4px);
+    color: var(--ink);
+    stroke-width: 2.4; /* acompaña al bold de la palabra */
+    animation: arrow-sway 0.6s ease-in-out infinite alternate;
+  }
+}
+
+/* Hacia la izquierda: en reposo está contra el borde de la tarjeta y no debe salirse. */
+@keyframes arrow-sway {
+  from {
+    transform: translateX(0);
+  }
+
+  to {
+    transform: translateX(-8px);
   }
 }
 
@@ -187,5 +208,9 @@
 @media (prefers-reduced-motion: reduce) {
   .plate > svg {
     transition: none;
+  }
+
+  .more:hover :global(.arrow-icon) {
+    animation: none;
   }
 }
