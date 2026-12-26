@@ -1,6 +1,6 @@
 import type { CSSProperties } from 'react';
 import { useContent, type Motif as MotifKind } from '../content';
-import Globe, { type Drop } from './Globe';
+import Globe, { type DataCenter } from './Globe';
 import { browsers, docker, git, languages } from './languageLogos';
 import styles from './Motif.module.css';
 
@@ -353,7 +353,7 @@ const docked = [1, 0, 2, 3, 4, 5];
 const dockY = (runtime: number) => 34 + docked.indexOf(runtime) * 46.4;
 
 // A la derecha, el mundo. Los centros de datos van de este a oeste, como van apareciendo al girar, y
-// bien separados, para que cada grupo se lea solo.
+// bien separados, para que no se pisen.
 const WORLD_START = 23.2 + CODE_HOLD;
 const cities: [number, number][] = [
   [116, 40], [104, 1], [77, 28], [62, 57], [37, -1], [28, -28],
@@ -361,29 +361,27 @@ const cities: [number, number][] = [
 ];
 // Los navegadores van a todos los centros de datos. Los lenguajes, en dos grupos que nunca se
 // mezclan: TypeScript con Python en unos, y Java, Go y Rust en los otros. A cada centro llega todo a
-// la vez y queda junto; `spots` es el lugar de cada uno, con los navegadores primero.
+// la vez y entra en él: lo que queda en el mundo es el centro encendido, no los lenguajes.
 const BROWSERS = 1;
-const dataCenters: { runtimes: number[]; spots: Point[] }[] = [
-  { runtimes: [BROWSERS, 0, 2], spots: [[0, -9.5], [-9, 6], [9, 6]] },
-  { runtimes: [BROWSERS, 3, 4, 5], spots: [[-9, -9], [9, -9], [-9, 9], [9, 9]] },
+const deployGroups = [
+  [BROWSERS, 0, 2],
+  [BROWSERS, 3, 4, 5],
 ];
-const worldDrops: Drop[] = cities.flatMap((city, i) => {
-  const center = dataCenters[i % dataCenters.length];
-  return center.runtimes.map((runtime, r): Drop => {
+const dataCenters: DataCenter[] = cities.map((city, i) => ({
+  city,
+  lands: WORLD_START + 1.6 + i * 0.45,
+  drops: deployGroups[i % deployGroups.length].map((runtime) => {
     const { file } = runtimes[runtime];
     return {
-      city,
-      spot: center.spots[r],
       from: [DOCK_X + (file ? 28 : 48) * DOCK_SCALE, dockY(runtime)],
-      lands: WORLD_START + 1.6 + i * 0.45,
       icon: file ? (
-        <Language file={file} x={-5.5} y={-5.5} size={11} />
+        <Language file={file} x={-6.5} y={-6.5} size={13} />
       ) : (
-        <path className={styles.language} transform="translate(-5.5 -5.5) scale(0.4583)" d={browsers[i % browsers.length]} />
+        <path className={styles.language} transform="translate(-6.5 -6.5) scale(0.5417)" d={browsers[i % browsers.length]} />
       ),
     };
-  });
-});
+  }),
+}));
 
 // El símbolo del lenguaje de un archivo, según su extensión.
 function Language({ file, x, y, size }: { file: string; x: number; y: number; size: number }) {
@@ -555,7 +553,7 @@ function Compiler() {
       })}
 
       {/* 5. El mundo: cada entorno se despliega en varios lugares y sigue girando con ellos. */}
-      <Globe center={[262, 150]} radius={104} drops={worldDrops} start={WORLD_START} cycle={COMPILER_CYCLE} pace={PACE} />
+      <Globe center={[262, 150]} radius={104} dataCenters={dataCenters} start={WORLD_START} cycle={COMPILER_CYCLE} pace={PACE} />
     </svg>
   );
 }

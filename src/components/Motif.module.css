@@ -371,6 +371,23 @@
   opacity: 0;
 }
 
+/* Los centros de datos: apagados, en gris; cuando reciben algo se llenan de dorado. */
+.rack,
+.rackDetail {
+  fill: var(--ink);
+  stroke: #8f8d87;
+  stroke-width: 1.2;
+  stroke-linecap: round;
+}
+
+.rackLit,
+.rackDetailLit {
+  fill: var(--accent-bright);
+  stroke: var(--ink);
+  stroke-width: 1.4;
+  stroke-linecap: round;
+}
+
 .code {
   fill: currentColor;
   font-family: var(--font-mono);
