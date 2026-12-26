@@ -1,4 +1,5 @@
 import Reveal from '../components/Reveal';
+import RichText from '../components/RichText';
 import SectionHeader from '../components/SectionHeader';
 import { useContent } from '../content';
 import styles from './Vision.module.css';
@@ -13,7 +14,7 @@ export default function Vision() {
         <Reveal className={styles.text}>
           {vision.text.map((paragraph) => (
             <p key={paragraph}>
-              {paragraph.split('**').map((part, i) => (i % 2 ? <strong key={i}>{part}</strong> : part))}
+              <RichText text={paragraph} />
             </p>
           ))}
         </Reveal>

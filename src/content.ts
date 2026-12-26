@@ -1,8 +1,8 @@
-import { languages, localize, useLang, type Lang, type Phrase } from './i18n';
+import { languages, localize, useLang, type Lang } from './i18n';
 import texts from './texts.json';
 
 // Los textos están todos en texts.json, cada frase en español, inglés y hebreo. Acá solo va lo que
-// no es texto: enlaces, números, orden y variantes.
+// no es texto: enlaces, números, orden y variantes. Las publicaciones están aparte, en posts.json.
 
 export type Motif = 'network' | 'compiler' | 'lesson';
 
@@ -15,29 +15,16 @@ export type Step = {
   gold?: boolean;
 };
 
-export type Post = {
-  slug: string;
-  title: Phrase;
-  date: string; // AAAA-MM-DD
-  summary: Phrase;
-};
-
-const posts: Record<'thoughts' | 'news', Post[]> = {
-  thoughts: [],
-  news: [],
-};
-
 function build(lang: Lang) {
   const t = localize(texts, lang);
 
   return {
     site: {
       ...t.site,
-      // TODO: reemplazar por el correo real: el texto en texts.json y acá href: 'mailto:hola@…'
-      contact: { label: t.site.contact, href: '#contacto' },
+      contact: { label: t.site.contact, href: `mailto:${t.site.contact}` },
     },
     nav: [
-      { to: '/pensamientos', label: t.nav.thoughts },
+      { to: '/articulos', label: t.nav.articles },
       { to: '/noticias', label: t.nav.news },
     ],
     products: {
@@ -63,11 +50,7 @@ function build(lang: Lang) {
     },
     contact: t.contact,
     newsletter: t.newsletter,
-    pages: {
-      ...t.pages,
-      thoughts: { ...t.pages.thoughts, posts: localize(posts.thoughts, lang) },
-      news: { ...t.pages.news, posts: localize(posts.news, lang) },
-    },
+    pages: t.pages,
     accessibility: t.accessibility,
   };
 }

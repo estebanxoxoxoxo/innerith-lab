@@ -6,21 +6,21 @@
 .inner {
   display: flex;
   flex-direction: column;
-  gap: clamp(56px, 8vw, 104px);
-  padding-block: clamp(72px, 9vw, 120px) 28px;
+  gap: clamp(24px, 3vw, 36px);
+  padding-block: clamp(36px, 3.6vw, 48px) 10px;
 }
 
 .top {
   display: grid;
   grid-template-columns: minmax(0, 1fr);
   align-items: end;
-  gap: 36px 64px;
+  gap: 22px 64px;
 }
 
 .intro {
   display: flex;
   flex-direction: column;
-  gap: 14px;
+  gap: 8px;
 }
 
 .title {
@@ -39,7 +39,7 @@
 .form {
   display: flex;
   flex-direction: column;
-  gap: 12px;
+  gap: 8px;
   min-width: 0;
 }
 
@@ -119,7 +119,7 @@
   align-items: center;
   justify-content: space-between;
   gap: 8px 32px;
-  padding-top: 20px;
+  padding-top: 10px;
   border-top: 1px solid var(--ink-line);
   color: var(--on-ink-muted);
   font-size: 14px;
@@ -157,6 +157,12 @@
   }
 }
 
+.email {
+  display: inline-flex;
+  /* El ícono tiene aire alrededor para tocarlo cómodo: se descuenta para que quede alineado. */
+  margin-inline-end: -7px;
+}
+
 .copy {
   font-family: var(--font-mono);
   font-size: var(--fs-label);
@@ -170,14 +176,32 @@
   }
 }
 
-@media (max-width: 479px) {
-  .field {
-    flex-direction: column;
+@media (max-width: 899px) {
+  .bottom {
+    column-gap: 20px;
   }
 
+  .nav {
+    column-gap: 18px;
+  }
+}
+
+@media (max-width: 479px) {
+  .button {
+    padding: 0 16px;
+  }
+
+  /* La marca y el año comparten renglón; los enlaces van debajo. */
   .bottom {
-    flex-direction: column;
-    align-items: flex-start;
+    gap: 0 16px;
+  }
+
+  .nav {
+    order: 1;
+    width: 100%;
+    justify-content: space-between;
+    gap: 0 8px;
+    font-size: 13px;
   }
 }
 

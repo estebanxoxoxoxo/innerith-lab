@@ -1,0 +1,71 @@
+[
+  {
+    "kind": "news",
+    "slug": "sitio-en-tres-idiomas",
+    "date": "2026-12-26",
+    "title": {
+      "es": "Nuestro sitio ya se puede leer en tres idiomas",
+      "en": "Our site can now be read in three languages",
+      "he": "האתר שלנו זמין עכשיו בשלוש שפות"
+    },
+    "summary": {
+      "es": "Desde hoy, todo lo que contamos sobre el laboratorio está disponible en español, inglés y hebreo.",
+      "en": "From today, everything we share about the lab is available in Spanish, English and Hebrew.",
+      "he": "מהיום, כל מה שאנחנו מספרים על המעבדה זמין בספרדית, באנגלית ובעברית."
+    },
+    "body": [
+      {
+        "es": "Estrenamos el nuevo sitio de Innerith Lab. Reúne nuestra visión, los tres productos en los que trabajamos y el proceso que seguimos para llevar una idea hasta su construcción.",
+        "en": "We are launching the new Innerith Lab site. It brings together our vision, the three products we are working on and the process we follow to take an idea all the way to construction.",
+        "he": "אנחנו משיקים את האתר החדש של Innerith Lab. הוא מרכז את החזון שלנו, את שלושת המוצרים שאנחנו עובדים עליהם ואת התהליך שמוביל רעיון עד לבנייה."
+      },
+      {
+        "es": "Cada texto se puede leer en español, inglés y hebreo. El idioma se elige en el menú y el sitio lo recuerda en la próxima visita.",
+        "en": "Every text can be read in Spanish, English and Hebrew. You choose the language in the menu and the site remembers it on your next visit.",
+        "he": "אפשר לקרוא כל טקסט בספרדית, באנגלית ובעברית. את השפה בוחרים בתפריט, והאתר זוכר אותה לביקור הבא."
+      },
+      {
+        "es": "También abrimos dos espacios que vamos a ir completando: Artículos, para las ideas que nos ocupan, y Noticias, para lo que va pasando en el laboratorio.",
+        "en": "We have also opened two spaces that we will keep filling in: Articles, for the ideas on our minds, and News, for what is happening in the lab.",
+        "he": "פתחנו גם שני מדורים שנמשיך להוסיף להם תוכן: מאמרים, לרעיונות שמעסיקים אותנו, וחדשות, למה שקורה במעבדה."
+      }
+    ]
+  },
+  {
+    "kind": "articles",
+    "slug": "la-capacidad-llego-antes-que-la-infraestructura",
+    "date": "2026-12-22",
+    "title": {
+      "es": "La capacidad llegó antes que la infraestructura",
+      "en": "Capability arrived before infrastructure",
+      "he": "היכולת הגיעה לפני התשתית"
+    },
+    "summary": {
+      "es": "Un agente ya puede hacer un trabajo. Lo que todavía no existe es el mundo alrededor de ese trabajo.",
+      "en": "An agent can already do a job. What does not exist yet is the world around that job.",
+      "he": "סוכן כבר יכול לבצע עבודה. מה שעדיין לא קיים הוא העולם שסביב העבודה הזו."
+    },
+    "body": [
+      {
+        "es": "Solemos medir el avance de la inteligencia artificial por lo que un modelo es capaz de hacer. Es una medida útil, pero incompleta: entre poder hacer algo y que ese algo funcione en el mundo hay una distancia enorme.",
+        "en": "We tend to measure the progress of artificial intelligence by what a model is able to do. It is a useful measure, but an incomplete one: between being able to do something and that something working in the world there is an enormous distance.",
+        "he": "אנחנו נוטים למדוד את ההתקדמות של הבינה המלאכותית לפי מה שמודל מסוגל לעשות. זה מדד שימושי, אבל חלקי: בין היכולת לעשות משהו לבין זה שהוא יעבוד בעולם יש מרחק עצום."
+      },
+      {
+        "es": "Cuando una persona trabaja para otra, hay mucho que damos por hecho: cómo se encuentran, qué acuerdan, cómo se comprueba lo que se hizo, cómo se paga. Nada de eso es parte del trabajo, y sin eso el trabajo no ocurre.",
+        "en": "When one person works for another, we take a lot for granted: how they find each other, what they agree on, how the work is verified, how it is paid. None of that is part of the job, and without it the job does not happen.",
+        "he": "כשאדם אחד עובד עבור אחר, יש הרבה דברים שאנחנו לוקחים כמובנים מאליהם: איך הם מוצאים זה את זה, על מה הם מסכימים, איך בודקים מה נעשה, איך משלמים. שום דבר מזה אינו חלק מהעבודה, ובלעדיו העבודה לא מתרחשת."
+      },
+      {
+        "es": "Los agentes heredaron la capacidad, pero no ese entorno. Les pedimos que actúen en sistemas pensados para personas y después nos sorprende que se detengan en lo más simple.",
+        "en": "Agents inherited the capability, but not that environment. We ask them to act within systems designed for people, and then we are surprised when they stop at the simplest things.",
+        "he": "הסוכנים ירשו את היכולת, אבל לא את הסביבה הזו. אנחנו מבקשים מהם לפעול במערכות שתוכננו לבני אדם, ואז מופתעים כשהם נעצרים בדברים הפשוטים ביותר."
+      },
+      {
+        "es": "Por eso creemos que la pregunta de esta época no es cuánto más inteligentes serán, sino **sobre qué van a apoyarse**.",
+        "en": "That is why we believe the question of this era is not how much more intelligent they will become, but **what they will stand on**.",
+        "he": "לכן אנחנו מאמינים שהשאלה של התקופה הזו אינה עד כמה הם יהיו חכמים יותר, אלא **על מה הם יישענו**."
+      }
+    ]
+  }
+]

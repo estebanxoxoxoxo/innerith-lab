@@ -1,5 +1,6 @@
 import { useId, type FormEvent } from 'react';
 import { Link } from 'react-router';
+import CopyButton from './CopyButton';
 import Logo from './Logo';
 import { useContent } from '../content';
 import styles from './Footer.module.css';
@@ -62,9 +63,12 @@ export default function Footer() {
                 {item.label}
               </Link>
             ))}
-            <a href={site.contact.href} className={styles.navLink}>
-              {site.contact.label}
-            </a>
+            <span className={styles.email}>
+              <a href={site.contact.href} className={styles.navLink}>
+                {site.contact.label}
+              </a>
+              <CopyButton text={site.contact.label} label={accessibility.copyEmail} />
+            </span>
           </nav>
           <span dir="ltr" className={styles.copy}>© {year} {site.name}</span>
         </div>

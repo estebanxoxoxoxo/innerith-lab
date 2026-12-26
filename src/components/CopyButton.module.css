@@ -1,0 +1,100 @@
+.button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 30px;
+  min-height: 44px;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: inherit;
+  cursor: pointer;
+  transition: color 0.25s ease;
+}
+
+.icon,
+.check {
+  flex: none;
+  width: 16px;
+  height: 16px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.3;
+}
+
+@media (hover: hover) {
+  .button:hover {
+    color: var(--on-ink);
+  }
+}
+
+/* El aviso: papel, para que se lea sobre el footer negro. No tapa los clics de lo que queda debajo. */
+.corner {
+  position: fixed;
+  right: var(--gutter);
+  bottom: 24px;
+  z-index: 40;
+  pointer-events: none;
+}
+
+.toast {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 13px 18px 13px 15px;
+  border: 1px solid var(--line-strong);
+  border-radius: var(--radius);
+  background: var(--paper-raised);
+  box-shadow: 0 12px 32px -12px rgba(12, 12, 13, 0.45);
+  color: var(--ink);
+  font-weight: 500;
+  line-height: 1.2;
+  animation: toast 2.4s both;
+}
+
+.check {
+  stroke: var(--accent-deep);
+  stroke-width: 1.8;
+}
+
+@keyframes toast {
+  0% {
+    opacity: 0;
+    transform: translateY(calc(100% + 24px));
+    animation-timing-function: var(--ease-out);
+  }
+
+  16%,
+  82% {
+    opacity: 1;
+    transform: none;
+    animation-timing-function: ease-in;
+  }
+
+  100% {
+    opacity: 0;
+    transform: translateY(calc(100% + 24px));
+  }
+}
+
+@keyframes toast-fade {
+  0%,
+  100% {
+    opacity: 0;
+  }
+
+  10%,
+  90% {
+    opacity: 1;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .button {
+    transition: none;
+  }
+
+  .toast {
+    animation-name: toast-fade;
+  }
+}

@@ -6,14 +6,11 @@
       "en": "Developing deep technology for the era of the singularity",
       "he": "מפתחים טכנולוגיה עמוקה לעידן הסינגולריות"
     },
-    "contact": {
-      "es": "[correo de contacto]",
-      "en": "[contact email]",
-      "he": "[אימייל ליצירת קשר]"
-    }
+    "contact": "andres@innerith.com",
+    "copied": { "es": "Copied!", "en": "Copied!", "he": "הועתק!" }
   },
   "nav": {
-    "thoughts": { "es": "Pensamientos", "en": "Thoughts", "he": "מחשבות" },
+    "articles": { "es": "Artículos", "en": "Articles", "he": "מאמרים" },
     "news": { "es": "Noticias", "en": "News", "he": "חדשות" }
   },
   "products": {
@@ -192,9 +189,9 @@
   },
   "newsletter": {
     "title": {
-      "es": "Recibe pensamientos y noticias",
-      "en": "Receive thoughts and news",
-      "he": "קבלו מחשבות וחדשות"
+      "es": "Recibe artículos y noticias",
+      "en": "Receive articles and news",
+      "he": "קבלו מאמרים וחדשות"
     },
     "text": {
       "es": "Un correo cuando publiquemos algo nuevo del laboratorio.",
@@ -206,8 +203,8 @@
     "button": { "es": "Suscribirme", "en": "Subscribe", "he": "הרשמה" }
   },
   "pages": {
-    "thoughts": {
-      "title": { "es": "Pensamientos", "en": "Thoughts", "he": "מחשבות" },
+    "articles": {
+      "title": { "es": "Artículos", "en": "Articles", "he": "מאמרים" },
       "description": {
         "es": "Ideas y reflexiones del laboratorio.",
         "en": "Ideas and reflections from the lab.",
@@ -240,6 +237,7 @@
     }
   },
   "accessibility": {
+    "copyEmail": { "es": "Copiar correo", "en": "Copy email", "he": "העתקת כתובת המייל" },
     "skip": { "es": "Saltar al contenido", "en": "Skip to content", "he": "דילוג לתוכן" },
     "mainNav": { "es": "Principal", "en": "Main", "he": "ראשי" },
     "footerNav": { "es": "Pie", "en": "Footer", "he": "תחתית הדף" },
