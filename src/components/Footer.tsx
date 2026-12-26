@@ -51,7 +51,7 @@ export default function Footer() {
 
         <div className={styles.bottom}>
           <span className={styles.brand}>
-            <Logo size={22} />
+            <Logo size={28} />
             {site.name}
           </span>
           <nav aria-label="Pie" className={styles.nav}>

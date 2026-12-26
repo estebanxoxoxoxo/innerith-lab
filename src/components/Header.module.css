@@ -55,13 +55,13 @@
   white-space: nowrap;
 }
 
-.brand :global(.logo-dot) {
-  fill: var(--accent);
-  transition: fill 0.35s ease;
+.brand :global(.logo-gold) {
+  stroke: var(--accent);
+  transition: stroke 0.35s ease;
 }
 
-.overHero .brand :global(.logo-dot) {
-  fill: var(--accent-bright);
+.overHero .brand :global(.logo-gold) {
+  stroke: var(--accent-bright);
 }
 
 .nav {

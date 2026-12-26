@@ -134,8 +134,8 @@
   letter-spacing: -0.005em;
 }
 
-.brand :global(.logo-dot) {
-  fill: var(--accent-bright);
+.brand :global(.logo-gold) {
+  stroke: var(--accent-bright);
 }
 
 .nav {
