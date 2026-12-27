@@ -786,7 +786,12 @@
   .spent,
   .feed,
   .swipe {
-    animation: 29.8s ease-in-out infinite backwards;
+    /* Por separado y no con `animation: 29.8s …`: sin un nombre adentro, el build la comprime a
+       `animation: none` y en producción queda quieta (en desarrollo no se nota). */
+    animation-duration: 29.8s;
+    animation-timing-function: ease-in-out;
+    animation-iteration-count: infinite;
+    animation-fill-mode: backwards;
   }
 
   .video {
