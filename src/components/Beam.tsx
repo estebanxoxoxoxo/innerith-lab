@@ -1,7 +1,7 @@
 import { useEffect, useRef, type RefObject } from 'react';
 
 // El rayo que sale de la punta del embudo y llega hasta arriba de todo de la página: un tubo de
-// neón. Es casi blanco, con una raya de un píxel del dorado del embudo a cada lado, y afuera
+// neón. El centro es casi blanco, los costados del dorado del embudo (sin líneas de borde) y afuera
 // tiene dos halos: uno intenso, pegado al tubo, y otro ancho y tenue. El brillo es firme: no late ni
 // le pasa nada por adentro.
 // Empieza justo donde termina el embudo, sin pisarlo. Como ahí la malla se disuelve y quedaba un
@@ -33,7 +33,8 @@ const RING_ALPHA = 0.85;
 const WALL_ALPHA = 0.62;
 
 const WALL = 1.2; // grosor de las paredes del embudo: el tubo llega justo hasta su borde de afuera
-const EDGE = 1; // la raya dorada a cada lado del tubo, en píxeles
+const EDGE = 0.5; // el costado dorado del tubo, como parte de su mitad
+const EDGE_MAX = 4; // y su tope en píxeles, para que en pantallas muy grandes no se ensanche
 
 const GOLD = '226,193,120';
 const HOT = '255,250,236'; // el centro, casi blanco: es lo que lo hace ver encendido
@@ -168,11 +169,20 @@ export default function Beam({ className, clearRef }: Props) {
       spread(glow, 0.14, 2.6);
       spread(half * 5.5, 0.48, 2.2);
 
-      // El tubo: de arriba de todo hasta la boca. Encendido entero, con una raya dorada a cada lado.
-      ctx.fillStyle = gold(1);
-      ctx.fillRect(center - half, 0, half * 2, floor);
-      ctx.fillStyle = hot(0.95);
-      ctx.fillRect(center - half + EDGE, 0, (half - EDGE) * 2, floor);
+      // El tubo: de arriba de todo hasta la boca. El dorado de los costados se aclara en capas hasta
+      // el centro encendido; `part` es cuánto del costado queda afuera de cada una.
+      const edge = Math.min(half * EDGE, EDGE_MAX);
+      const layers: [color: string, part: number][] = [
+        [gold(1), 0],
+        [hot(0.3), 0.32],
+        [hot(0.5), 0.64],
+        [hot(0.85), 1],
+      ];
+      for (const [color, part] of layers) {
+        const reach = half - edge * part;
+        ctx.fillStyle = color;
+        ctx.fillRect(center - reach, 0, reach * 2, floor);
+      }
 
       // La luz derramada, solo adentro de la silueta del embudo.
       const depth = rise * SPILL;
