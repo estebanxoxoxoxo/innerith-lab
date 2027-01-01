@@ -4,9 +4,9 @@ import { useEffect, useRef, type RefObject } from 'react';
 // neón. El centro es casi blanco, los costados del dorado del embudo (sin líneas de borde) y afuera
 // tiene dos halos: uno intenso, pegado al tubo, y otro ancho y tenue. El brillo es firme: no late ni
 // le pasa nada por adentro.
-// Empieza justo donde termina el embudo, sin pisarlo. Como ahí la malla se disuelve y quedaba un
-// hueco, este lienzo también completa ese último tramo: refuerza los anillos y las paredes que se
-// apagan, y suma un anillo más entre cada dos.
+// Empieza donde termina el embudo, apenas metido en la punta (SINK) para que no se vean
+// separados. Como ahí la malla se disuelve y quedaba un hueco, este lienzo también completa ese
+// último tramo: refuerza los anillos y las paredes que se apagan, y suma un anillo más entre cada dos.
 // La luz se derrama sobre la punta, como la de un sable sobre su mango: contra el tubo la malla queda
 // casi blanca y más abajo recupera su dorado. Es lo que los une.
 // Va en un lienzo propio: no toca nada de SingularityField, solo repite las medidas que necesita
@@ -33,6 +33,7 @@ const RING_ALPHA = 0.85;
 const WALL_ALPHA = 0.62;
 
 const WALL = 1.2; // grosor de las paredes del embudo: el tubo llega justo hasta su borde de afuera
+const SINK = 2; // cuántos píxeles baja el tubo por debajo de la boca del embudo
 const EDGE = 0.5; // el costado dorado del tubo, como parte de su mitad
 const EDGE_MAX = 4; // y su tope en píxeles, para que en pantallas muy grandes no se ensanche
 
@@ -133,7 +134,7 @@ export default function Beam({ className, clearRef }: Props) {
       const half = project(INNER, 0)[0] - center + WALL / 2;
       // La base, llevada a un píxel entero: si no, entre las dos partes del halo se ve una raya.
       const ratio = canvas.width / canvas.clientWidth;
-      const floor = Math.round(tip * ratio) / ratio;
+      const floor = Math.round((tip + SINK) * ratio) / ratio;
       const spread = (reach: number, strength: number, power: number) => {
         const across = ctx.createLinearGradient(center - reach, 0, center + reach, 0);
         const round = ctx.createRadialGradient(0, 0, 0, 0, 0, reach);
