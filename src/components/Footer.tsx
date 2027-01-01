@@ -55,7 +55,10 @@ export default function Footer() {
         <div className={styles.bottom}>
           <span className={styles.brand}>
             <Logo size={28} />
-            {site.name}
+            <span className={styles.brandText}>
+              {site.name}
+              <span dir="ltr" className={styles.legal}>{site.legalName}</span>
+            </span>
           </span>
           <nav aria-label={accessibility.footerNav} className={styles.nav}>
             {nav.map((item) => (

@@ -134,6 +134,19 @@
   letter-spacing: -0.005em;
 }
 
+.brandText {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  line-height: 1.3;
+}
+
+.legal {
+  font-size: 12px;
+  font-weight: 400;
+  letter-spacing: 0;
+}
+
 .brand :global(.logo-gold) {
   stroke: var(--accent-bright);
 }
@@ -193,7 +206,15 @@
 
   /* La marca y el año comparten renglón; los enlaces van debajo. */
   .bottom {
-    gap: 0 16px;
+    gap: 0 8px;
+  }
+
+  .brand {
+    gap: 8px;
+  }
+
+  .copy {
+    letter-spacing: 0;
   }
 
   .nav {
