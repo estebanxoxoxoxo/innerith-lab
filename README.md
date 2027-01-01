@@ -22,7 +22,7 @@ Las fuentes van incluidas en el sitio, sin pedidos a terceros: Plus Jakarta Sans
 
 ## Formularios
 
-Contacto y newsletter mandan un mail a info@innerith.com con `api/send.js`, una función de Vercel que usa Resend.
+Contacto y newsletter mandan un mail a andres@innerith.com con `api/send.js`, una función de Vercel que usa Resend.
 Necesita la variable de entorno `RESEND_API_KEY` en el proyecto de Vercel. Con `npm run dev` la función no corre.
 
 ## Pendiente

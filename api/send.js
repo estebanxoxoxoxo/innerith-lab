@@ -1,9 +1,9 @@
 // Función de Vercel: recibe los formularios del sitio y los manda por mail con Resend.
 // La clave va en la variable de entorno RESEND_API_KEY, nunca en el código.
 // Está en JavaScript a propósito: así Vercel no depende de la versión de TypeScript del proyecto.
-const TO = 'info@innerith.com';
+const TO = 'andres@innerith.com';
 // Remitente de prueba de Resend: solo entrega a la casilla dueña de la cuenta, por eso la cuenta tiene
-// que ser de info@innerith.com. Con el dominio verificado se puede cambiar por uno propio (MAIL_FROM).
+// que ser de andres@innerith.com. Con el dominio verificado se puede cambiar por uno propio (MAIL_FROM).
 const FROM = process.env.MAIL_FROM || 'Innerith Lab <onboarding@resend.dev>';
 
 const EMAIL = /^[^\s@<>,;"]+@[^\s@<>,;"]+\.[^\s@<>,;"]+$/;
