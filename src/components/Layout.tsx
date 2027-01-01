@@ -1,6 +1,7 @@
 import { Outlet, ScrollRestoration } from 'react-router';
 import Header from './Header';
 import Footer from './Footer';
+import Toast from './Toast';
 import { useContent } from '../content';
 import styles from './Layout.module.css';
 
@@ -17,6 +18,7 @@ export default function Layout() {
         <Outlet />
       </main>
       <Footer />
+      <Toast />
       {/* Cada carga directa de una URL comparte la clave «default»: se le suma la ruta
           para no heredar el scroll de otra página abierta antes en la misma pestaña. */}
       <ScrollRestoration

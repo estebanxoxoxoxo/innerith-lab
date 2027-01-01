@@ -11,7 +11,7 @@ function NewsletterForm() {
   const inputId = useId();
   const { newsletter } = useContent();
 
-  const { handleSubmit, sending, toast } = useSendForm('newsletter', newsletter.sent);
+  const { handleSubmit, sending } = useSendForm('newsletter', newsletter.sent);
 
   return (
     <form className={styles.form} onSubmit={handleSubmit} aria-busy={sending}>
@@ -33,7 +33,6 @@ function NewsletterForm() {
           {newsletter.button}
         </button>
       </div>
-      {toast}
     </form>
   );
 }

@@ -1,4 +1,5 @@
 import { useId } from 'react';
+import { useNavigate } from 'react-router';
 import Arrow from './Arrow';
 import Honeypot from './Honeypot';
 import { useSendForm } from './useSendForm';
@@ -9,8 +10,8 @@ import styles from './ContactForm.module.css';
 export default function ContactForm() {
   const id = useId();
   const { contact } = useContent();
-
-  const { handleSubmit, sending, toast } = useSendForm('contact', contact.sent);
+  const navigate = useNavigate();
+  const { handleSubmit, sending } = useSendForm('contact', contact.sent, () => navigate('/'));
 
   return (
     <form className={styles.sheet} onSubmit={handleSubmit} aria-busy={sending}>
@@ -58,7 +59,6 @@ export default function ContactForm() {
         <span>{contact.submit}</span>
         <Arrow />
       </button>
-      {toast}
     </form>
   );
 }

@@ -1,11 +1,10 @@
 import { useState, type FormEvent } from 'react';
 import { useContent } from '../content';
-import { useToast } from './Toast';
+import { showToast } from './Toast';
 
 /** Manda un formulario a api/send.js, que lo reenvía por mail, y avisa cómo salió. */
-export function useSendForm(form: 'contact' | 'newsletter', success: string) {
+export function useSendForm(form: 'contact' | 'newsletter', success: string, onSent?: () => void) {
   const { site } = useContent();
-  const [toast, show] = useToast();
   const [sending, setSending] = useState(false);
 
   async function handleSubmit(event: FormEvent<HTMLFormElement>) {
@@ -22,13 +21,14 @@ export function useSendForm(form: 'contact' | 'newsletter', success: string) {
       });
       if (!response.ok || !(await response.json()).ok) throw new Error(`Envío: ${response.status}`);
       element.reset();
-      show(success);
+      showToast(success);
+      if (element.isConnected) onSent?.(); // si ya se fue a otra página, no se la mueve
     } catch {
-      show(site.sendError, true); // lo escrito queda en el formulario
+      showToast(site.sendError, true); // lo escrito queda en el formulario
     } finally {
       setSending(false);
     }
   }
 
-  return { handleSubmit, sending, toast };
+  return { handleSubmit, sending };
 }
