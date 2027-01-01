@@ -1,7 +1,9 @@
-import { useId, type FormEvent } from 'react';
+import { useId } from 'react';
 import { Link } from 'react-router';
 import CopyButton from './CopyButton';
 import Logo from './Logo';
+import Honeypot from './Honeypot';
+import { useSendForm } from './useSendForm';
 import { useContent } from '../content';
 import styles from './Footer.module.css';
 
@@ -9,13 +11,11 @@ function NewsletterForm() {
   const inputId = useId();
   const { newsletter } = useContent();
 
-  function handleSubmit(event: FormEvent<HTMLFormElement>) {
-    event.preventDefault();
-    // TODO: conectar con el proveedor de newsletter (formulario de Mailchimp, Buttondown, endpoint propio…).
-  }
+  const { handleSubmit, sending, toast } = useSendForm('newsletter', newsletter.sent);
 
   return (
-    <form className={styles.form} onSubmit={handleSubmit}>
+    <form className={styles.form} onSubmit={handleSubmit} aria-busy={sending}>
+      <Honeypot />
       <label htmlFor={inputId} className={styles.label}>
         {newsletter.label}
       </label>
@@ -33,6 +33,7 @@ function NewsletterForm() {
           {newsletter.button}
         </button>
       </div>
+      {toast}
     </form>
   );
 }

@@ -1,5 +1,7 @@
-import { useId, type FormEvent } from 'react';
+import { useId } from 'react';
 import Arrow from './Arrow';
+import Honeypot from './Honeypot';
+import { useSendForm } from './useSendForm';
 import { useContent } from '../content';
 import styles from './ContactForm.module.css';
 
@@ -8,13 +10,11 @@ export default function ContactForm() {
   const id = useId();
   const { contact } = useContent();
 
-  function handleSubmit(event: FormEvent<HTMLFormElement>) {
-    event.preventDefault();
-    // TODO: conectar con el envío real (endpoint propio, Formspree, Resend…).
-  }
+  const { handleSubmit, sending, toast } = useSendForm('contact', contact.sent);
 
   return (
-    <form className={styles.sheet} onSubmit={handleSubmit}>
+    <form className={styles.sheet} onSubmit={handleSubmit} aria-busy={sending}>
+      <Honeypot />
       {/* Cada celda es un <label>: tocar cualquier parte de la celda enfoca su campo.
           El nombre del campo se ve como placeholder; el texto oculto es para lectores de pantalla. */}
       <label className={styles.cell}>
@@ -58,6 +58,7 @@ export default function ContactForm() {
         <span>{contact.submit}</span>
         <Arrow />
       </button>
+      {toast}
     </form>
   );
 }

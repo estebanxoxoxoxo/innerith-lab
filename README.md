@@ -20,9 +20,13 @@ npm run build    # genera dist/
 
 Las fuentes van incluidas en el sitio, sin pedidos a terceros: Plus Jakarta Sans para todo, Geist Mono para las etiquetas e Inter Tight (negrita) solo para el título del inicio.
 
+## Formularios
+
+Contacto y newsletter mandan un mail a info@innerith.com con `api/send.js`, una función de Vercel que usa Resend.
+Necesita la variable de entorno `RESEND_API_KEY` en el proyecto de Vercel. Con `npm run dev` la función no corre.
+
 ## Pendiente
 
-- Conectar el formulario de newsletter (`src/components/Footer.tsx`) y el de contacto (`src/components/ContactForm.tsx`).
 - Enlaces de "Explorar" de cada producto (`src/content.ts`).
 
 ## Publicar
