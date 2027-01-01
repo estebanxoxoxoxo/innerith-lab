@@ -34,8 +34,9 @@ const WALL_ALPHA = 0.62;
 
 const WALL = 1.2; // grosor de las paredes del embudo: el tubo llega justo hasta su borde de afuera
 const SINK = 2; // cuántos píxeles baja el tubo por debajo de la boca del embudo
-const EDGE = 0.5; // el costado dorado del tubo, como parte de su mitad
-const EDGE_MAX = 4; // y su tope en píxeles, para que en pantallas muy grandes no se ensanche
+const EDGE = 0.255; // el costado dorado del tubo, como parte de su mitad: 4 px en 4K
+const EDGE_MIN = 1; // en píxeles
+const EDGE_MAX = 4;
 
 const GOLD = '226,193,120';
 const HOT = '255,250,236'; // el centro, casi blanco: es lo que lo hace ver encendido
@@ -172,7 +173,7 @@ export default function Beam({ className, clearRef }: Props) {
 
       // El tubo: de arriba de todo hasta la boca. El dorado de los costados se aclara en capas hasta
       // el centro encendido; `part` es cuánto del costado queda afuera de cada una.
-      const edge = Math.min(half * EDGE, EDGE_MAX);
+      const edge = Math.min(Math.max(half * EDGE, EDGE_MIN), EDGE_MAX);
       const layers: [color: string, part: number][] = [
         [gold(1), 0],
         [hot(0.3), 0.32],
