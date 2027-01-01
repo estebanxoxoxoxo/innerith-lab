@@ -203,22 +203,6 @@ textarea {
   border: 0;
 }
 
-.skip-link {
-  position: absolute;
-  inset-inline-start: 12px;
-  top: -100px;
-  z-index: 50;
-  padding: 10px 14px;
-  border-radius: var(--radius);
-  background: var(--ink);
-  color: var(--on-ink);
-  font-size: 14px;
-}
-
-.skip-link:focus {
-  top: 12px;
-}
-
 /* Superficie de tinta con grano: se aplica a secciones oscuras. */
 .ink-surface {
   position: relative;

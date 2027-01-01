@@ -246,7 +246,6 @@
   },
   "accessibility": {
     "copyEmail": { "es": "Copiar correo", "en": "Copy email", "he": "העתקת כתובת המייל" },
-    "skip": { "es": "Saltar al contenido", "en": "Skip to content", "he": "דילוג לתוכן" },
     "mainNav": { "es": "Principal", "en": "Main", "he": "ראשי" },
     "footerNav": { "es": "Pie", "en": "Footer", "he": "תחתית הדף" },
     "language": { "es": "Idioma", "en": "Language", "he": "שפה" }
